@@ -1,0 +1,3529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Project Evolve · 14 Dec 2026 → 14 Jun 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — COSMIC OBSIDIAN, SOLAR CHAMPAGNE & ASTRAL TEAL
+       ===================================================================== */
+    :root {
+      --bg-deep: #07090f;
+      --bg-mid: #0b0f1a;
+      --card-bg: rgba(13, 17, 26, 0.78);
+      --card-bg-strong: rgba(16, 21, 33, 0.9);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --gold: #e8c888;
+      --gold-bright: #f5dda8;
+      --gold-soft: rgba(232, 200, 136, 0.14);
+      --teal: #4ad6c8;
+      --teal-soft: rgba(74, 214, 200, 0.14);
+      --indigo: #818cf8;
+      --rose: #f87171;
+      --text-primary: #f4f6fb;
+      --text-secondary: #9aa5b8;
+      --text-muted: #647087;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    input {
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       AMBIENT AURORA & 6-PHASE PROGRESSIVE VISUAL EVOLUTION
+       ===================================================================== */
+    .ambient-aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 52% at 12% -8%, rgba(99, 102, 241, 0.14), transparent 64%),
+        radial-gradient(ellipse 52% 42% at 88% 4%, rgba(232, 200, 136, 0.11), transparent 60%),
+        radial-gradient(ellipse 58% 46% at 50% 108%, rgba(74, 214, 200, 0.09), transparent 64%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+      transition: background 1.4s ease;
+    }
+
+    body[data-phase="2"] .ambient-aurora {
+      background:
+        radial-gradient(ellipse 72% 56% at 14% -4%, rgba(74, 214, 200, 0.17), transparent 64%),
+        radial-gradient(ellipse 56% 46% at 86% 6%, rgba(99, 102, 241, 0.15), transparent 62%),
+        radial-gradient(ellipse 60% 48% at 50% 106%, rgba(232, 200, 136, 0.12), transparent 64%),
+        linear-gradient(180deg, #060a14 0%, #0b1222 100%);
+    }
+
+    body[data-phase="3"] .ambient-aurora {
+      background:
+        radial-gradient(ellipse 74% 58% at 16% 0%, rgba(99, 102, 241, 0.18), transparent 64%),
+        radial-gradient(ellipse 58% 48% at 84% 8%, rgba(232, 200, 136, 0.16), transparent 62%),
+        radial-gradient(ellipse 64% 50% at 50% 102%, rgba(74, 214, 200, 0.14), transparent 64%),
+        linear-gradient(180deg, #060a16 0%, #0c1324 100%);
+    }
+
+    body[data-phase="4"] .ambient-aurora {
+      background:
+        radial-gradient(ellipse 78% 60% at 18% 2%, rgba(129, 140, 248, 0.21), transparent 65%),
+        radial-gradient(ellipse 62% 50% at 84% 10%, rgba(232, 200, 136, 0.20), transparent 62%),
+        radial-gradient(ellipse 68% 52% at 50% 100%, rgba(74, 214, 200, 0.16), transparent 65%),
+        linear-gradient(180deg, #070b1a 0%, #0e1427 100%);
+    }
+
+    body[data-phase="5"] .ambient-aurora {
+      background:
+        radial-gradient(ellipse 80% 62% at 50% -6%, rgba(232, 200, 136, 0.23), transparent 62%),
+        radial-gradient(ellipse 66% 52% at 12% 20%, rgba(129, 140, 248, 0.22), transparent 64%),
+        radial-gradient(ellipse 66% 52% at 88% 92%, rgba(74, 214, 200, 0.19), transparent 64%),
+        linear-gradient(180deg, #080c1c 0%, #10162b 100%);
+    }
+
+    body[data-phase="6"] .ambient-aurora {
+      background:
+        radial-gradient(ellipse 86% 64% at 50% -8%, rgba(245, 221, 168, 0.29), transparent 62%),
+        radial-gradient(ellipse 70% 56% at 10% 18%, rgba(129, 140, 248, 0.24), transparent 64%),
+        radial-gradient(ellipse 70% 56% at 90% 94%, rgba(74, 214, 200, 0.23), transparent 64%),
+        linear-gradient(180deg, #090d1f 0%, #121830 100%);
+    }
+
+    #celestial-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       LAYOUT SHELL & GLASSMORPHIC PANELS
+       ===================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(32px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .glass-panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow:
+        0 24px 56px -28px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: border-color 0.8s ease, box-shadow 0.8s ease;
+    }
+
+    body[data-phase="4"] .glass-panel,
+    body[data-phase="5"] .glass-panel {
+      border-color: rgba(232, 200, 136, 0.14);
+      box-shadow:
+        0 26px 60px -26px rgba(0, 0, 0, 0.88),
+        0 0 36px -18px rgba(129, 140, 248, 0.22),
+        inset 0 1px 0 rgba(245, 221, 168, 0.13);
+    }
+
+    body[data-phase="6"] .glass-panel {
+      border-color: rgba(232, 200, 136, 0.24);
+      box-shadow:
+        0 28px 68px -24px rgba(0, 0, 0, 0.9),
+        0 0 46px -16px rgba(232, 200, 136, 0.26),
+        inset 0 1px 0 rgba(245, 221, 168, 0.22);
+    }
+
+    /* =====================================================================
+       TOP HEADER BAR
+       ===================================================================== */
+    .top-header {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(232, 200, 136, 0.2), rgba(74, 214, 200, 0.18));
+      border: 1px solid rgba(232, 200, 136, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    @keyframes titleGoldSweep {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    body[data-phase="6"] .brand-title {
+      background: linear-gradient(90deg, #f8fafc 20%, #f5dda8 50%, #4ad6c8 70%, #f8fafc 85%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleGoldSweep 7s linear infinite;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .week-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .week-pill-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot.amber {
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(232, 200, 136, 0.75);
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    .pulse-dot.teal {
+      background: var(--teal);
+      box-shadow: 0 0 10px rgba(74, 214, 200, 0.75);
+      animation: pulseGlow 2.2s ease-in-out infinite;
+    }
+
+    .pulse-dot.gold {
+      background: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(245, 221, 168, 0.9);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    .week-label-text {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .phase-roman-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: rgba(232, 200, 136, 0.11);
+      border: 1px solid rgba(232, 200, 136, 0.28);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    .week-dots-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding-left: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .week-dot-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .week-dot-letter {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .week-dot-pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .week-dot-pip.past {
+      background: var(--teal);
+      opacity: 0.72;
+    }
+
+    .week-dot-pip.today {
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px rgba(245, 221, 168, 0.9);
+    }
+
+    .timer-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      font-weight: 500;
+      color: #e2e8f0;
+      transition: all 0.2s var(--ease-expo);
+    }
+
+    .timer-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(232, 200, 136, 0.32);
+    }
+
+    /* =====================================================================
+       COLLAPSIBLE COUNTDOWN HERO
+       ===================================================================== */
+    .hero-collapse-wrap {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.45s var(--ease-expo), opacity 0.35s ease, margin 0.45s var(--ease-expo);
+    }
+
+    .hero-collapse-wrap.collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: -20px;
+      pointer-events: none;
+    }
+
+    .hero-collapse-inner {
+      overflow: hidden;
+    }
+
+    .hero-panel {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .phase-pill.eve {
+      background: rgba(232, 200, 136, 0.12);
+      border: 1px solid rgba(232, 200, 136, 0.3);
+      color: var(--gold-bright);
+    }
+
+    .phase-pill.live {
+      background: rgba(74, 214, 200, 0.12);
+      border: 1px solid rgba(74, 214, 200, 0.3);
+      color: var(--teal);
+    }
+
+    .phase-pill.done {
+      background: linear-gradient(135deg, rgba(232, 200, 136, 0.22), rgba(74, 214, 200, 0.2));
+      border: 1px solid rgba(245, 221, 168, 0.45);
+      color: var(--gold-bright);
+    }
+
+    .prelaunch-pill {
+      font-size: 12px;
+      color: var(--gold-bright);
+      background: rgba(232, 200, 136, 0.08);
+      border: 1px solid rgba(232, 200, 136, 0.2);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .cd-cell {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: var(--radius-lg);
+      padding: 18px 12px 16px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cd-cell::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 200, 136, 0.35), transparent);
+    }
+
+    .cd-value {
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .cd-label {
+      margin-top: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Leap Progression Bar */
+    .progress-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pct {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .progress-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .progress-track-wrap {
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .progress-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-week-ticks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(3.846% - 1px),
+        rgba(255, 255, 255, 0.12) calc(3.846% - 1px),
+        rgba(255, 255, 255, 0.12) 3.846%
+      );
+      z-index: 2;
+    }
+
+    @keyframes shimmerFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--teal) 50%, var(--gold-bright) 100%);
+      background-size: 200% 100%;
+      animation: shimmerFlow 5s linear infinite;
+      transition: width 0.8s var(--ease-expo);
+      position: relative;
+      z-index: 1;
+    }
+
+    .progress-beacon {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(245, 221, 168, 0.95), 0 0 26px rgba(74, 214, 200, 0.65);
+      border: 2px solid #07090f;
+      z-index: 3;
+      transition: left 0.8s var(--ease-expo);
+      pointer-events: none;
+    }
+
+    .progress-milestones {
+      position: relative;
+      height: 16px;
+      margin-top: 2px;
+    }
+
+    .milestone-tag {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       MAIN 2-COLUMN GRID (MEDITATION + READING)
+       ===================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card-panel {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-kicker {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 3px;
+    }
+
+    .btn-ghost-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      font-weight: 500;
+      color: #e2e8f0;
+      transition: all 0.2s var(--ease-expo);
+      flex-shrink: 0;
+    }
+
+    .btn-ghost-sm:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(232, 200, 136, 0.34);
+    }
+
+    .locked-banner {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(232, 200, 136, 0.07);
+      border: 1px dashed rgba(232, 200, 136, 0.28);
+      font-size: 12.5px;
+      color: var(--gold-bright);
+    }
+
+    /* =====================================================================
+       CARD 1: MEDITATION & HIDDEN NEUROSCIENCE CHECKPOINTS
+       ===================================================================== */
+    .med-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-tile-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-tile-val.teal {
+      color: var(--teal);
+    }
+
+    .stat-tile-val.gold {
+      color: var(--gold-bright);
+    }
+
+    .stat-tile-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .quick-pills-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .quick-pill {
+      min-height: 44px;
+      padding: 9px 6px;
+      border-radius: 11px;
+      background: rgba(74, 214, 200, 0.09);
+      border: 1px solid rgba(74, 214, 200, 0.25);
+      color: #a7f3eb;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.18s var(--ease-expo);
+    }
+
+    .quick-pill:hover:not(:disabled) {
+      background: rgba(74, 214, 200, 0.18);
+      border-color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .custom-med-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .custom-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px;
+      padding: 9px 13px;
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .custom-input:focus {
+      border-color: var(--teal);
+    }
+
+    .btn-primary-add {
+      min-height: 44px;
+      padding: 9px 18px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--teal) 100%);
+      color: #07090f;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px -8px rgba(74, 214, 200, 0.45);
+      transition: all 0.2s var(--ease-expo);
+      flex-shrink: 0;
+    }
+
+    .btn-primary-add:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    /* 7-Day Rhythm Chart */
+    .rhythm-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .rhythm-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .rhythm-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 68px;
+    }
+
+    .rhythm-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      height: 100%;
+    }
+
+    .rhythm-bar-track {
+      width: 100%;
+      max-width: 24px;
+      height: 46px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .rhythm-bar-fill {
+      width: 100%;
+      border-radius: 6px;
+      background: linear-gradient(180deg, var(--teal) 0%, rgba(74, 214, 200, 0.35) 100%);
+      transition: height 0.45s var(--ease-expo);
+    }
+
+    .rhythm-day-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Neuroscience Stage Card */
+    .neuro-card {
+      background: linear-gradient(145deg, rgba(232, 200, 136, 0.07), rgba(74, 214, 200, 0.04));
+      border: 1px solid rgba(232, 200, 136, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow 0.5s ease;
+    }
+
+    @keyframes stageUnlockGlow {
+      0% { box-shadow: 0 0 0 0 rgba(232, 200, 136, 0.55); }
+      50% { box-shadow: 0 0 28px 2px rgba(232, 200, 136, 0.35); }
+      100% { box-shadow: 0 0 0 0 rgba(232, 200, 136, 0); }
+    }
+
+    .neuro-card.just-unlocked {
+      animation: stageUnlockGlow 1.5s ease-out;
+    }
+
+    .neuro-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .neuro-stage-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .neuro-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .neuro-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .neuro-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .neuro-tag {
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(74, 214, 200, 0.1);
+      border: 1px solid rgba(74, 214, 200, 0.24);
+      color: #a7f3eb;
+    }
+
+    /* =====================================================================
+       CARD 2: DAILY READING TRACKER
+       ===================================================================== */
+    .reading-top-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      width: 118px;
+      height: 118px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 8;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 314.16;
+      stroke-dashoffset: 314.16;
+      transition: stroke-dashoffset 0.7s var(--ease-expo);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .ring-pct {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .ring-sub {
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .reading-side {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .read-check-btn {
+      position: relative;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: visible;
+      transition: all 0.22s var(--ease-expo);
+    }
+
+    .read-check-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: rgba(232, 200, 136, 0.09);
+    }
+
+    .read-check-btn.checked {
+      background: linear-gradient(135deg, rgba(232, 200, 136, 0.22), rgba(74, 214, 200, 0.2));
+      border-color: var(--teal);
+      color: var(--gold-bright);
+      box-shadow: 0 10px 26px -12px rgba(74, 214, 200, 0.55);
+    }
+
+    .reading-streaks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    /* Particle burst for reading check-off */
+    .burst-particle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* 26-Week Constellation Heatmap */
+    .constellation-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .constellation-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .constellation-scroll {
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(232, 200, 136, 0.25) transparent;
+    }
+
+    .constellation-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 13px);
+      grid-auto-flow: column;
+      grid-auto-columns: 13px;
+      gap: 4px;
+      width: max-content;
+    }
+
+    .day-cell {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 0;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .day-cell.elapsed {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+    }
+
+    .day-cell.elapsed:hover {
+      transform: scale(1.25);
+      border-color: var(--gold);
+    }
+
+    .day-cell.read {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--teal) 100%);
+      border-color: rgba(245, 221, 168, 0.6);
+      box-shadow: 0 0 8px rgba(74, 214, 200, 0.4);
+    }
+
+    .day-cell.today {
+      outline: 1.5px solid var(--gold-bright);
+      outline-offset: 1px;
+    }
+
+    .day-cell.locked {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .constellation-tooltip {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      min-height: 18px;
+    }
+
+    /* =====================================================================
+       CARD 3 (FULL WIDTH): DAILY LEXICON & SPACED-REPETITION RECALL
+       ===================================================================== */
+    .lexicon-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .seg-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-tab {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s var(--ease-expo);
+    }
+
+    .seg-tab.active {
+      background: rgba(232, 200, 136, 0.16);
+      color: var(--gold-bright);
+      box-shadow: inset 0 0 0 1px rgba(232, 200, 136, 0.32);
+    }
+
+    .word-showcase {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .word-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .word-main {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 600;
+      color: var(--gold-bright);
+      line-height: 1.05;
+    }
+
+    .word-pos {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--teal);
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(74, 214, 200, 0.1);
+      border: 1px solid rgba(74, 214, 200, 0.22);
+    }
+
+    .word-def {
+      font-size: 16px;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .word-syns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .syn-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      font-size: 12px;
+    }
+
+    .word-example {
+      padding-left: 14px;
+      border-left: 2px solid var(--gold);
+      font-size: 14.5px;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Recall View */
+    .recall-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .recall-accuracy-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .recall-acc-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .recall-acc-pct {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1;
+    }
+
+    .recall-acc-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .recall-acc-count {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .recall-acc-bar-track {
+      width: 160px;
+      max-width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .recall-acc-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--teal) 100%);
+      transition: width 0.55s var(--ease-expo);
+    }
+
+    .recall-prompt-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .recall-word {
+      font-size: clamp(28px, 4.5vw, 38px);
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    .recall-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .recall-opt-btn {
+      text-align: left;
+      min-height: 52px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #e2e8f0;
+      transition: all 0.2s var(--ease-expo);
+    }
+
+    .recall-opt-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(232, 200, 136, 0.36);
+    }
+
+    .recall-opt-btn.correct {
+      background: rgba(74, 214, 200, 0.16);
+      border-color: var(--teal);
+      color: #d1faf5;
+    }
+
+    .recall-opt-btn.wrong {
+      background: rgba(248, 113, 113, 0.15);
+      border-color: var(--rose);
+      color: #fecaca;
+    }
+
+    .recall-feedback-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .recall-feedback-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .btn-next-word {
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--teal) 100%);
+      color: #07090f;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       FOOTER & MODALS
+       ===================================================================== */
+    .app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 6px 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .footer-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-primary);
+    }
+
+    .footer-btn.danger {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.25);
+    }
+
+    .footer-btn.danger.confirming {
+      background: rgba(248, 113, 113, 0.2);
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 6, 12, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 82vh;
+      background: var(--card-bg-strong);
+      border: 1px solid rgba(232, 200, 136, 0.22);
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.92);
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    .modal-body {
+      padding: 18px 22px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 200;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(15, 20, 32, 0.95);
+      border: 1px solid rgba(232, 200, 136, 0.35);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s var(--ease-expo);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       MOBILE-FIRST RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 860px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(24px + env(safe-area-inset-bottom, 0px));
+        gap: 16px;
+      }
+      .top-header {
+        padding: 12px 14px;
+      }
+      .hero-panel,
+      .card-panel {
+        padding: 18px 16px 20px;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .reading-top-row {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .reading-side {
+        width: 100%;
+      }
+      .recall-options-grid {
+        grid-template-columns: 1fr;
+      }
+      .recall-acc-bar-track {
+        width: 100%;
+      }
+      .progress-milestones {
+        display: none;
+      }
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-card {
+        max-width: 100%;
+        max-height: 86vh;
+        border-radius: 22px 22px 0 0;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+    }
+  </style>
+</head>
+<body data-phase="1">
+  <div class="ambient-aurora" aria-hidden="true"></div>
+  <canvas id="celestial-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- ===================================================================
+         TOP HEADER BAR (ALWAYS VISIBLE)
+         =================================================================== -->
+    <header class="glass-panel top-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Project Evolve</h1>
+          <div class="brand-sub font-mono">14 DEC 2026 → 14 JUN 2027</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="week-status-pill" aria-live="polite">
+          <div class="week-pill-left">
+            <span id="week-pulse-dot" class="pulse-dot amber"></span>
+            <span id="week-label-text" class="week-label-text font-mono">EVE · STARTS MON 14 DEC</span>
+            <span id="phase-roman-badge" class="phase-roman-badge font-serif" title="Visual Evolution Phase">I</span>
+          </div>
+          <div id="week-dots-wrap" class="week-dots-wrap hidden" aria-label="Current week progress"></div>
+        </div>
+
+        <button id="btn-toggle-timer" class="timer-toggle-btn" type="button" aria-expanded="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/>
+          </svg>
+          <span id="btn-toggle-timer-label">Hide Timer</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         COLLAPSIBLE COUNTDOWN HERO
+         =================================================================== -->
+    <section id="hero-collapse-wrap" class="hero-collapse-wrap">
+      <div class="hero-collapse-inner">
+        <div class="glass-panel hero-panel">
+          <div class="hero-top-row">
+            <span id="hero-phase-pill" class="phase-pill eve">EVE · LAUNCHING AT MIDNIGHT</span>
+            <span id="prelaunch-pill" class="prelaunch-pill font-mono">Starts in --:--:--</span>
+          </div>
+
+          <div class="countdown-grid" aria-label="Countdown to 14 June 2027">
+            <div class="cd-cell">
+              <div id="cd-days" class="cd-value font-mono">182</div>
+              <div class="cd-label">Days</div>
+            </div>
+            <div class="cd-cell">
+              <div id="cd-hours" class="cd-value font-mono">00</div>
+              <div class="cd-label">Hours</div>
+            </div>
+            <div class="cd-cell">
+              <div id="cd-minutes" class="cd-value font-mono">00</div>
+              <div class="cd-label">Minutes</div>
+            </div>
+            <div class="cd-cell">
+              <div id="cd-seconds" class="cd-value font-mono">00</div>
+              <div class="cd-label">Seconds</div>
+            </div>
+          </div>
+
+          <div class="progress-section">
+            <div class="progress-header">
+              <span id="prog-pct" class="progress-pct font-mono">0.00%</span>
+              <span id="prog-meta" class="progress-meta font-mono">Poised for Monday 14 Dec 2026</span>
+            </div>
+            <div class="progress-track-wrap">
+              <div class="progress-track">
+                <div id="prog-fill" class="progress-fill"></div>
+                <div class="progress-week-ticks"></div>
+              </div>
+              <div id="prog-beacon" class="progress-beacon"></div>
+            </div>
+            <div class="progress-milestones font-mono" aria-hidden="true">
+              <span class="milestone-tag" style="left:9.89%">JAN</span>
+              <span class="milestone-tag" style="left:26.92%">FEB</span>
+              <span class="milestone-tag" style="left:42.31%">MAR</span>
+              <span class="milestone-tag" style="left:59.34%">APR</span>
+              <span class="milestone-tag" style="left:75.82%">MAY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MAIN 2-COLUMN GRID: MEDITATION & DAILY READING
+         =================================================================== -->
+    <div class="main-grid">
+      <!-- CARD 1: MINDFULNESS MEDITATION -->
+      <section class="glass-panel card-panel" aria-labelledby="med-heading">
+        <div class="card-header">
+          <div>
+            <div class="card-kicker">Mindfulness Practice</div>
+            <h2 id="med-heading" class="card-title">Meditation &amp; Neuroplasticity</h2>
+          </div>
+          <button id="btn-med-log" class="btn-ghost-sm" type="button">Unlocked Log</button>
+        </div>
+
+        <div id="med-locked-banner" class="locked-banner hidden">
+          Meditation logging unlocks automatically at 00:00:00 on Monday, 14 December 2026.
+        </div>
+
+        <div class="med-stats-row">
+          <div class="stat-tile">
+            <div id="med-today-val" class="stat-tile-val teal font-mono">0m</div>
+            <div class="stat-tile-lbl">Today</div>
+          </div>
+          <div class="stat-tile">
+            <div id="med-total-val" class="stat-tile-val gold font-mono">0m</div>
+            <div class="stat-tile-lbl">Cumulative</div>
+          </div>
+          <div class="stat-tile">
+            <div id="med-streak-val" class="stat-tile-val font-mono">0d</div>
+            <div class="stat-tile-lbl">Streak</div>
+          </div>
+        </div>
+
+        <div class="quick-pills-row">
+          <button class="quick-pill font-mono" type="button" data-add-min="5">+5m</button>
+          <button class="quick-pill font-mono" type="button" data-add-min="10">+10m</button>
+          <button class="quick-pill font-mono" type="button" data-add-min="15">+15m</button>
+          <button class="quick-pill font-mono" type="button" data-add-min="20">+20m</button>
+        </div>
+
+        <div class="custom-med-row">
+          <input id="med-custom-input" class="custom-input font-mono" type="number" min="1" max="300" placeholder="Custom minutes…" aria-label="Custom meditation minutes" />
+          <button id="btn-med-add" class="btn-primary-add" type="button">Add</button>
+          <button id="btn-med-undo" class="btn-ghost-sm" type="button" title="Undo last entry">Undo</button>
+        </div>
+
+        <div class="rhythm-box">
+          <div class="rhythm-header font-mono">
+            <span>7-Day Rhythm</span>
+            <span id="rhythm-peak-lbl">Peak: 0m</span>
+          </div>
+          <div id="rhythm-bars" class="rhythm-bars"></div>
+        </div>
+
+        <div id="neuro-card" class="neuro-card">
+          <div class="neuro-top">
+            <span id="neuro-stage-badge" class="neuro-stage-badge font-mono">STAGE 0 · BASELINE</span>
+          </div>
+          <div id="neuro-title" class="neuro-title">Baseline State</div>
+          <p id="neuro-desc" class="neuro-desc">Baseline state: no cumulative meditation adaptation yet. Your first session initiates acute autonomic down-regulation.</p>
+          <div id="neuro-tags" class="neuro-tags"></div>
+        </div>
+      </section>
+
+      <!-- CARD 2: DAILY READING TRACKER -->
+      <section class="glass-panel card-panel" aria-labelledby="read-heading">
+        <div class="card-header">
+          <div>
+            <div class="card-kicker">Daily Discipline</div>
+            <h2 id="read-heading" class="card-title">Daily Reading Attendance</h2>
+          </div>
+          <span id="read-count-pill" class="phase-roman-badge font-mono" style="height:28px;padding:0 10px;">0 / 0</span>
+        </div>
+
+        <div id="read-locked-banner" class="locked-banner hidden">
+          Reading attendance begins counting at 00:00:00 on Monday, 14 December 2026.
+        </div>
+
+        <div class="reading-top-row">
+          <div class="ring-wrap" aria-label="Reading attendance percentage">
+            <svg class="ring-svg" viewBox="0 0 118 118">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e8c888" />
+                  <stop offset="100%" stop-color="#4ad6c8" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="59" cy="59" r="50" />
+              <circle id="read-ring-fg" class="ring-fg" cx="59" cy="59" r="50" />
+            </svg>
+            <div class="ring-center">
+              <div id="read-pct-val" class="ring-pct font-mono">0%</div>
+              <div class="ring-sub">Attendance</div>
+            </div>
+          </div>
+
+          <div class="reading-side">
+            <button id="btn-read-today" class="read-check-btn" type="button">
+              <svg id="read-check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="9"/>
+              </svg>
+              <span id="read-check-label">Mark Today as Read</span>
+            </button>
+
+            <div class="reading-streaks">
+              <div class="stat-tile">
+                <div id="read-cur-streak" class="stat-tile-val teal font-mono">0d</div>
+                <div class="stat-tile-lbl">Current Streak</div>
+              </div>
+              <div class="stat-tile">
+                <div id="read-best-streak" class="stat-tile-val gold font-mono">0d</div>
+                <div class="stat-tile-lbl">Best Streak</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="constellation-box">
+          <div class="constellation-header font-mono">
+            <span>26-Week Constellation (Mon–Sun)</span>
+            <span>Tap elapsed days to toggle</span>
+          </div>
+          <div id="constellation-scroll" class="constellation-scroll">
+            <div id="constellation-grid" class="constellation-grid"></div>
+          </div>
+          <div id="constellation-tooltip" class="constellation-tooltip font-mono">Hover or tap any day to inspect</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         CARD 3 (FULL WIDTH): DAILY LEXICON & SPACED-REPETITION RECALL
+         =================================================================== -->
+    <section class="glass-panel card-panel" aria-labelledby="lex-heading">
+      <div class="card-header">
+        <div>
+          <div class="card-kicker">Articulate Mind</div>
+          <h2 id="lex-heading" class="card-title">Daily Lexicon</h2>
+        </div>
+
+        <div class="lexicon-header-right">
+          <div class="seg-tabs" role="tablist">
+            <button id="tab-lex-today" class="seg-tab active" type="button" role="tab" aria-selected="true">Today's Word</button>
+            <button id="tab-lex-recall" class="seg-tab" type="button" role="tab" aria-selected="false">Recall</button>
+          </div>
+          <button id="btn-lex-archive" class="btn-ghost-sm" type="button">Archive</button>
+        </div>
+      </div>
+
+      <div id="lexicon-body"></div>
+    </section>
+
+    <!-- ===================================================================
+         MINIMAL FOOTER WITH BACKUP & 2-STEP RESET
+         =================================================================== -->
+    <footer class="app-footer">
+      <div class="font-mono">Project Evolve · Stored on this device <span id="sync-status">· Cloud sync off</span></div>
+      <div class="footer-actions">
+        <button id="btn-sync" class="footer-btn" type="button">Cloud Sync</button>
+        <button id="btn-export" class="footer-btn" type="button">Export Backup</button>
+        <button id="btn-import" class="footer-btn" type="button">Import Backup</button>
+        <input id="import-file-input" type="file" accept="application/json" class="hidden" />
+        <button id="btn-reset" class="footer-btn danger" type="button">Reset Data</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- UNLOCKED NEUROSCIENCE LOG MODAL -->
+  <div id="modal-neuro" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-neuro-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-neuro-title" class="modal-title">Unlocked Neuroscience Log</h3>
+        <button class="btn-ghost-sm" type="button" data-close-modal="modal-neuro">Close</button>
+      </div>
+      <div id="modal-neuro-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- LEXICON ARCHIVE MODAL -->
+  <div id="modal-archive" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-archive-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-archive-title" class="modal-title">Unlocked Lexicon Archive</h3>
+        <button class="btn-ghost-sm" type="button" data-close-modal="modal-archive">Close</button>
+      </div>
+      <div class="modal-body">
+        <input id="archive-search-input" class="custom-input" type="search" placeholder="Search unlocked words or definitions…" aria-label="Search unlocked words" />
+        <div id="modal-archive-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOUD SYNC MODAL -->
+  <div id="modal-sync" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-sync-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-sync-title" class="modal-title">Cloud Sync</h3>
+        <button class="btn-ghost-sm" type="button" data-close-modal="modal-sync">Close</button>
+      </div>
+      <div class="modal-body">
+        <div id="sync-modal-status" class="font-mono" style="color:var(--teal);font-size:13px;">Cloud sync off</div>
+        <p style="color:var(--text-secondary);font-size:14px;line-height:1.5;margin:0;">Backs up every change to a private GitHub Gist. If your browser data is wiped, open your private restore link (or your Home Screen shortcut made from it) and everything comes back. Keep the link to yourself: it contains your sync key.</p>
+        <input id="sync-token-input" class="custom-input" type="password" autocomplete="off" placeholder="GitHub token (gist scope only)" aria-label="GitHub token" />
+        <input id="sync-gist-input" class="custom-input" type="text" autocomplete="off" placeholder="Gist ID (leave blank to create one)" aria-label="Gist ID" />
+        <div class="footer-actions" style="justify-content:flex-start;">
+          <button id="btn-sync-connect" class="footer-btn" type="button">Connect</button>
+          <button id="btn-sync-copy" class="footer-btn" type="button">Copy Restore Link</button>
+          <button id="btn-sync-now" class="footer-btn" type="button">Sync Now</button>
+          <button id="btn-sync-off" class="footer-btn danger" type="button">Disconnect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-bar" class="toast-bar" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. STRICT PROJECT WINDOW & DST-SAFE CALENDAR INDEXING
+      // =====================================================================
+      const STORAGE_KEY = 'project_evolve_v1';
+      const LAUNCH_UTC = Date.UTC(2026, 11, 14); // Mon 14 Dec 2026
+      const TARGET_UTC = Date.UTC(2027, 5, 14);  // Mon 14 Jun 2027
+      const LAUNCH_LOCAL = new Date(2026, 11, 14, 0, 0, 0, 0);
+      const TARGET_LOCAL = new Date(2027, 5, 14, 0, 0, 0, 0);
+      const TOTAL_COUNTDOWN_MS = TARGET_LOCAL.getTime() - LAUNCH_LOCAL.getTime();
+      const TOTAL_LOG_DAYS = 183; // Dec 14, 2026 (idx 0) through Jun 14, 2027 (idx 182)
+
+      // Build canonical 183 project days using UTC calendar math (immune to UK BST shift)
+      const PROJECT_DAYS = [];
+      for (let i = 0; i < TOTAL_LOG_DAYS; i++) {
+        const d = new Date(LAUNCH_UTC + i * 86400000);
+        const y = d.getUTCFullYear();
+        const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(d.getUTCDate()).padStart(2, '0');
+        PROJECT_DAYS.push({
+          idx: i,
+          key: `${y}-${m}-${day}`,
+          utcDate: d
+        });
+      }
+
+      function getLocalDayKey(now) {
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      // Returns -1 before Dec 14, 0 on Dec 14, ..., 182 on Jun 14, >182 after Jun 14
+      function getDayIndex(now) {
+        const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        return Math.round((todayUtc - LAUNCH_UTC) / 86400000);
+      }
+
+      function getElapsedLogCount(now) {
+        if (now.getTime() < LAUNCH_LOCAL.getTime()) return 0;
+        const idx = getDayIndex(now);
+        return Math.max(0, Math.min(TOTAL_LOG_DAYS, idx + 1));
+      }
+
+      function isProjectActive(now) {
+        return now.getTime() >= LAUNCH_LOCAL.getTime() && getDayIndex(now) < TOTAL_LOG_DAYS;
+      }
+
+      function formatNiceDate(utcDate) {
+        return utcDate.toLocaleDateString('en-GB', {
+          weekday: 'short',
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'UTC'
+        });
+      }
+
+      // =====================================================================
+      // 2. HIDDEN SCIENCE-BACKED MEDITATION CHECKPOINTS
+      //    (Locked stages are NEVER revealed in UI)
+      // =====================================================================
+      const NEURO_STAGES = [
+        {
+          stage: 0,
+          min: 0,
+          title: 'Baseline State',
+          desc: 'Baseline state: no cumulative meditation adaptation yet. Your first session initiates acute autonomic down-regulation.',
+          tags: ['Baseline']
+        },
+        {
+          stage: 1,
+          min: 15,
+          title: 'Acute Parasympathetic Shift',
+          desc: 'Sustained slow-breath awareness activates vagal efferents, nudging heart-rate variability upward and lowering acute sympathetic arousal.',
+          tags: ['Vagal Tone', 'HRV Shift']
+        },
+        {
+          stage: 2,
+          min: 60,
+          title: 'Attentional Noticing',
+          desc: 'Early frontoparietal engagement sharpens meta-awareness—you begin catching mind-wandering seconds sooner rather than minutes later.',
+          tags: ['Salience Network', 'Meta-Awareness']
+        },
+        {
+          stage: 3,
+          min: 180,
+          title: 'Reduced Stress Reactivity',
+          desc: 'Repeated non-reactive observation begins dampening acute cortisol spikes and shortening emotional recovery time after daily friction.',
+          tags: ['HPA Axis', 'Stress Buffer']
+        },
+        {
+          stage: 4,
+          min: 450,
+          title: 'Sustained-Attention Stability',
+          desc: 'Dorsal attention network efficiency strengthens, reducing micro-lapses in focus and improving working-memory shielding against distractions.',
+          tags: ['Dorsal Attention', 'Working Memory']
+        },
+        {
+          stage: 5,
+          min: 900,
+          title: 'MBSR Functional Connectivity',
+          desc: 'Comparable to an 8-week mindfulness-based stress reduction course: stronger functional coupling between prefrontal control regions and limbic circuitry.',
+          tags: ['Prefrontal–Limbic', '8-Week Benchmark']
+        },
+        {
+          stage: 6,
+          min: 1620,
+          title: 'Structural Neuroplasticity Threshold',
+          desc: 'Aligned with Hölzel & Lazar (~27h) MRI benchmarks associated with increased gray-matter density in the hippocampus and temporo-parietal junction.',
+          tags: ['Hippocampal Density', 'Neuroplasticity']
+        },
+        {
+          stage: 7,
+          min: 3000,
+          title: 'Default Mode Quieting',
+          desc: 'At 50 cumulative hours, self-referential rumination in the posterior cingulate cortex and medial prefrontal cortex quiets measurably even at rest.',
+          tags: ['DMN Attenuation', '50h Milestone']
+        },
+        {
+          stage: 8,
+          min: 4800,
+          title: 'Amygdala Attenuation & Equanimity',
+          desc: 'At 80 hours, top-down emotional regulation stabilizes; threat-detection reactivity in the amygdala softens under cognitive and interpersonal pressure.',
+          tags: ['Amygdala Regulation', '80h Milestone']
+        },
+        {
+          stage: 9,
+          min: 6600,
+          title: 'Metacognitive Stability',
+          desc: 'At 110 hours, cognitive decentering becomes habitual—thoughts and impulses are experienced as transient mental events rather than imperatives.',
+          tags: ['Decentering', '110h Milestone']
+        },
+        {
+          stage: 10,
+          min: 9000,
+          title: 'Enduring Trait-Level Resilience',
+          desc: 'At 150 hours, state-level calm consolidates into trait-level neurocognitive resilience, marked by steady baseline clarity and low cognitive friction.',
+          tags: ['Trait Resilience', '150h Apex']
+        }
+      ];
+
+      // =====================================================================
+      // 3. DAILY LEXICON — 183 CURATED EVERYDAY-ELEVATING WORDS
+      //    Format: [word, partOfSpeech, definition, "syn1, syn2", example]
+      // =====================================================================
+      const LEXICON = [
+        ["Lucid","adj.","Expressed clearly and easy to understand.","clear, coherent","Her explanation of the new strategy was refreshingly lucid."],
+        ["Pragmatic","adj.","Dealing with things sensibly and realistically rather than theoretically.","practical, realistic","We took a pragmatic approach and shipped the core features first."],
+        ["Nuance","noun","A subtle difference in meaning, tone, or expression.","subtlety, shade","Understanding the nuance in his feedback helped me improve the draft."],
+        ["Candid","adj.","Truthful and straightforward without being evasive.","frank, direct","I appreciate your candid assessment of how the presentation went."],
+        ["Tenacious","adj.","Persistent and unwilling to give up easily.","determined, resolute","Her tenacious focus carried the project across the finish line."],
+        ["Concise","adj.","Giving a lot of information clearly in very few words.","brief, succinct","Keep the summary concise so everyone can read it in two minutes."],
+        ["Cogent","adj.","Clear, logical, and convincing.","compelling, persuasive","He made a cogent case for moving the deadline back by a week."],
+        ["Adept","adj.","Very skilled or proficient at something.","skilled, proficient","She became adept at steering difficult meetings toward a decision."],
+        ["Alacrity","noun","Brisk and cheerful readiness.","eagerness, willingness","He accepted the challenge with surprising alacrity."],
+        ["Amicable","adj.","Characterized by friendliness and absence of discord.","friendly, cordial","Despite their differences, they reached an amicable agreement."],
+        ["Astute","adj.","Having an ability to accurately assess situations and turn them to advantage.","shrewd, sharp","That was an astute observation about why customers were dropping off."],
+        ["Bolster","verb","To support, strengthen, or prop up.","reinforce, strengthen","The new data helped bolster our confidence in the plan."],
+        ["Brevity","noun","Concise and exact use of words in writing or speech.","conciseness, shortness","Good emails value brevity over unnecessary formality."],
+        ["Catalyst","noun","A person or thing that precipitates a meaningful change.","spark, trigger","Moving to a new city was the catalyst for her creative breakthrough."],
+        ["Circumspect","adj.","Wary and unwilling to take unnecessary risks.","cautious, prudent","He remained circumspect before signing the long-term lease."],
+        ["Coalesce","verb","To come together to form one unified whole.","merge, unite","Over several weeks, our rough ideas began to coalesce into a real plan."],
+        ["Complacent","adj.","Showing uncritical satisfaction with oneself or current achievements.","smug, self-satisfied","We cannot afford to get complacent just because last month went well."],
+        ["Concur","verb","To be of the same opinion; to agree.","agree, align","Both reviewers concur that the second chapter is the strongest."],
+        ["Conducive","adj.","Making a certain situation or outcome likely or possible.","favorable, helpful","A quiet, phone-free desk is far more conducive to deep work."],
+        ["Consensus","noun","General agreement among a group.","agreement, harmony","It took an hour of debate, but we finally reached a consensus."],
+        ["Corroborate","verb","To confirm or give support to a statement or finding.","confirm, verify","Two independent reports corroborate what she noticed earlier."],
+        ["Credible","adj.","Able to be believed; convincing.","believable, trustworthy","They offered a credible timeline for completing the renovation."],
+        ["Culminate","verb","To reach a climax or point of highest development.","peak, conclude","Months of quiet preparation will culminate in June's final review."],
+        ["Deft","adj.","Neatly skillful and quick in movement or execution.","nimble, adroit","With a deft edit, she cut three paragraphs down to one sharp line."],
+        ["Deliberate","adj.","Done consciously, carefully, and intentionally.","intentional, measured","He spoke in a calm, deliberate cadence that steadied the room."],
+        ["Discerning","adj.","Having or showing good judgment and taste.","selective, perceptive","She has a discerning eye for design details most people miss."],
+        ["Discourse","noun","Written or spoken communication or debate.","dialogue, discussion","We need more thoughtful discourse and less reactive arguing."],
+        ["Disparate","adj.","Essentially different in kind; not able to be compared.","distinct, contrasting","The book weaves three disparate stories into a single theme."],
+        ["Distill","verb","To extract the essential meaning or most important aspects of something.","condense, extract","Try to distill your main point into one clear sentence."],
+        ["Diverge","verb","To separate from another route and go in a different direction.","split, branch","Our opinions diverge slightly on how fast we should expand."],
+        ["Ebullient","adj.","Cheerful and full of energy.","exuberant, lively","Her ebullient mood lifted the entire team on Monday morning."],
+        ["Eclectic","adj.","Deriving ideas, style, or taste from a broad and diverse range of sources.","varied, diverse","His reading list is delightfully eclectic, mixing history with physics."],
+        ["Efficacy","noun","The ability to produce a desired or intended result.","effectiveness, potency","The study tested the efficacy of short daily walks on mood."],
+        ["Eloquent","adj.","Fluent, persuasive, and graceful in speaking or writing.","articulate, expressive","She gave an eloquent toast that left everyone smiling."],
+        ["Elucidate","verb","To make something clear; to explain.","clarify, illuminate","Could you elucidate how the new pricing affects existing members?"],
+        ["Emulate","verb","To match or surpass a person or achievement, typically by imitation.","model, mirror","Choose habits worth emulating rather than chasing quick hacks."],
+        ["Endemic","adj.","Regularly found among particular people or in a certain area.","widespread, ingrained","Burnout has become almost endemic in always-online work cultures."],
+        ["Engender","verb","To cause or give rise to a feeling, situation, or condition.","foster, generate","Consistent follow-through will naturally engender trust."],
+        ["Ephemeral","adj.","Lasting for a very short time.","fleeting, brief","The viral hype was ephemeral, fading before the week ended."],
+        ["Equanimity","noun","Mental calmness and composure, especially in a difficult situation.","composure, poise","He handled the unexpected delay with remarkable equanimity."],
+        ["Erratic","adj.","Not even or regular in pattern or movement; unpredictable.","irregular, inconsistent","His sleep schedule was erratic until he set a fixed bedtime."],
+        ["Esoteric","adj.","Intended for or likely to be understood by only a small number of people.","obscure, specialized","The paper was full of esoteric jargon that obscured a simple idea."],
+        ["Exemplify","verb","To be a typical or ideal example of.","illustrate, embody","Her daily routine exemplifies quiet, sustainable discipline."],
+        ["Exacerbate","verb","To make a problem, bad situation, or negative feeling worse.","worsen, aggravate","Skipping sleep will only exacerbate your afternoon brain fog."],
+        ["Expedite","verb","To make an action or process happen sooner or be accomplished more quickly.","accelerate, speed up","Sending the signed form today will expedite the approval."],
+        ["Explicit","adj.","Stated clearly and in detail, leaving no room for confusion.","clear, specific","Let's set explicit expectations before the project begins."],
+        ["Facetious","adj.","Treating serious issues with deliberately inappropriate humor.","flippant, tongue-in-cheek","I was only being facetious when I suggested moving to an island."],
+        ["Fastidious","adj.","Very attentive to and concerned about accuracy and detail.","meticulous, thorough","He is fastidious about keeping his workspace uncluttered."],
+        ["Feasible","adj.","Possible to do easily or conveniently.","viable, workable","Finishing the prototype by Friday is ambitious, yet feasible."],
+        ["Fervent","adj.","Having or displaying a passionate intensity.","passionate, ardent","She has been a fervent supporter of community libraries for years."],
+        ["Fickle","adj.","Changing frequently, especially as regards loyalties or interests.","changeable, unpredictable","Motivation is fickle, which is why habits matter more."],
+        ["Foment","verb","To instigate or stir up an undesirable sentiment or course of action.","provoke, incite","The rumor only served to foment unnecessary anxiety."],
+        ["Forthright","adj.","Direct and outspoken; straightforward and honest.","direct, candid","I prefer a forthright 'no' over a vague 'maybe later.'"],
+        ["Fortuitous","adj.","Happening by a lucky chance rather than intention.","fortunate, serendipitous","Running into my former mentor on the train was completely fortuitous."],
+        ["Frugal","adj.","Sparing or economical with regard to money or resources.","thrifty, economical","Being frugal on daily extras freed up budget for travel."],
+        ["Furtive","adj.","Attempting to avoid notice or attention, typically because of guilt.","secretive, stealthy","He cast a furtive glance at his watch during the long speech."],
+        ["Galvanize","verb","To shock or excite someone into taking action.","energize, spur","The tight deadline helped galvanize the whole group into motion."],
+        ["Garrulous","adj.","Excessively talkative, especially on trivial matters.","chatty, loquacious","Our garrulous taxi driver shared his entire life story in ten minutes."],
+        ["Gregarious","adj.","Fond of company; sociable.","sociable, outgoing","She is naturally gregarious and makes friends wherever she travels."],
+        ["Hackneyed","adj.","Lacking significance through having been overused.","cliché, stale","Avoid hackneyed phrases like 'think outside the box' in your pitch."],
+        ["Haphazard","adj.","Lacking any obvious principle of organization.","random, disorganized","My notes were haphazard until I started grouping them by week."],
+        ["Harbinger","noun","A person or thing that announces or signals the approach of another.","forerunner, sign","Longer, brighter evenings are a welcome harbinger of spring."],
+        ["Hegemony","noun","Leadership or dominance, especially by one group over others.","dominance, supremacy","No single platform holds permanent hegemony over how people read."],
+        ["Imminent","adj.","About to happen.","impending, approaching","Dark clouds on the horizon warned that a downpour was imminent."],
+        ["Immutable","adj.","Unchanging over time or unable to be changed.","unchangeable, fixed","Your past habits are not immutable; they shift with repetition."],
+        ["Impartial","adj.","Treating all rivals or disputants equally; fair and just.","unbiased, neutral","We asked an impartial colleague to review both proposals."],
+        ["Impede","verb","To delay or prevent someone or something by obstructing them.","hinder, obstruct","Constant notifications impede your ability to finish complex work."],
+        ["Imperative","adj.","Of vital importance; crucial.","essential, vital","Clear communication is imperative when timelines get tight."],
+        ["Implicit","adj.","Suggested though not directly expressed.","implied, unspoken","There was an implicit understanding that we would split the bill."],
+        ["Impromptu","adj.","Done without being planned, organized, or rehearsed.","spontaneous, unscripted","We held an impromptu brainstorming session over coffee."],
+        ["Inadvertent","adj.","Not resulting from or achieved through deliberate planning.","unintentional, accidental","The delay was caused by an inadvertent typo in the address."],
+        ["Incisive","adj.","Intelligently analytical and clear-thinking.","sharp, penetrating","Her incisive question cut straight to the heart of the issue."],
+        ["Incongruous","adj.","Not in harmony or keeping with the surroundings or other aspects.","out of place, mismatched","The neon sign looked incongruous on the quiet historic street."],
+        ["Indelible","adj.","Making marks that cannot be removed; not able to be forgotten.","lasting, permanent","That solo trip left an indelible impression on how I see the world."],
+        ["Indifferent","adj.","Having no particular interest or sympathy; unconcerned.","unconcerned, apathetic","He seemed indifferent to the hype surrounding the new gadget."],
+        ["Indolent","adj.","Wanting to avoid activity or exertion; lazy.","sluggish, idle","We spent a blissfully indolent Sunday afternoon reading in the park."],
+        ["Inevitable","adj.","Certain to happen; unavoidable.","unavoidable, certain","Small setbacks are inevitable whenever you learn something worthwhile."],
+        ["Ingenious","adj.","Clever, original, and inventive.","inventive, resourceful","She came up with an ingenious way to organize cables behind the desk."],
+        ["Inherent","adj.","Existing in something as a permanent, essential attribute.","built-in, intrinsic","There is an inherent risk in waiting until the last minute."],
+        ["Innocuous","adj.","Not harmful or offensive.","harmless, benign","What sounded like an innocuous comment sparked a lively debate."],
+        ["Insatiable","adj.","Impossible to satisfy.","unquenchable, relentless","He has an insatiable curiosity about how everyday systems work."],
+        ["Insidious","adj.","Proceeding in a gradual, subtle way, but with harmful effects.","subtle, creeping","Doomscrolling is insidious because ten minutes quietly becomes an hour."],
+        ["Insular","adj.","Ignorant of or uninterested in cultures, ideas, or peoples outside one's own.","narrow-minded, isolated","Reading widely prevents your thinking from becoming insular."],
+        ["Intangible","adj.","Unable to be touched or grasped; not having physical presence.","abstract, nonphysical","Good mentorship brings intangible benefits that compound over years."],
+        ["Intrepid","adj.","Fearless and adventurous.","bold, fearless","The intrepid hikers set out before sunrise to catch the clear view."],
+        ["Intrinsic","adj.","Belonging naturally; essential.","inherent, core","The intrinsic joy of learning outlasts any external reward."],
+        ["Inundate","verb","To overwhelm someone with things or people to be dealt with.","flood, overwhelm","After the announcement, her inbox was inundated with questions."],
+        ["Irascible","adj.","Having or showing a tendency to be easily angered.","irritable, short-tempered","Lack of lunch makes even the calmest person slightly irascible."],
+        ["Juxtapose","verb","To place or deal with close together for contrasting effect.","contrast, compare","The documentary juxtaposes quiet rural life with bustling megacities."],
+        ["Kinetic","adj.","Relating to or resulting from motion; lively and energetic.","dynamic, energetic","The studio had a kinetic energy right before the doors opened."],
+        ["Laconic","adj.","Using very few words.","terse, concise","His laconic reply—just 'Done.'—told us everything we needed."],
+        ["Lament","verb","To express passionate grief, regret, or disappointment about.","mourn, bemoan","People often lament how fast a year passes when routines blur together."],
+        ["Latent","adj.","Existing but not yet developed or manifest; hidden.","dormant, untapped","Daily practice helps unlock latent skills you didn't know you had."],
+        ["Laudable","adj.","Deserving praise and commendation.","praiseworthy, admirable","Her commitment to reading every single evening is genuinely laudable."],
+        ["Lethargic","adj.","Affected by sluggishness and lack of energy.","sluggish, listless","A heavy lunch left me feeling lethargic during the afternoon call."],
+        ["Levity","noun","Humor or frivolity, especially the treatment of a serious matter with humor.","lightness, humor","A touch of levity helped ease the tension in the interview room."],
+        ["Lithe","adj.","Thin, supple, and graceful.","agile, limber","Stretching every morning kept his posture noticeably more lithe."],
+        ["Loquacious","adj.","Tending to talk a great deal.","talkative, voluble","Once the topic turned to cinema, he became unexpectedly loquacious."],
+        ["Luminous","adj.","Full of or shedding light; bright and shining.","radiant, glowing","The skyline looked luminous against the deep twilight sky."],
+        ["Magnanimous","adj.","Generous or forgiving, especially toward a rival or less powerful person.","generous, noble","She was magnanimous in victory, praising her opponent's preparation."],
+        ["Malleable","adj.","Easily influenced, trained, or shaped.","adaptable, pliable","The adult brain remains far more malleable than people once believed."],
+        ["Maverick","noun","An independent-minded person who does not conform to convention.","nonconformist, trailblazer","He was a quiet maverick who built his career outside the usual path."],
+        ["Meticulous","adj.","Showing great attention to detail; very careful and precise.","thorough, exact","Her meticulous preparation made the complex launch look effortless."],
+        ["Mitigate","verb","To make something less severe, serious, or painful.","reduce, lessen","Leaving ten minutes early helps mitigate the stress of traffic."],
+        ["Modicum","noun","A small quantity of a particular thing, especially something desirable.","small amount, bit","Even a modicum of daily structure makes weekends feel more restful."],
+        ["Mollify","verb","To appease the anger or anxiety of someone.","soothe, calm","A sincere apology did more to mollify him than any excuse could."],
+        ["Mundane","adj.","Lacking interest or excitement; dull and ordinary.","ordinary, everyday","Mindfulness turns even mundane chores into moments of calm."],
+        ["Myriad","noun","A countless or extremely great number.","multitude, host","There are a myriad of small ways to sharpen your focus each day."],
+        ["Nascent","adj.","Just coming into existence and beginning to display signs of future potential.","emerging, budding","We are still in the nascent stages of this new habit."],
+        ["Nebulous","adj.","In the form of a cloud or haze; vague or ill-defined.","vague, hazy","His goal felt nebulous until he wrote down a concrete date."],
+        ["Nonchalant","adj.","Feeling or appearing casually calm and relaxed.","casual, unbothered","She gave a nonchalant shrug, completely unfazed by the sudden change."],
+        ["Nostalgia","noun","A sentimental longing or wistful affection for the past.","longing, remembrance","Hearing that old track triggered an instant wave of nostalgia."],
+        ["Novel","adj.","Interestingly new or unusual.","original, fresh","They proposed a novel solution that cut the process in half."],
+        ["Obdurate","adj.","Stubbornly refusing to change one's opinion or course of action.","stubborn, unyielding","Despite clear evidence, he remained obdurate in his first assumption."],
+        ["Obfuscate","verb","To render obscure, unclear, or unintelligible.","confuse, muddle","Dense corporate buzzwords only obfuscate what the team actually means."],
+        ["Oblivious","adj.","Not aware of or not concerned about what is happening around one.","unaware, heedless","With headphones on, he was completely oblivious to the rain outside."],
+        ["Obsolete","adj.","No longer produced or used; out of date.","outdated, antiquated","Rapid updates can make last year's workflow feel obsolete."],
+        ["Obstinate","adj.","Stubbornly refusing to change one's opinion despite persuasion.","headstrong, stubborn","An obstinate cold kept him indoors for the whole weekend."],
+        ["Omnipresent","adj.","Widely or constantly encountered; common or widespread.","everywhere, pervasive","Short-form videos have become omnipresent in modern downtime."],
+        ["Onerous","adj.","Involving an amount of effort and difficulty that is oppressively burdensome.","burdensome, taxing","Breaking the onerous task into twenty-minute blocks made it painless."],
+        ["Opaque","adj.","Not able to be seen through; hard to understand.","unclear, obscure","The fee structure was so opaque that nobody knew the real total."],
+        ["Opportune","adj.","Done or occurring at a favorable or useful time.","timely, well-timed","Her message arrived at an opportune moment just before I booked."],
+        ["Ostensible","adj.","Stated or appearing to be true, but not necessarily so.","apparent, seeming","The ostensible reason for the meeting was updates, though it was really a celebration."],
+        ["Palpable","adj.","So intense as to seem almost tangible.","tangible, unmistakable","There was a palpable sense of relief once the exam ended."],
+        ["Panacea","noun","A solution or remedy for all difficulties or diseases.","cure-all, universal fix","Meditation isn't a panacea, but it steadily raises your baseline calm."],
+        ["Paradigm","noun","A typical example, pattern, or underlying framework of something.","model, framework","Remote work triggered a lasting paradigm shift in how teams collaborate."],
+        ["Paradox","noun","A seemingly absurd or contradictory statement that may prove to be true.","contradiction, irony","It is a paradox that slowing down often helps you finish faster."],
+        ["Parsimonious","adj.","Unwilling to spend money or use resources; overly frugal.","stingy, sparing","Be parsimonious with your attention—it is your scarcest resource."],
+        ["Pedantic","adj.","Excessively concerned with minor details or rules.","nitpicky, fussy","Not to be pedantic, but the meeting actually starts at half past."],
+        ["Pellucid","adj.","Translucently clear; easily understood.","crystal-clear, lucid","Her pellucid prose makes complex neuroscience effortless to read."],
+        ["Penchant","noun","A strong or habitual liking for something or tendency to do something.","fondness, inclination","He has a penchant for late-night walks when the streets are quiet."],
+        ["Perfunctory","adj.","Carried out with a minimum of effort or reflection.","cursory, half-hearted","A perfunctory skim won't help you retain what the chapter argues."],
+        ["Permeate","verb","To spread throughout something; pervade.","pervade, saturate","A quiet optimism began to permeate his daily outlook."],
+        ["Pernicious","adj.","Having a harmful effect, especially in a gradual or subtle way.","harmful, destructive","Constant comparison is a pernicious habit that drains real progress."],
+        ["Perspicacious","adj.","Having a ready insight into and understanding of things.","perceptive, astute","Her perspicacious feedback spotted a flaw nobody else caught."],
+        ["Pertinent","adj.","Relevant or applicable to a particular matter.","relevant, apposite","Let's stick to the facts most pertinent to today's decision."],
+        ["Pervasive","adj.","Spreading widely throughout an area or a group of people.","widespread, prevalent","There is a pervasive myth that willpower alone builds habits."],
+        ["Placate","verb","To make someone less angry or hostile.","appease, pacify","Offering a clear timeline helped placate the frustrated client."],
+        ["Plausible","adj.","Seeming reasonable or probable.","believable, credible","That sounds like a completely plausible explanation for the delay."],
+        ["Plethora","noun","A large or excessive amount of something.","abundance, surplus","We have a plethora of tools, yet simplicity still wins."],
+        ["Poignant","adj.","Evoking a keen sense of sadness or deep emotional resonance.","moving, touching","The final chapter offered a poignant reminder of how quickly years pass."],
+        ["Polarize","verb","To divide or cause to divide into two sharply contrasting groups.","divide, split","Online headlines are designed to polarize rather than inform."],
+        ["Pragmatism","noun","A sensible, realistic attitude focused on practical results.","practicality, realism","Quiet pragmatism beats grand plans that never leave the notebook."],
+        ["Precarious","adj.","Not securely held or in position; dangerously likely to fall or collapse.","unstable, shaky","Balancing three major projects at once felt precarious."],
+        ["Preclude","verb","To prevent from happening; make impossible.","prevent, rule out","A busy morning shouldn't preclude five quiet minutes of breathing."],
+        ["Precocious","adj.","Having developed certain abilities or proclivities at an earlier age than usual.","advanced, gifted","She was a precocious reader who finished novels before age eight."],
+        ["Predilection","noun","A preference or special liking for something.","preference, leaning","He has a predilection for strong black coffee and early mornings."],
+        ["Preeminent","adj.","Surpassing all others; very distinguished in some way.","foremost, leading","Consistency is the preeminent driver of long-term transformation."],
+        ["Prescient","adj.","Having or showing knowledge of events before they take place.","far-sighted, perceptive","Looking back, his advice to start small turned out to be prescient."],
+        ["Proclivity","noun","A tendency to choose or do something regularly.","inclination, tendency","She has a natural proclivity for turning messy ideas into clean systems."],
+        ["Prodigious","adj.","Remarkably or impressively great in extent, size, or degree.","extraordinary, immense","Over six months, small daily efforts add up to a prodigious total."],
+        ["Prolific","adj.","Producing much fruit, foliage, or many works.","productive, abundant","By writing just one page a day, he became surprisingly prolific."],
+        ["Propensity","noun","An inclination or natural tendency to behave in a particular way.","tendency, inclination","When tired, we all have a propensity to take the easiest shortcut."],
+        ["Prosaic","adj.","Having the style or diction of prose; commonplace or unromantic.","ordinary, matter-of-fact","The real secret to mastery is far more prosaic than people expect."],
+        ["Prudent","adj.","Acting with or showing care and thought for the future.","wise, sensible","It is prudent to back up your data before making big changes."],
+        ["Pugnacious","adj.","Eager or quick to argue, quarrel, or fight.","combative, feisty","There is no need to get pugnacious over a friendly debate."],
+        ["Quintessential","adj.","Representing the most perfect or typical example of a quality or class.","classic, archetypal","A crisp autumn morning in London is the quintessential walking weather."],
+        ["Quixotic","adj.","Exceedingly idealistic; unrealistic and impractical.","idealistic, starry-eyed","Rebuilding your entire life in one weekend is a quixotic goal."],
+        ["Rancor","noun","Bitterness or resentfulness, especially when long-standing.","bitterness, resentment","They settled the dispute cleanly and moved on without rancor."],
+        ["Recalcitrant","adj.","Having an obstinately uncooperative attitude toward authority or discipline.","defiant, unruly","Even a recalcitrant mind settles down once you stop fighting thoughts."],
+        ["Reconcile","verb","To restore friendly relations or make two things compatible.","harmonize, resolve","It took time to reconcile his ambition with the need for rest."],
+        ["Redundant","adj.","Not or no longer needed or useful; superfluous.","unnecessary, repetitive","Cutting redundant steps made the morning routine effortless."],
+        ["Refute","verb","To prove a statement or theory to be wrong or false.","disprove, rebut","The updated numbers cleanly refute the earlier assumption."],
+        ["Relegate","verb","To consign or dismiss to an inferior rank or position.","demote, sideline","Relegate your phone to another room while you read."],
+        ["Resilient","adj.","Able to withstand or recover quickly from difficult conditions.","tough, adaptable","A resilient routine bends on chaotic days instead of breaking."],
+        ["Resolute","adj.","Admirably purposeful, determined, and unwavering.","determined, steadfast","She remained resolute about protecting her evening reading hour."],
+        ["Reticent","adj.","Not revealing one's thoughts or feelings readily.","reserved, quiet","He is reticent in large groups but insightful one-on-one."],
+        ["Revere","verb","To feel deep respect or admiration for something.","admire, honor","We often revere talent while overlooking the quiet hours behind it."],
+        ["Sagacious","adj.","Having or showing keen mental discernment and good judgment.","wise, perceptive","Her sagacious advice saved me from an expensive mistake."],
+        ["Salient","adj.","Most noticeable or important.","key, prominent","Let's focus on the three most salient points from the report."],
+        ["Sanguine","adj.","Optimistic or positive, especially in an apparently bad or difficult situation.","optimistic, upbeat","Despite the slow start, he stayed sanguine about the final outcome."],
+        ["Scrupulous","adj.","Diligent, thorough, and extremely attentive to details.","conscientious, meticulous","She is scrupulous about keeping promises, even small ones."],
+        ["Serendipity","noun","The occurrence of finding valuable or agreeable things not sought for.","good fortune, chance","Browsing a physical bookshop still invites real serendipity."],
+        ["Skepticism","noun","A skeptical attitude; doubt as to the truth of something.","doubt, questioning","Healthy skepticism helps you separate real science from hype."],
+        ["Solicitous","adj.","Characterized by or showing interest, care, or concern.","attentive, caring","He was genuinely solicitous, checking in after a tough week."],
+        ["Soporific","adj.","Tending to induce drowsiness or sleep.","sleep-inducing, drowsy","The warm rain against the window had a wonderfully soporific effect."],
+        ["Spurious","adj.","Not being what it purports to be; false or fake.","false, bogus","Don't get distracted by spurious claims that promise overnight IQ gains."],
+        ["Staid","adj.","Sedate, respectable, and unadventurous.","sober, conventional","The staid exterior of the building hid a vibrant modern studio."],
+        ["Steadfast","adj.","Resolutely or dutifully firm and unwavering.","unwavering, loyal","Steadfast daily effort outperforms occasional bursts of inspiration."],
+        ["Stoic","adj.","Enduring pain or hardship without showing feelings or complaining.","composed, resilient","He took the unexpected setback with calm, stoic grace."],
+        ["Stringent","adj.","Strict, precise, and exacting.","strict, rigorous","The lab applied stringent controls before publishing its findings."],
+        ["Succinct","adj.","Briefly and clearly expressed.","concise, crisp","Her succinct summary captured the entire book in five bullets."],
+        ["Superfluous","adj.","Unnecessary, especially through being more than enough.","excess, needless","Strip away superfluous features until only the essentials remain."],
+        ["Synergy","noun","The interaction of elements that produces a combined effect greater than the sum.","combined power, harmony","There is quiet synergy between daily meditation, reading, and sleep."],
+        ["Tacit","adj.","Understood or implied without being stated.","unspoken, implicit","We had a tacit agreement to keep Sundays free of work talk."],
+        ["Taciturn","adj.","Reserved or uncommunicative in speech; saying little.","quiet, reserved","Though taciturn at first, he opened up once we talked about books."],
+        ["Tangible","adj.","Perceptible by touch; clear and definite; real.","concrete, real","Six months of steady practice leaves tangible proof of who you are becoming."],
+        ["Tenuous","adj.","Very weak or slight.","fragile, flimsy","The connection between those two trends turned out to be tenuous."],
+        ["Terse","adj.","Sparing in the use of words; abrupt.","brief, curt","His terse note wasn't rude—he was simply boarding a flight."],
+        ["Tranquil","adj.","Free from disturbance; calm.","peaceful, serene","Ten minutes of stillness can make a hectic evening feel tranquil."],
+        ["Transient","adj.","Lasting only for a short time; impermanent.","temporary, fleeting","Stressful moods are transient when you observe them without clinging."],
+        ["Trenchant","adj.","Vigorous or incisive in expression or style.","sharp, incisive","She wrote a trenchant critique that reshaped the whole conversation."],
+        ["Ubiquitous","adj.","Present, appearing, or found everywhere.","everywhere, pervasive","Coffee shops with laptops have become ubiquitous across the city."],
+        ["Unanimous","adj.","Two or more people fully in agreement.","united, agreed","The decision to extend the trip by two days was unanimous."],
+        ["Unassuming","adj.","Not pretentious or arrogant; modest.","modest, humble","He has an unassuming manner that puts everyone immediately at ease."],
+        ["Undermine","verb","To lessen the effectiveness, power, or ability of, especially gradually.","weaken, erode","Checking your phone first thing can quietly undermine your morning focus."],
+        ["Unequivocal","adj.","Leaving no doubt; unambiguous.","clear-cut, unmistakable","Her answer was unequivocal: she was all in."],
+        ["Unfettered","adj.","Released from restraint or inhibition.","unrestricted, free","Without notifications, his attention felt completely unfettered."],
+        ["Unilateral","adj.","Performed by or affecting only one person, group, or country.","one-sided, independent","Rather than making a unilateral call, she asked the team first."],
+        ["Unprecedented","adj.","Never done or known before.","unmatched, novel","He finished the six-month stretch with unprecedented consistency."],
+        ["Unravel","verb","To undo twisted threads or investigate and solve something complicated.","untangle, resolve","Writing thoughts down on paper helps unravel mental clutter."],
+        ["Unwieldy","adj.","Difficult to carry or move because of its size, shape, or weight.","clumsy, bulky","The old spreadsheet grew too unwieldy to update on a phone."],
+        ["Urbane","adj.","Suave, courteous, and refined in manner.","polished, sophisticated","He had an urbane charm that made hosting look effortless."],
+        ["Vacillate","verb","To alternate or waver between different opinions or actions.","waver, hesitate","Stop vacillating and commit to one clear direction for thirty days."],
+        ["Venerable","adj.","Accorded a great deal of respect, especially because of age or wisdom.","respected, esteemed","She quoted a venerable proverb that still feels modern today."],
+        ["Veracious","adj.","Speaking or representing the truth.","truthful, honest","A veracious journal entry is far more useful than a flattering one."],
+        ["Verbose","adj.","Using or expressed in more words than are needed.","wordy, long-winded","Editing out verbose phrases immediately sharpened the essay."],
+        ["Vernacular","noun","The language or dialect spoken by ordinary people in a region.","everyday speech, idiom","Good vocabulary blends naturally into your everyday vernacular."],
+        ["Vex","verb","To make someone feel annoyed, frustrated, or worried.","annoy, irritate","Small technical glitches used to vex me far more than they do now."],
+        ["Viable","adj.","Capable of working successfully; feasible.","workable, practical","Five minutes a day is always a viable starting point."],
+        ["Vicarious","adj.","Experienced in the imagination through the feelings or actions of another.","indirect, secondhand","Good biographies offer a vicarious lifetime of hard-won lessons."],
+        ["Vigilant","adj.","Keeping careful watch for possible danger or difficulties.","alert, watchful","Stay vigilant against letting one missed day turn into a missed week."],
+        ["Vindicate","verb","To clear someone of blame or prove a choice was right.","justify, validate","Six months of quiet progress will vindicate your patience."],
+        ["Virulent","adj.","Extremely severe, hostile, or harmful in its effects.","intense, bitter","Step away from virulent comment threads and protect your headspace."],
+        ["Visceral","adj.","Relating to deep inward feelings rather than to the intellect.","instinctive, gut-level","Finishing a long-term commitment brings a visceral sense of pride."],
+        ["Vivacious","adj.","Attractively lively and animated.","lively, spirited","Her vivacious storytelling kept the whole table laughing."],
+        ["Volatile","adj.","Liable to change rapidly and unpredictably, especially for the worse.","unstable, unpredictable","Energy levels feel less volatile when sleep and meals stay steady."],
+        ["Volition","noun","The faculty or power of using one's will.","free will, choice","He started the habit entirely of his own volition."],
+        ["Voracious","adj.","Wanting or devouring great quantities; engaging eagerly in an activity.","avid, eager","Over the spring, she became a voracious reader of history."],
+        ["Wane","verb","To decrease in vigor, power, or extent; become weaker.","fade, diminish","Excitement may wane after week three, which is when discipline takes over."],
+        ["Wary","adj.","Feeling or showing caution about possible dangers or problems.","cautious, guarded","Be wary of advice that sounds impressive but lacks real evidence."],
+        ["Whimsical","adj.","Playfully quaint or fanciful, especially in an appealing way.","playful, fanciful","The bookshop had a whimsical spiral staircase tucked in the corner."],
+        ["Wistful","adj.","Having or showing a feeling of vague or regretful longing.","nostalgic, longing","She felt a wistful pride looking back at where she started six months ago."],
+        ["Zealous","adj.","Having or showing great energy or enthusiasm in pursuit of a cause.","enthusiastic, devoted","Stay steady rather than overly zealous on day one so you last all 26 weeks."],
+        ["Zenith","noun","The time at which something is most powerful or successful.","peak, pinnacle","Arriving at June 14 with six months of compounding habits marks a new zenith."]
+      ];
+
+      // =====================================================================
+      // 4. STATE PERSISTENCE (SINGLE CLEAN LOCALSTORAGE KEY)
+      // =====================================================================
+      function defaultState() {
+        return {
+          timerHidden: false,
+          meditation: {
+            byDay: {},     // { 'YYYY-MM-DD': minutes }
+            history: []    // [{ dayKey, minutes }] for Undo
+          },
+          reading: {
+            byDay: {}      // { 'YYYY-MM-DD': true }
+          },
+          lexiconRecall: {} // { [wordIdx]: { attempts, correct, lastTested } }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+          return {
+            timerHidden: Boolean(parsed.timerHidden),
+            meditation: {
+              byDay: (parsed.meditation && typeof parsed.meditation.byDay === 'object' && parsed.meditation.byDay) || {},
+              history: (parsed.meditation && Array.isArray(parsed.meditation.history)) ? parsed.meditation.history : []
+            },
+            reading: {
+              byDay: (parsed.reading && typeof parsed.reading.byDay === 'object' && parsed.reading.byDay) || {}
+            },
+            lexiconRecall: (parsed.lexiconRecall && typeof parsed.lexiconRecall === 'object') ? parsed.lexiconRecall : {},
+            _updatedAt: Number(parsed._updatedAt) || 0
+          };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      function saveState(opts) {
+        if (!(opts && opts.fromCloud)) state._updatedAt = Date.now();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          showToast('Could not save to localStorage.');
+        }
+        if (!(opts && opts.fromCloud) && typeof scheduleCloudPush === 'function') scheduleCloudPush();
+      }
+
+      // =====================================================================
+      // 4b. FREE CLOUD SYNC (PRIVATE GITHUB GIST)
+      // Credentials live only on this device (localStorage) and in your
+      // private restore link (#sync=...). The URL fragment is never sent to
+      // the web server, and nothing secret is stored in the page's source.
+      // =====================================================================
+      const SYNC_KEY = 'project_evolve_sync';
+      const GIST_FILE = 'project-evolve.json';
+      let cloudPushTimer = null;
+      let cloudBusy = false;
+
+      function b64urlEncode(str) {
+        return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+      function b64urlDecode(str) {
+        str = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (str.length % 4) str += '=';
+        return decodeURIComponent(escape(atob(str)));
+      }
+      function getSyncCfg() {
+        try {
+          const c = JSON.parse(localStorage.getItem(SYNC_KEY) || 'null');
+          return (c && c.t) ? c : null;
+        } catch (e) { return null; }
+      }
+      function setSyncCfg(c) {
+        if (c) localStorage.setItem(SYNC_KEY, JSON.stringify(c));
+        else localStorage.removeItem(SYNC_KEY);
+      }
+      function readSyncFromHash() {
+        const m = (location.hash || '').match(/[#&]sync=([A-Za-z0-9_-]+)/);
+        if (!m) return null;
+        try {
+          const c = JSON.parse(b64urlDecode(m[1]));
+          if (c && c.t) return { t: String(c.t), g: c.g ? String(c.g) : '' };
+        } catch (e) {}
+        return null;
+      }
+      function restoreLink(c) {
+        return location.origin + location.pathname + '#sync=' + b64urlEncode(JSON.stringify({ t: c.t, g: c.g }));
+      }
+      function setSyncStatus(text) {
+        const el = document.getElementById('sync-status');
+        if (el) el.textContent = text;
+        const el2 = document.getElementById('sync-modal-status');
+        if (el2) el2.textContent = text;
+      }
+      function timeLabel(ts) {
+        const d = new Date(ts);
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+      async function gistRequest(method, path, body, keepalive) {
+        const c = getSyncCfg();
+        if (!c) throw new Error('No sync key');
+        const res = await fetch('https://api.github.com' + path, {
+          method,
+          keepalive: Boolean(keepalive),
+          cache: 'no-store',
+          headers: {
+            'Authorization': 'Bearer ' + c.t,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: body ? JSON.stringify(body) : undefined
+        });
+        if (!res.ok) throw new Error('GitHub ' + res.status);
+        return res.status === 204 ? null : res.json();
+      }
+      async function ensureGist() {
+        const c = getSyncCfg();
+        if (c.g) return c.g;
+        const files = {};
+        files[GIST_FILE] = { content: JSON.stringify(state) };
+        const g = await gistRequest('POST', '/gists', { description: 'Project Evolve private sync', public: false, files });
+        c.g = g.id;
+        setSyncCfg(c);
+        return c.g;
+      }
+      function scheduleCloudPush() {
+        if (!getSyncCfg()) return;
+        setSyncStatus('Cloud: saving…');
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = setTimeout(() => { cloudPush(); }, 1200);
+      }
+      async function cloudPush(keepalive) {
+        clearTimeout(cloudPushTimer);
+        cloudPushTimer = null;
+        if (!getSyncCfg()) return;
+        try {
+          const id = await ensureGist();
+          const files = {};
+          files[GIST_FILE] = { content: JSON.stringify(state) };
+          await gistRequest('PATCH', '/gists/' + id, { files }, keepalive);
+          setSyncStatus('Cloud: synced ' + timeLabel(Date.now()));
+        } catch (e) {
+          setSyncStatus('Cloud: offline, will retry');
+          clearTimeout(cloudPushTimer);
+          cloudPushTimer = setTimeout(() => { cloudPush(); }, 30000);
+        }
+      }
+      function rerenderAll() {
+        if (typeof applyTimerVisibility === 'function') applyTimerVisibility();
+        if (typeof renderMeditation === 'function') renderMeditation();
+        if (typeof renderReading === 'function') renderReading();
+        if (typeof renderLexicon === 'function') renderLexicon();
+      }
+      async function cloudPull(silent) {
+        const c = getSyncCfg();
+        if (!c || cloudBusy) return;
+        cloudBusy = true;
+        try {
+          if (!c.g) { await ensureGist(); setSyncStatus('Cloud: synced ' + timeLabel(Date.now())); return; }
+          setSyncStatus('Cloud: checking…');
+          const g = await gistRequest('GET', '/gists/' + c.g);
+          const f = g.files && g.files[GIST_FILE];
+          let raw = f ? f.content : null;
+          if (f && f.truncated && f.raw_url) raw = await (await fetch(f.raw_url, { cache: 'no-store' })).text();
+          const remote = raw ? JSON.parse(raw) : null;
+          const remoteTs = remote ? (Number(remote._updatedAt) || 0) : 0;
+          const localTs = Number(state._updatedAt) || 0;
+          if (remote && remoteTs > localTs) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(remote));
+            state = loadState();
+            saveState({ fromCloud: true });
+            rerenderAll();
+            if (!silent) showToast('Progress restored from cloud');
+          } else if (localTs > remoteTs) {
+            await cloudPush();
+          }
+          setSyncStatus('Cloud: synced ' + timeLabel(Date.now()));
+        } catch (e) {
+          setSyncStatus('Cloud: offline');
+        } finally {
+          cloudBusy = false;
+        }
+      }
+
+      // =====================================================================
+      // 5. DOM REFERENCES
+      // =====================================================================
+      const elWeekPulseDot = document.getElementById('week-pulse-dot');
+      const elWeekLabelText = document.getElementById('week-label-text');
+      const elPhaseRomanBadge = document.getElementById('phase-roman-badge');
+      const elWeekDotsWrap = document.getElementById('week-dots-wrap');
+      const elBtnToggleTimer = document.getElementById('btn-toggle-timer');
+      const elBtnToggleTimerLbl = document.getElementById('btn-toggle-timer-label');
+      const elHeroCollapse = document.getElementById('hero-collapse-wrap');
+
+      const elHeroPhasePill = document.getElementById('hero-phase-pill');
+      const elPrelaunchPill = document.getElementById('prelaunch-pill');
+      const elCdDays = document.getElementById('cd-days');
+      const elCdHours = document.getElementById('cd-hours');
+      const elCdMinutes = document.getElementById('cd-minutes');
+      const elCdSeconds = document.getElementById('cd-seconds');
+      const elProgPct = document.getElementById('prog-pct');
+      const elProgMeta = document.getElementById('prog-meta');
+      const elProgFill = document.getElementById('prog-fill');
+      const elProgBeacon = document.getElementById('prog-beacon');
+
+      const elMedLocked = document.getElementById('med-locked-banner');
+      const elMedToday = document.getElementById('med-today-val');
+      const elMedTotal = document.getElementById('med-total-val');
+      const elMedStreak = document.getElementById('med-streak-val');
+      const elMedCustomInput = document.getElementById('med-custom-input');
+      const elBtnMedAdd = document.getElementById('btn-med-add');
+      const elBtnMedUndo = document.getElementById('btn-med-undo');
+      const elRhythmBars = document.getElementById('rhythm-bars');
+      const elRhythmPeak = document.getElementById('rhythm-peak-lbl');
+      const elNeuroCard = document.getElementById('neuro-card');
+      const elNeuroStageBadge = document.getElementById('neuro-stage-badge');
+      const elNeuroTitle = document.getElementById('neuro-title');
+      const elNeuroDesc = document.getElementById('neuro-desc');
+      const elNeuroTags = document.getElementById('neuro-tags');
+
+      const elReadLocked = document.getElementById('read-locked-banner');
+      const elReadCountPill = document.getElementById('read-count-pill');
+      const elReadRingFg = document.getElementById('read-ring-fg');
+      const elReadPctVal = document.getElementById('read-pct-val');
+      const elBtnReadToday = document.getElementById('btn-read-today');
+      const elReadCheckIcon = document.getElementById('read-check-icon');
+      const elReadCheckLabel = document.getElementById('read-check-label');
+      const elReadCurStreak = document.getElementById('read-cur-streak');
+      const elReadBestStreak = document.getElementById('read-best-streak');
+      const elConstScroll = document.getElementById('constellation-scroll');
+      const elConstGrid = document.getElementById('constellation-grid');
+      const elConstTooltip = document.getElementById('constellation-tooltip');
+
+      const elTabLexToday = document.getElementById('tab-lex-today');
+      const elTabLexRecall = document.getElementById('tab-lex-recall');
+      const elLexiconBody = document.getElementById('lexicon-body');
+
+      const elToast = document.getElementById('toast-bar');
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.remove('show'), 2600);
+      }
+
+      // =====================================================================
+      // 6. 6-PHASE PROGRESSIVE CELESTIAL CANVAS ENGINE
+      // =====================================================================
+      let visualPhase = 1;
+      const PHASE_ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+
+      function updateVisualEvolution(pct) {
+        const clamped = Math.max(0, Math.min(100, pct));
+        const nextPhase =
+          clamped < 16 ? 1 :
+          clamped < 33 ? 2 :
+          clamped < 50 ? 3 :
+          clamped < 66 ? 4 :
+          clamped < 100 ? 5 : 6;
+
+        if (nextPhase !== visualPhase || document.body.getAttribute('data-phase') !== String(nextPhase)) {
+          visualPhase = nextPhase;
+          document.body.setAttribute('data-phase', String(visualPhase));
+          elPhaseRomanBadge.textContent = PHASE_ROMANS[visualPhase - 1];
+        }
+      }
+
+      (function initCelestialCanvas() {
+        const canvas = document.getElementById('celestial-canvas');
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0, angle = 0, rafId = null;
+        let stars = [], motes = [], shootingStars = [];
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(80, Math.max(36, Math.floor((w * h) / 20000)));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.14,
+            vy: (Math.random() - 0.5) * 0.14,
+            r: Math.random() * 1.2 + 0.4,
+            baseAlpha: Math.random() * 0.34 + 0.1,
+            speed: Math.random() * 0.008 + 0.003,
+            phase: Math.random() * Math.PI * 2,
+            tint: Math.random() > 0.66 ? '232,200,136' : Math.random() > 0.44 ? '74,214,200' : '255,255,255'
+          }));
+
+          motes = Array.from({ length: 18 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vy: -(Math.random() * 0.26 + 0.12),
+            r: Math.random() * 1.6 + 0.6,
+            alpha: Math.random() * 0.25 + 0.07
+          }));
+        }
+
+        function draw() {
+          if (document.hidden) {
+            rafId = null;
+            return;
+          }
+          ctx.clearRect(0, 0, w, h);
+          angle += 0.0011;
+          const cx = w * 0.5;
+          const cy = Math.min(h * 0.26, 260);
+          const baseRadius = Math.min(w, h) * 0.32;
+
+          // Phase II+: Subtle orbital arcs; Phase VI: Radiant golden eclipse halo
+          if (visualPhase >= 2) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(angle);
+            ctx.beginPath();
+            ctx.arc(0, 0, baseRadius, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(232, 200, 136, ${visualPhase >= 5 ? 0.11 : 0.055})`;
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 10]);
+            ctx.stroke();
+
+            if (visualPhase >= 3) {
+              ctx.rotate(-angle * 1.6);
+              ctx.beginPath();
+              ctx.arc(0, 0, baseRadius * 0.72, 0, Math.PI * 2);
+              ctx.strokeStyle = `rgba(74, 214, 200, ${visualPhase >= 5 ? 0.1 : 0.05})`;
+              ctx.setLineDash([2, 8]);
+              ctx.stroke();
+            }
+
+            if (visualPhase === 6) {
+              const halo = ctx.createRadialGradient(0, 0, baseRadius * 0.18, 0, 0, baseRadius * 1.15);
+              halo.addColorStop(0, 'rgba(245, 221, 168, 0.11)');
+              halo.addColorStop(0.55, 'rgba(74, 214, 200, 0.06)');
+              halo.addColorStop(1, 'rgba(7, 9, 15, 0)');
+              ctx.fillStyle = halo;
+              ctx.beginPath();
+              ctx.arc(0, 0, baseRadius * 1.15, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          // Phase I+: Stardust
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            s.x = (s.x + s.vx + w) % w;
+            s.y = (s.y + s.vy + h) % h;
+            s.phase += s.speed;
+            const alpha = s.baseAlpha + Math.sin(s.phase) * 0.12;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${s.tint}, ${Math.max(0.03, alpha)})`;
+            ctx.fill();
+          }
+
+          // Phase III+: Delicate constellation threads
+          if (visualPhase >= 3) {
+            const maxDist = visualPhase >= 5 ? 122 : 96;
+            const maxA = visualPhase === 6 ? 0.14 : visualPhase >= 4 ? 0.1 : 0.07;
+            ctx.lineWidth = 0.7;
+            for (let i = 0; i < stars.length; i++) {
+              for (let j = i + 1; j < stars.length; j++) {
+                const dist = Math.hypot(stars[i].x - stars[j].x, stars[i].y - stars[j].y);
+                if (dist < maxDist) {
+                  const a = (1 - dist / maxDist) * maxA;
+                  ctx.strokeStyle = `rgba(232, 200, 136, ${a.toFixed(3)})`;
+                  ctx.beginPath();
+                  ctx.moveTo(stars[i].x, stars[i].y);
+                  ctx.lineTo(stars[j].x, stars[j].y);
+                  ctx.stroke();
+                }
+              }
+            }
+          }
+
+          // Phase IV+: Rising champagne-gold embers/motes
+          if (visualPhase >= 4) {
+            for (let i = 0; i < motes.length; i++) {
+              const m = motes[i];
+              m.y += m.vy;
+              if (m.y < -10) {
+                m.y = h + 10;
+                m.x = Math.random() * w;
+              }
+              ctx.beginPath();
+              ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(245, 221, 168, ${m.alpha})`;
+              ctx.fill();
+            }
+          }
+
+          // Phase V+: Occasional diagonal shooting stars
+          if (visualPhase >= 5 && shootingStars.length < 2 && Math.random() < 0.008) {
+            shootingStars.push({
+              x: Math.random() * w * 0.75 + w * 0.1,
+              y: Math.random() * h * 0.32,
+              vx: 5 + Math.random() * 3,
+              vy: 2 + Math.random() * 1.5,
+              life: 1
+            });
+          }
+          for (let i = shootingStars.length - 1; i >= 0; i--) {
+            const st = shootingStars[i];
+            st.x += st.vx;
+            st.y += st.vy;
+            st.life -= 0.024;
+            if (st.life <= 0) {
+              shootingStars.splice(i, 1);
+              continue;
+            }
+            const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+            grad.addColorStop(0, `rgba(245, 221, 168, ${(st.life * 0.72).toFixed(3)})`);
+            grad.addColorStop(1, 'rgba(245, 221, 168, 0)');
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(st.x, st.y);
+            ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+            ctx.stroke();
+          }
+
+          rafId = requestAnimationFrame(draw);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !rafId) rafId = requestAnimationFrame(draw);
+        });
+        window.addEventListener('resize', resize);
+        resize();
+        rafId = requestAnimationFrame(draw);
+      })();
+
+      // =====================================================================
+      // 7. TIMER COLLAPSE TOGGLE
+      // =====================================================================
+      function applyTimerVisibility() {
+        elHeroCollapse.classList.toggle('collapsed', state.timerHidden);
+        elBtnToggleTimer.setAttribute('aria-expanded', String(!state.timerHidden));
+        elBtnToggleTimerLbl.textContent = state.timerHidden ? 'Show Timer' : 'Hide Timer';
+      }
+
+      elBtnToggleTimer.addEventListener('click', () => {
+        state.timerHidden = !state.timerHidden;
+        saveState();
+        applyTimerVisibility();
+      });
+
+      // =====================================================================
+      // 8. COUNTDOWN & MONDAY-ANCHORED WEEK TRACKER
+      // =====================================================================
+      const WEEK_LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      let lastRenderedDayKey = null;
+
+      function renderWeekDots(dayOfWeekIdx) {
+        elWeekDotsWrap.innerHTML = '';
+        for (let i = 0; i < 7; i++) {
+          const item = document.createElement('div');
+          item.className = 'week-dot-item';
+          const cls = i < dayOfWeekIdx ? 'past' : i === dayOfWeekIdx ? 'today' : '';
+          item.innerHTML = `<span class="week-dot-letter">${WEEK_LETTERS[i]}</span><span class="week-dot-pip ${cls}"></span>`;
+          elWeekDotsWrap.appendChild(item);
+        }
+      }
+
+      function tickClock() {
+        const now = new Date();
+        const nowMs = now.getTime();
+        const pad = (n) => String(n).padStart(2, '0');
+
+        if (nowMs < LAUNCH_LOCAL.getTime()) {
+          // EVE STATE
+          const diffToLaunch = Math.max(0, LAUNCH_LOCAL.getTime() - nowMs);
+          const lh = Math.floor(diffToLaunch / 3600000);
+          const lm = Math.floor((diffToLaunch % 3600000) / 60000);
+          const ls = Math.floor((diffToLaunch % 60000) / 1000);
+
+          elWeekPulseDot.className = 'pulse-dot amber';
+          elWeekLabelText.textContent = 'EVE · STARTS MON 14 DEC';
+          elWeekDotsWrap.classList.add('hidden');
+
+          elHeroPhasePill.className = 'phase-pill eve';
+          elHeroPhasePill.textContent = 'EVE · LAUNCHING AT MIDNIGHT';
+          elPrelaunchPill.classList.remove('hidden');
+          elPrelaunchPill.textContent = `Starts in ${pad(lh)}:${pad(lm)}:${pad(ls)}`;
+
+          // Show full 6-month countdown poised at 182d 00:00:00
+          elCdDays.textContent = '182';
+          elCdHours.textContent = '00';
+          elCdMinutes.textContent = '00';
+          elCdSeconds.textContent = '00';
+
+          elProgPct.textContent = '0.00%';
+          elProgMeta.textContent = `Poised · Launches in ${pad(lh)}:${pad(lm)}:${pad(ls)}`;
+          elProgFill.style.width = '0%';
+          elProgBeacon.style.left = '0%';
+          updateVisualEvolution(0);
+        } else if (nowMs >= TARGET_LOCAL.getTime()) {
+          // COMPLETION STATE
+          elWeekPulseDot.className = 'pulse-dot gold';
+          elWeekLabelText.textContent = 'EVOLVED · 26 WEEKS';
+          elWeekDotsWrap.classList.add('hidden');
+
+          elHeroPhasePill.className = 'phase-pill done';
+          elHeroPhasePill.textContent = 'EVOLVED · LEAP COMPLETE';
+          elPrelaunchPill.classList.add('hidden');
+
+          elCdDays.textContent = '00';
+          elCdHours.textContent = '00';
+          elCdMinutes.textContent = '00';
+          elCdSeconds.textContent = '00';
+
+          elProgPct.textContent = '100.00%';
+          elProgMeta.textContent = 'Day 183 of 183 · 26 Weeks Complete';
+          elProgFill.style.width = '100%';
+          elProgBeacon.style.left = '100%';
+          updateVisualEvolution(100);
+        } else {
+          // ACTIVE 6-MONTH LEAP
+          const remMs = Math.max(0, TARGET_LOCAL.getTime() - nowMs);
+          const d = Math.floor(remMs / 86400000);
+          const h = Math.floor((remMs % 86400000) / 3600000);
+          const m = Math.floor((remMs % 3600000) / 60000);
+          const s = Math.floor((remMs % 60000) / 1000);
+
+          const pct = Math.min(100, Math.max(0, ((nowMs - LAUNCH_LOCAL.getTime()) / TOTAL_COUNTDOWN_MS) * 100));
+          const dayIdx = Math.max(0, Math.min(181, getDayIndex(now)));
+          const weekNum = Math.min(26, Math.floor(dayIdx / 7) + 1);
+          const dayOfWeekIdx = dayIdx % 7;
+
+          elWeekPulseDot.className = 'pulse-dot teal';
+          elWeekLabelText.textContent = `WEEK ${weekNum}`;
+          elWeekDotsWrap.classList.remove('hidden');
+          renderWeekDots(dayOfWeekIdx);
+
+          elHeroPhasePill.className = 'phase-pill live';
+          elHeroPhasePill.textContent = 'LEAP IN PROGRESS';
+          elPrelaunchPill.classList.add('hidden');
+
+          elCdDays.textContent = String(d);
+          elCdHours.textContent = pad(h);
+          elCdMinutes.textContent = pad(m);
+          elCdSeconds.textContent = pad(s);
+
+          elProgPct.textContent = `${pct.toFixed(2)}%`;
+          elProgMeta.textContent = `Day ${dayIdx + 1} of 182 · Week ${weekNum} of 26`;
+          elProgFill.style.width = `${pct.toFixed(3)}%`;
+          elProgBeacon.style.left = `${pct.toFixed(3)}%`;
+          updateVisualEvolution(pct);
+        }
+
+        // Auto-unlock all modules at midnight without page refresh
+        const currentDayKey = getLocalDayKey(now);
+        if (currentDayKey !== lastRenderedDayKey) {
+          lastRenderedDayKey = currentDayKey;
+          renderMeditation();
+          renderReading();
+          renderLexicon();
+        }
+      }
+
+      // =====================================================================
+      // 9. CARD 1: MEDITATION & HIDDEN NEUROSCIENCE CHECKPOINTS
+      // =====================================================================
+      function getTotalMeditationMinutes() {
+        let sum = 0;
+        for (const key in state.meditation.byDay) {
+          if (Object.prototype.hasOwnProperty.call(state.meditation.byDay, key)) {
+            sum += Number(state.meditation.byDay[key]) || 0;
+          }
+        }
+        return sum;
+      }
+
+      function formatHoursMinutes(totalMin) {
+        if (totalMin < 60) return `${totalMin}m`;
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        return m === 0 ? `${h}h` : `${h}h ${m}m`;
+      }
+
+      function getMeditationStreak(now) {
+        const elapsed = getElapsedLogCount(now);
+        if (elapsed === 0) return 0;
+        let streak = 0;
+        let idx = elapsed - 1;
+        // If today has 0m so far, check streak ending yesterday
+        if (!(state.meditation.byDay[PROJECT_DAYS[idx].key] > 0)) {
+          idx--;
+        }
+        while (idx >= 0 && (state.meditation.byDay[PROJECT_DAYS[idx].key] > 0)) {
+          streak++;
+          idx--;
+        }
+        return streak;
+      }
+
+      function getCurrentNeuroStage(totalMin) {
+        let current = NEURO_STAGES[0];
+        for (let i = 0; i < NEURO_STAGES.length; i++) {
+          if (totalMin >= NEURO_STAGES[i].min) {
+            current = NEURO_STAGES[i];
+          }
+        }
+        return current;
+      }
+
+      function addMeditationMinutes(mins) {
+        const now = new Date();
+        if (!isProjectActive(now)) {
+          showToast('Meditation logging unlocks on 14 December 2026.');
+          return;
+        }
+        const n = Math.round(Number(mins));
+        if (!Number.isFinite(n) || n <= 0 || n > 600) {
+          showToast('Enter a valid number of minutes (1–600).');
+          return;
+        }
+        const prevStage = getCurrentNeuroStage(getTotalMeditationMinutes()).stage;
+        const todayKey = PROJECT_DAYS[getDayIndex(now)].key;
+        state.meditation.byDay[todayKey] = (Number(state.meditation.byDay[todayKey]) || 0) + n;
+        state.meditation.history.push({ dayKey: todayKey, minutes: n });
+        saveState();
+
+        const newStage = getCurrentNeuroStage(getTotalMeditationMinutes()).stage;
+        renderMeditation();
+        if (newStage > prevStage) {
+          elNeuroCard.classList.remove('just-unlocked');
+          void elNeuroCard.offsetWidth;
+          elNeuroCard.classList.add('just-unlocked');
+          showToast(`New checkpoint reached: Stage ${newStage}`);
+        } else {
+          showToast(`Logged +${n}m of mindfulness`);
+        }
+      }
+
+      function undoMeditation() {
+        if (!state.meditation.history.length) return;
+        const last = state.meditation.history.pop();
+        const cur = Number(state.meditation.byDay[last.dayKey]) || 0;
+        const next = Math.max(0, cur - last.minutes);
+        if (next === 0) delete state.meditation.byDay[last.dayKey];
+        else state.meditation.byDay[last.dayKey] = next;
+        saveState();
+        renderMeditation();
+        showToast(`Undid +${last.minutes}m`);
+      }
+
+      function renderMeditation() {
+        const now = new Date();
+        const active = isProjectActive(now);
+        const dayIdx = getDayIndex(now);
+        const todayKey = (dayIdx >= 0 && dayIdx < TOTAL_LOG_DAYS) ? PROJECT_DAYS[dayIdx].key : null;
+
+        elMedLocked.classList.toggle('hidden', now.getTime() >= LAUNCH_LOCAL.getTime());
+        document.querySelectorAll('[data-add-min]').forEach((btn) => { btn.disabled = !active; });
+        elMedCustomInput.disabled = !active;
+        elBtnMedAdd.disabled = !active;
+        elBtnMedUndo.disabled = !active || state.meditation.history.length === 0;
+
+        const todayMin = todayKey ? (Number(state.meditation.byDay[todayKey]) || 0) : 0;
+        const totalMin = getTotalMeditationMinutes();
+        const streak = getMeditationStreak(now);
+
+        elMedToday.textContent = `${todayMin}m`;
+        elMedTotal.textContent = formatHoursMinutes(totalMin);
+        elMedStreak.textContent = `${streak}d`;
+
+        // 7-day rhythm bars
+        const endIdx = Math.max(0, Math.min(TOTAL_LOG_DAYS - 1, dayIdx));
+        const startIdx = Math.max(0, endIdx - 6);
+        const daysSlice = [];
+        for (let i = startIdx; i <= endIdx; i++) {
+          daysSlice.push({
+            label: PROJECT_DAYS[i].utcDate.toLocaleDateString('en-GB', { weekday: 'narrow', timeZone: 'UTC' }),
+            val: Number(state.meditation.byDay[PROJECT_DAYS[i].key]) || 0
+          });
+        }
+        while (daysSlice.length < 7) {
+          daysSlice.unshift({ label: '·', val: 0 });
+        }
+        const peak = Math.max(10, ...daysSlice.map((x) => x.val));
+        const realPeak = Math.max(0, ...daysSlice.map((x) => x.val));
+        elRhythmPeak.textContent = `Peak: ${realPeak}m`;
+
+        elRhythmBars.innerHTML = daysSlice.map((d) => {
+          const pct = Math.round((d.val / peak) * 100);
+          return `
+            <div class="rhythm-col" title="${d.val}m">
+              <div class="rhythm-bar-track">
+                <div class="rhythm-bar-fill" style="height:${pct}%"></div>
+              </div>
+              <span class="rhythm-day-lbl font-mono">${d.label}</span>
+            </div>
+          `;
+        }).join('');
+
+        // Hidden Neuroscience Stage (only current highest unlocked stage)
+        const stage = getCurrentNeuroStage(totalMin);
+        elNeuroStageBadge.textContent = `STAGE ${stage.stage} · ${stage.stage === 0 ? 'BASELINE' : 'UNLOCKED'}`;
+        elNeuroTitle.textContent = stage.title;
+        elNeuroDesc.textContent = stage.desc;
+        elNeuroTags.innerHTML = stage.tags.map((t) => `<span class="neuro-tag">${t}</span>`).join('');
+      }
+
+      document.querySelectorAll('[data-add-min]').forEach((btn) => {
+        btn.addEventListener('click', () => addMeditationMinutes(btn.getAttribute('data-add-min')));
+      });
+
+      elBtnMedAdd.addEventListener('click', () => {
+        addMeditationMinutes(elMedCustomInput.value);
+        elMedCustomInput.value = '';
+      });
+
+      elMedCustomInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          addMeditationMinutes(elMedCustomInput.value);
+          elMedCustomInput.value = '';
+        }
+      });
+
+      elBtnMedUndo.addEventListener('click', undoMeditation);
+
+      // Unlocked Neuroscience Log Modal (strictly ONLY achieved stages)
+      document.getElementById('btn-med-log').addEventListener('click', () => {
+        const totalMin = getTotalMeditationMinutes();
+        const unlocked = NEURO_STAGES.filter((s) => totalMin >= s.min).reverse();
+        const body = document.getElementById('modal-neuro-body');
+        body.innerHTML = unlocked.map((s) => `
+          <div class="modal-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span class="neuro-stage-badge font-mono">STAGE ${s.stage}</span>
+              <span class="font-mono" style="font-size:11px;color:var(--text-muted);">${formatHoursMinutes(s.min)} threshold</span>
+            </div>
+            <div style="font-size:16px;font-weight:600;color:var(--text-primary);">${s.title}</div>
+            <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">${s.desc}</div>
+            <div class="neuro-tags">${s.tags.map((t) => `<span class="neuro-tag">${t}</span>`).join('')}</div>
+          </div>
+        `).join('');
+        openModal('modal-neuro');
+      });
+
+      // =====================================================================
+      // 10. CARD 2: DAILY READING TRACKER & 26-WEEK CONSTELLATION
+      // =====================================================================
+      function spawnBurst(originEl) {
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const colors = ['#e8c888', '#4ad6c8', '#f5dda8', '#ffffff'];
+        for (let i = 0; i < 14; i++) {
+          const p = document.createElement('span');
+          p.className = 'burst-particle';
+          const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.3;
+          const dist = 36 + Math.random() * 34;
+          p.style.left = `${cx}px`;
+          p.style.top = `${cy}px`;
+          p.style.background = colors[i % colors.length];
+          document.body.appendChild(p);
+          p.animate([
+            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px)) scale(0.2)`, opacity: 0 }
+          ], { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }).onfinish = () => p.remove();
+        }
+      }
+
+      function toggleReadingDay(dayIdx, triggerEl) {
+        const now = new Date();
+        const elapsed = getElapsedLogCount(now);
+        if (dayIdx < 0 || dayIdx >= elapsed) return;
+        const key = PROJECT_DAYS[dayIdx].key;
+        const nextVal = !state.reading.byDay[key];
+        if (nextVal) {
+          state.reading.byDay[key] = true;
+          if (triggerEl) spawnBurst(triggerEl);
+        } else {
+          delete state.reading.byDay[key];
+        }
+        saveState();
+        renderReading();
+      }
+
+      function renderReading() {
+        const now = new Date();
+        const active = isProjectActive(now);
+        const elapsed = getElapsedLogCount(now);
+        const dayIdx = getDayIndex(now);
+
+        elReadLocked.classList.toggle('hidden', now.getTime() >= LAUNCH_LOCAL.getTime());
+        elBtnReadToday.disabled = !active;
+
+        let readCount = 0;
+        let bestStreak = 0;
+        let runStreak = 0;
+        for (let i = 0; i < elapsed; i++) {
+          if (state.reading.byDay[PROJECT_DAYS[i].key]) {
+            readCount++;
+            runStreak++;
+            if (runStreak > bestStreak) bestStreak = runStreak;
+          } else {
+            runStreak = 0;
+          }
+        }
+
+        // Current streak (ending today or yesterday if today not yet checked)
+        let curStreak = 0;
+        let idx = elapsed - 1;
+        if (idx >= 0 && !state.reading.byDay[PROJECT_DAYS[idx].key]) idx--;
+        while (idx >= 0 && state.reading.byDay[PROJECT_DAYS[idx].key]) {
+          curStreak++;
+          idx--;
+        }
+
+        const pct = elapsed > 0 ? Math.round((readCount / elapsed) * 100) : 0;
+        const circumference = 314.16;
+        elReadRingFg.style.strokeDashoffset = String(circumference * (1 - pct / 100));
+        elReadPctVal.textContent = `${pct}%`;
+        elReadCountPill.textContent = `${readCount} / ${elapsed}`;
+        elReadCurStreak.textContent = `${curStreak}d`;
+        elReadBestStreak.textContent = `${bestStreak}d`;
+
+        const todayRead = active && Boolean(state.reading.byDay[PROJECT_DAYS[dayIdx].key]);
+        elBtnReadToday.classList.toggle('checked', todayRead);
+        elReadCheckLabel.textContent = todayRead ? 'Read Today · Completed' : 'Mark Today as Read';
+        elReadCheckIcon.innerHTML = todayRead
+          ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'
+          : '<circle cx="12" cy="12" r="9"/>';
+
+        // 26-Week Constellation Heatmap (183 days, Monday-aligned)
+        elConstGrid.innerHTML = '';
+        for (let i = 0; i < TOTAL_LOG_DAYS; i++) {
+          const d = PROJECT_DAYS[i];
+          const isElapsed = i < elapsed;
+          const isRead = Boolean(state.reading.byDay[d.key]);
+          const isToday = i === dayIdx && active;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `day-cell ${isElapsed ? 'elapsed' : 'locked'} ${isRead ? 'read' : ''} ${isToday ? 'today' : ''}`;
+          btn.disabled = !isElapsed;
+          const statusTxt = !isElapsed ? 'Locked' : isRead ? 'Read' : 'Not logged';
+          const label = `${formatNiceDate(d.utcDate)} · ${statusTxt}`;
+          btn.setAttribute('aria-label', label);
+          btn.addEventListener('mouseenter', () => { elConstTooltip.textContent = label; });
+          btn.addEventListener('focus', () => { elConstTooltip.textContent = label; });
+          if (isElapsed) {
+            btn.addEventListener('click', () => {
+              toggleReadingDay(i, null);
+              elConstTooltip.textContent = `${formatNiceDate(d.utcDate)} · ${state.reading.byDay[d.key] ? 'Read' : 'Not logged'}`;
+            });
+          }
+          elConstGrid.appendChild(btn);
+        }
+
+        // Auto-scroll to current week on mobile
+        if (elapsed > 0) {
+          const currentWeekCol = Math.floor((elapsed - 1) / 7);
+          const ratio = currentWeekCol / 26;
+          elConstScroll.scrollLeft = Math.max(0, (elConstScroll.scrollWidth - elConstScroll.clientWidth) * ratio);
+        }
+      }
+
+      elBtnReadToday.addEventListener('click', () => {
+        const now = new Date();
+        if (!isProjectActive(now)) return;
+        toggleReadingDay(getDayIndex(now), elBtnReadToday);
+      });
+
+      // =====================================================================
+      // 11. CARD 3: DAILY LEXICON & SPACED-REPETITION RECALL
+      // =====================================================================
+      let lexiconMode = 'today'; // 'today' | 'recall'
+      let currentQuiz = null;    // { targetIdx, optionIndices, answeredIdx }
+
+      function getUnlockedLexiconCount(now) {
+        return Math.min(LEXICON.length, getElapsedLogCount(now));
+      }
+
+      function getRecallStats() {
+        let attempts = 0;
+        let correct = 0;
+        const map = state.lexiconRecall || {};
+        for (const k in map) {
+          if (Object.prototype.hasOwnProperty.call(map, k) && map[k]) {
+            attempts += Number(map[k].attempts) || 0;
+            correct += Number(map[k].correct) || 0;
+          }
+        }
+        const pct = attempts > 0 ? Math.round((correct / attempts) * 100) : null;
+        return { attempts, correct, pct };
+      }
+
+      function buildRecallQuestion(unlockedCount) {
+        // Pool: words unlocked so far; prioritize words ~7 days ago or previously missed
+        const candidates = [];
+        const todayIdx = unlockedCount - 1;
+        for (let i = 0; i < unlockedCount; i++) {
+          const rec = state.lexiconRecall[i];
+          let weight = 1;
+          const age = todayIdx - i;
+          if (age >= 5 && age <= 10) weight += 4;
+          if (!rec || rec.attempts === 0) weight += 3;
+          else if (rec.correct < rec.attempts) weight += 5;
+          if (currentQuiz && currentQuiz.targetIdx === i) weight = 0.2;
+          candidates.push({ idx: i, weight });
+        }
+
+        const totalWeight = candidates.reduce((acc, c) => acc + c.weight, 0);
+        let r = Math.random() * totalWeight;
+        let targetIdx = candidates[0].idx;
+        for (let i = 0; i < candidates.length; i++) {
+          r -= candidates[i].weight;
+          if (r <= 0) {
+            targetIdx = candidates[i].idx;
+            break;
+          }
+        }
+
+        // Pick 3 distinct distractor definitions strictly from unlocked words
+        const pool = [];
+        for (let i = 0; i < unlockedCount; i++) {
+          if (i !== targetIdx) pool.push(i);
+        }
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const optionIndices = [targetIdx, pool[0], pool[1], pool[2]];
+        for (let i = optionIndices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [optionIndices[i], optionIndices[j]] = [optionIndices[j], optionIndices[i]];
+        }
+        return { targetIdx, optionIndices, answeredIdx: null };
+      }
+
+      function renderLexicon() {
+        const now = new Date();
+        const unlockedCount = getUnlockedLexiconCount(now);
+
+        elTabLexToday.classList.toggle('active', lexiconMode === 'today');
+        elTabLexToday.setAttribute('aria-selected', String(lexiconMode === 'today'));
+        elTabLexRecall.classList.toggle('active', lexiconMode === 'recall');
+        elTabLexRecall.setAttribute('aria-selected', String(lexiconMode === 'recall'));
+
+        if (unlockedCount === 0) {
+          elLexiconBody.innerHTML = `
+            <div class="locked-banner">
+              Your first word unlocks at 00:00:00 on Monday, 14 December 2026. One new word reveals itself each day through 14 June 2027.
+            </div>
+          `;
+          return;
+        }
+
+        if (lexiconMode === 'today') {
+          const idx = unlockedCount - 1;
+          const [word, pos, def, syns, example] = LEXICON[idx];
+          const synHtml = syns.split(',').map((s) => `<span class="syn-pill">${s.trim()}</span>`).join('');
+          elLexiconBody.innerHTML = `
+            <div class="word-showcase">
+              <div class="word-title-row">
+                <span class="word-main font-serif">${word}</span>
+                <span class="word-pos">${pos}</span>
+              </div>
+              <div class="word-def">${def}</div>
+              <div class="word-syns">
+                <span>Close synonyms:</span>
+                ${synHtml}
+              </div>
+              <div class="word-example">“${example}”</div>
+            </div>
+          `;
+          return;
+        }
+
+        // RECALL MODE
+        if (unlockedCount < 7) {
+          elLexiconBody.innerHTML = `
+            <div class="locked-banner">
+              Spaced-repetition Recall activates after your first week of words (starting Sunday, 20 December 2026). Keep absorbing each day's word until then.
+            </div>
+          `;
+          return;
+        }
+
+        if (!currentQuiz || currentQuiz.targetIdx >= unlockedCount) {
+          currentQuiz = buildRecallQuestion(unlockedCount);
+        }
+
+        const q = currentQuiz;
+        const [targetWord, targetPos, targetDef, , targetEx] = LEXICON[q.targetIdx];
+        const isAnswered = q.answeredIdx !== null;
+        const isCorrect = q.answeredIdx === q.targetIdx;
+
+        const stats = getRecallStats();
+        const accPctText = stats.pct !== null ? `${stats.pct}%` : '—%';
+        const accCountText = stats.attempts > 0 ? `${stats.correct} / ${stats.attempts} correct` : 'No recalls yet';
+        const accBarWidth = stats.pct !== null ? stats.pct : 0;
+
+        const optionsHtml = q.optionIndices.map((optIdx) => {
+          let cls = 'recall-opt-btn';
+          if (isAnswered) {
+            if (optIdx === q.targetIdx) cls += ' correct';
+            else if (optIdx === q.answeredIdx) cls += ' wrong';
+          }
+          return `<button type="button" class="${cls}" data-opt-idx="${optIdx}" ${isAnswered ? 'disabled' : ''}>${LEXICON[optIdx][2]}</button>`;
+        }).join('');
+
+        const feedbackHtml = isAnswered ? `
+          <div class="recall-feedback-row">
+            <div class="recall-feedback-text">
+              <strong style="color:${isCorrect ? 'var(--teal)' : 'var(--rose)'};">${isCorrect ? 'Correct.' : 'Not quite.'}</strong>
+              “${targetEx}”
+            </div>
+            <button id="btn-next-recall" class="btn-next-word" type="button">Next Word</button>
+          </div>
+        ` : '';
+
+        elLexiconBody.innerHTML = `
+          <div class="recall-container">
+            <div class="recall-accuracy-strip">
+              <div class="recall-acc-left">
+                <span class="recall-acc-pct font-mono">${accPctText}</span>
+                <span class="recall-acc-label">Recall Accuracy</span>
+                <span class="recall-acc-count font-mono">${accCountText}</span>
+              </div>
+              <div class="recall-acc-bar-track" aria-hidden="true">
+                <div class="recall-acc-bar-fill" style="width:${accBarWidth}%"></div>
+              </div>
+            </div>
+
+            <div class="recall-prompt-bar">
+              <div>
+                <span class="recall-word font-serif">${targetWord}</span>
+                <span class="word-pos" style="margin-left:8px;">${targetPos}</span>
+              </div>
+              <span class="font-mono" style="font-size:11.5px;color:var(--text-muted);">Unlocked ${formatNiceDate(PROJECT_DAYS[q.targetIdx].utcDate)}</span>
+            </div>
+
+            <div class="recall-options-grid">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+
+        elLexiconBody.querySelectorAll('[data-opt-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (currentQuiz.answeredIdx !== null) return;
+            const chosen = Number(btn.getAttribute('data-opt-idx'));
+            currentQuiz.answeredIdx = chosen;
+            const rec = state.lexiconRecall[currentQuiz.targetIdx] || { attempts: 0, correct: 0, lastTested: 0 };
+            rec.attempts += 1;
+            if (chosen === currentQuiz.targetIdx) rec.correct += 1;
+            rec.lastTested = Date.now();
+            state.lexiconRecall[currentQuiz.targetIdx] = rec;
+            saveState();
+            renderLexicon();
+          });
+        });
+
+        const btnNext = document.getElementById('btn-next-recall');
+        if (btnNext) {
+          btnNext.addEventListener('click', () => {
+            currentQuiz = buildRecallQuestion(unlockedCount);
+            renderLexicon();
+          });
+        }
+      }
+
+      elTabLexToday.addEventListener('click', () => {
+        lexiconMode = 'today';
+        renderLexicon();
+      });
+
+      elTabLexRecall.addEventListener('click', () => {
+        lexiconMode = 'recall';
+        renderLexicon();
+      });
+
+      // Archive Modal (strictly ONLY unlocked words, newest first)
+      const elArchiveSearch = document.getElementById('archive-search-input');
+      const elArchiveList = document.getElementById('modal-archive-list');
+
+      function renderArchiveList(query) {
+        const unlockedCount = getUnlockedLexiconCount(new Date());
+        if (unlockedCount === 0) {
+          elArchiveList.innerHTML = '<div style="font-size:13px;color:var(--text-secondary);">No words unlocked yet. Your archive begins on 14 December 2026.</div>';
+          return;
+        }
+        const q = (query || '').trim().toLowerCase();
+        const items = [];
+        for (let i = unlockedCount - 1; i >= 0; i--) {
+          const [word, pos, def, syns, example] = LEXICON[i];
+          if (q && !word.toLowerCase().includes(q) && !def.toLowerCase().includes(q) && !syns.toLowerCase().includes(q)) {
+            continue;
+          }
+          items.push(`
+            <div class="modal-item">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <span class="font-serif" style="font-size:22px;font-weight:600;color:var(--gold-bright);">${word}</span>
+                  <span class="word-pos" style="margin-left:6px;">${pos}</span>
+                </div>
+                <span class="font-mono" style="font-size:11px;color:var(--text-muted);">${formatNiceDate(PROJECT_DAYS[i].utcDate)}</span>
+              </div>
+              <div style="font-size:13.5px;color:var(--text-primary);">${def}</div>
+              <div style="font-size:12px;color:var(--text-secondary);">Synonyms: ${syns}</div>
+              <div style="font-size:12.5px;font-style:italic;color:var(--text-muted);">“${example}”</div>
+            </div>
+          `);
+        }
+        elArchiveList.innerHTML = items.length ? items.join('') : '<div style="font-size:13px;color:var(--text-muted);">No matching unlocked words.</div>';
+      }
+
+      document.getElementById('btn-lex-archive').addEventListener('click', () => {
+        elArchiveSearch.value = '';
+        renderArchiveList('');
+        openModal('modal-archive');
+      });
+
+      elArchiveSearch.addEventListener('input', (e) => renderArchiveList(e.target.value));
+
+      // =====================================================================
+      // 12. MODALS, BACKUP EXPORT/IMPORT & 2-STEP RESET
+      // =====================================================================
+      function openModal(id) {
+        document.getElementById(id).classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.add('hidden');
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
+        }
+      });
+
+      // Export JSON Backup
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `project-evolve-backup-${getLocalDayKey(new Date())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup exported');
+      });
+
+      // Import JSON Backup
+      const elImportInput = document.getElementById('import-file-input');
+      document.getElementById('btn-import').addEventListener('click', () => elImportInput.click());
+      elImportInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+            state = {
+              timerHidden: Boolean(parsed.timerHidden),
+              meditation: {
+                byDay: (parsed.meditation && parsed.meditation.byDay) || {},
+                history: (parsed.meditation && Array.isArray(parsed.meditation.history)) ? parsed.meditation.history : []
+              },
+              reading: {
+                byDay: (parsed.reading && parsed.reading.byDay) || {}
+              },
+              lexiconRecall: parsed.lexiconRecall || {}
+            };
+            saveState();
+            applyTimerVisibility();
+            renderMeditation();
+            renderReading();
+            renderLexicon();
+            showToast('Backup restored');
+          } catch (err) {
+            showToast('Invalid backup file');
+          }
+          elImportInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // 2-Step Reset Data
+      const elBtnReset = document.getElementById('btn-reset');
+      let resetConfirmTimer = null;
+      let resetArmed = false;
+
+      elBtnReset.addEventListener('click', () => {
+        if (!resetArmed) {
+          resetArmed = true;
+          elBtnReset.classList.add('confirming');
+          elBtnReset.textContent = 'Tap Again to Confirm';
+          clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = setTimeout(() => {
+            resetArmed = false;
+            elBtnReset.classList.remove('confirming');
+            elBtnReset.textContent = 'Reset Data';
+          }, 4000);
+          return;
+        }
+        clearTimeout(resetConfirmTimer);
+        resetArmed = false;
+        elBtnReset.classList.remove('confirming');
+        elBtnReset.textContent = 'Reset Data';
+        state = defaultState();
+        currentQuiz = null;
+        saveState();
+        applyTimerVisibility();
+        renderMeditation();
+        renderReading();
+        renderLexicon();
+        showToast('All data reset');
+      });
+
+      // Cloud Sync UI
+      const elSyncModal = document.getElementById('modal-sync');
+      const elSyncToken = document.getElementById('sync-token-input');
+      const elSyncGist = document.getElementById('sync-gist-input');
+      document.getElementById('btn-sync').addEventListener('click', () => {
+        const c = getSyncCfg();
+        elSyncToken.value = c ? c.t : '';
+        elSyncGist.value = c ? (c.g || '') : '';
+        elSyncModal.classList.remove('hidden');
+      });
+      document.getElementById('btn-sync-connect').addEventListener('click', async () => {
+        const t = elSyncToken.value.trim();
+        if (!t) { showToast('Paste your GitHub token first'); return; }
+        setSyncCfg({ t, g: elSyncGist.value.trim() });
+        await cloudPull(false);
+        const c = getSyncCfg();
+        if (c) elSyncGist.value = c.g || '';
+      });
+      document.getElementById('btn-sync-copy').addEventListener('click', async () => {
+        const c = getSyncCfg();
+        if (!c || !c.g) { showToast('Connect sync first'); return; }
+        const link = restoreLink(c);
+        try { await navigator.clipboard.writeText(link); showToast('Restore link copied, keep it private'); }
+        catch (e) { prompt('Your private restore link:', link); }
+      });
+      document.getElementById('btn-sync-now').addEventListener('click', () => { cloudPull(false); });
+      document.getElementById('btn-sync-off').addEventListener('click', () => {
+        setSyncCfg(null);
+        setSyncStatus('Cloud sync off');
+        showToast('Cloud sync disconnected on this device');
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!getSyncCfg()) return;
+        if (document.visibilityState === 'hidden' && cloudPushTimer) cloudPush(true);
+        else if (document.visibilityState === 'visible') cloudPull(true);
+      });
+
+      // =====================================================================
+      // 13. INITIALIZE
+      // =====================================================================
+      applyTimerVisibility();
+      tickClock();
+      setInterval(tickClock, 1000);
+      (function initCloudSync() {
+        const fromHash = readSyncFromHash();
+        if (fromHash) {
+          const cur = getSyncCfg();
+          if (!cur || cur.t !== fromHash.t || (fromHash.g && cur.g !== fromHash.g)) setSyncCfg(fromHash);
+        }
+        if (getSyncCfg()) cloudPull(false);
+      })();
+    })();
+  </script>
+</body>
+</html>
