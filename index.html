@@ -1495,6 +1495,37 @@
     /* =====================================================================
        MOBILE-FIRST RESPONSIVE BREAKPOINTS
        ===================================================================== */
+
+    /* ===== BODYWEIGHT TRACKER ===== */
+    .bw-top { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .bw-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+    @media (max-width:640px){ .bw-stats{ grid-template-columns:repeat(2,1fr);} }
+    .bw-input-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .bw-input-row .custom-input { flex:1 1 120px; min-width:0; }
+    .bw-input-row input[type=date].custom-input { flex:0 1 160px; color-scheme:dark; }
+    .bw-chart-box { background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.06); border-radius:14px; padding:12px; margin-bottom:14px; }
+    .bw-chart-head { display:flex; justify-content:space-between; align-items:center; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-secondary); margin-bottom:8px; gap:8px; flex-wrap:wrap; }
+    .bw-range { display:flex; gap:4px; }
+    .bw-range button { background:transparent; border:1px solid rgba(255,255,255,0.1); color:var(--text-secondary); border-radius:999px; padding:3px 9px; font-size:11px; cursor:pointer; font-family:inherit; }
+    .bw-range button.active { border-color:var(--teal); color:var(--teal); }
+    .bw-svg { width:100%; height:200px; display:block; }
+    .bw-empty { height:200px; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--text-secondary); font-size:13px; padding:0 20px; }
+    .bw-legend { display:flex; gap:14px; font-size:11px; color:var(--text-secondary); margin-top:6px; flex-wrap:wrap; }
+    .bw-legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+    .bw-insight { border-radius:14px; padding:14px 16px; border:1px solid rgba(255,255,255,0.08); background:rgba(255,255,255,0.03); }
+    .bw-insight.good { border-color:rgba(74,214,200,0.45); background:var(--teal-soft); }
+    .bw-insight.warn { border-color:rgba(232,200,136,0.5); background:var(--gold-soft); }
+    .bw-insight.alert { border-color:rgba(255,120,120,0.5); background:rgba(255,120,120,0.10); }
+    .bw-insight-head { display:flex; align-items:center; gap:8px; font-weight:600; margin-bottom:6px; font-size:15px; }
+    .bw-insight-tag { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-secondary); margin-left:auto; }
+    .bw-insight p { margin:0 0 6px; color:var(--text-secondary); font-size:14px; line-height:1.5; }
+    .bw-insight ul { margin:6px 0 0; padding-left:18px; color:var(--text-secondary); font-size:13.5px; line-height:1.55; }
+    .bw-log { margin-top:12px; max-height:180px; overflow:auto; font-size:13px; }
+    .bw-log-row { display:flex; justify-content:space-between; align-items:center; padding:6px 2px; border-bottom:1px solid rgba(255,255,255,0.05); color:var(--text-secondary); }
+    .bw-log-row b { color:var(--text-primary, #e9edf5); font-weight:500; }
+    .bw-del { background:none; border:none; color:var(--text-secondary); cursor:pointer; font-size:15px; padding:0 6px; }
+    .bw-del:hover { color:#ff8a8a; }
+
     @media (max-width: 860px) {
       .main-grid {
         grid-template-columns: 1fr;
@@ -1789,6 +1820,58 @@
       </div>
 
       <div id="lexicon-body"></div>
+    </section>
+
+
+    <!-- ===================================================================
+         CARD 4 (FULL WIDTH): BODYWEIGHT TRACKER WITH SMART ANALYSIS
+         =================================================================== -->
+    <section class="glass-panel card-panel" aria-labelledby="bw-heading">
+      <div class="card-header">
+        <div>
+          <div class="card-kicker">Physique Phase</div>
+          <h2 id="bw-heading" class="card-title">Bodyweight Tracker</h2>
+        </div>
+        <div class="seg-tabs" role="tablist" aria-label="Current phase">
+          <button class="seg-tab" type="button" data-bw-goal="bulk">Bulk</button>
+          <button class="seg-tab" type="button" data-bw-goal="maintain">Maintain</button>
+          <button class="seg-tab" type="button" data-bw-goal="cut">Cut</button>
+        </div>
+      </div>
+
+      <div class="bw-stats">
+        <div class="stat-tile"><div id="bw-cur" class="stat-tile-val teal font-mono">–</div><div class="stat-tile-lbl">7-Day Avg</div></div>
+        <div class="stat-tile"><div id="bw-rate" class="stat-tile-val gold font-mono">–</div><div class="stat-tile-lbl">Per Week</div></div>
+        <div class="stat-tile"><div id="bw-change" class="stat-tile-val font-mono">–</div><div class="stat-tile-lbl">Since Phase Start</div></div>
+        <div class="stat-tile"><div id="bw-proj" class="stat-tile-val font-mono">–</div><div class="stat-tile-lbl">Projected 14 Jun</div></div>
+      </div>
+
+      <div class="bw-input-row">
+        <input id="bw-input" class="custom-input font-mono" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Today's weight (kg)…" aria-label="Bodyweight in kilograms" />
+        <input id="bw-date" class="custom-input font-mono" type="date" aria-label="Date of weigh-in" />
+        <button id="btn-bw-add" class="btn-primary-add" type="button">Log</button>
+      </div>
+
+      <div class="bw-chart-box">
+        <div class="bw-chart-head font-mono">
+          <span>Weight &amp; Trend</span>
+          <div class="bw-range">
+            <button type="button" data-bw-range="30">30D</button>
+            <button type="button" data-bw-range="90">90D</button>
+            <button type="button" data-bw-range="0">All</button>
+          </div>
+        </div>
+        <div id="bw-chart"></div>
+        <div class="bw-legend font-mono">
+          <span><i style="background:rgba(232,200,136,0.85)"></i>Weigh-ins</span>
+          <span><i style="background:var(--teal)"></i>Smoothed trend</span>
+          <span><i style="background:rgba(74,214,200,0.18);border-radius:2px"></i>Target pace</span>
+        </div>
+      </div>
+
+      <div id="bw-insight" class="bw-insight"></div>
+
+      <div id="bw-log" class="bw-log"></div>
     </section>
 
     <!-- ===================================================================
@@ -2246,8 +2329,23 @@
           reading: {
             byDay: {}      // { 'YYYY-MM-DD': true }
           },
-          lexiconRecall: {} // { [wordIdx]: { attempts, correct, lastTested } }
+          lexiconRecall: {}, // { [wordIdx]: { attempts, correct, lastTested } }
+          bodyweight: { goal: 'maintain', goalSince: null, byDay: {} } // { 'YYYY-MM-DD': kg }
         };
+      }
+
+      function normaliseBodyweight(bw) {
+        const out = { goal: 'maintain', goalSince: null, byDay: {} };
+        if (!bw || typeof bw !== 'object') return out;
+        if (['bulk', 'cut', 'maintain'].includes(bw.goal)) out.goal = bw.goal;
+        if (typeof bw.goalSince === 'string') out.goalSince = bw.goalSince;
+        if (bw.byDay && typeof bw.byDay === 'object') {
+          Object.keys(bw.byDay).forEach(k => {
+            const v = Number(bw.byDay[k]);
+            if (/^\d{4}-\d{2}-\d{2}$/.test(k) && v > 20 && v < 400) out.byDay[k] = Math.round(v * 10) / 10;
+          });
+        }
+        return out;
       }
 
       function loadState() {
@@ -2266,6 +2364,7 @@
               byDay: (parsed.reading && typeof parsed.reading.byDay === 'object' && parsed.reading.byDay) || {}
             },
             lexiconRecall: (parsed.lexiconRecall && typeof parsed.lexiconRecall === 'object') ? parsed.lexiconRecall : {},
+            bodyweight: normaliseBodyweight(parsed.bodyweight),
             _updatedAt: Number(parsed._updatedAt) || 0
           };
         } catch (e) {
@@ -2389,6 +2488,7 @@
         if (typeof renderMeditation === 'function') renderMeditation();
         if (typeof renderReading === 'function') renderReading();
         if (typeof renderLexicon === 'function') renderLexicon();
+        if (typeof renderBodyweight === 'function') renderBodyweight();
       }
       async function cloudPull(silent) {
         const c = getSyncCfg();
@@ -3424,13 +3524,15 @@
               reading: {
                 byDay: (parsed.reading && parsed.reading.byDay) || {}
               },
-              lexiconRecall: parsed.lexiconRecall || {}
+              lexiconRecall: parsed.lexiconRecall || {},
+              bodyweight: normaliseBodyweight(parsed.bodyweight)
             };
             saveState();
             applyTimerVisibility();
             renderMeditation();
             renderReading();
             renderLexicon();
+            renderBodyweight();
             showToast('Backup restored');
           } catch (err) {
             showToast('Invalid backup file');
@@ -3469,6 +3571,7 @@
         renderMeditation();
         renderReading();
         renderLexicon();
+        renderBodyweight();
         showToast('All data reset');
       });
 
@@ -3508,6 +3611,201 @@
         if (document.visibilityState === 'hidden' && cloudPushTimer) cloudPush(true);
         else if (document.visibilityState === 'visible') cloudPull(true);
       });
+
+      // =====================================================================
+      // 12b. BODYWEIGHT TRACKER + ON-DEVICE SMART ANALYSIS
+      // Trend = exponentially smoothed weight (alpha 0.25 per day, gap-aware).
+      // Rate = least-squares slope of the trend over the last 14-21 days.
+      // Targets (per week, % of bodyweight): bulk +0.25 to +0.5, cut -0.5 to
+      // -1.0, maintain within +/-0.2. 1 kg of tissue ~ 7,700 kcal.
+      // =====================================================================
+      const BW_TARGETS = {
+        bulk:     { lo: 0.25, hi: 0.5,  label: 'lean bulk' },
+        cut:      { lo: -1.0, hi: -0.5, label: 'cut' },
+        maintain: { lo: -0.2, hi: 0.2,  label: 'maintenance' }
+      };
+      let bwRange = 90;
+      const elBwInput = document.getElementById('bw-input');
+      const elBwDate = document.getElementById('bw-date');
+
+      function bwDayNum(key) { const [y, m, d] = key.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
+      function bwKeyFromNum(n) { const dt = new Date(n * 86400000); return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0'); }
+      function bwFmtDate(key) { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+      function bwSigned(v, dp) { const r = v.toFixed(dp); return (v > 0 ? '+' : (v < 0 ? '' : '±')) + r; }
+
+      function bwSeries() {
+        const byDay = state.bodyweight.byDay;
+        const keys = Object.keys(byDay).sort();
+        const pts = keys.map(k => ({ key: k, day: bwDayNum(k), w: byDay[k] }));
+        let trend = null, prevDay = null;
+        pts.forEach(p => {
+          if (trend === null) trend = p.w;
+          else { const gap = Math.max(1, p.day - prevDay); const a = 1 - Math.pow(0.75, gap); trend = trend + a * (p.w - trend); }
+          p.t = trend; prevDay = p.day;
+        });
+        return pts;
+      }
+      function bwSlope(pts) {
+        if (pts.length < 2) return null;
+        const n = pts.length; let sx = 0, sy = 0, sxx = 0, sxy = 0;
+        pts.forEach(p => { sx += p.day; sy += p.t; sxx += p.day * p.day; sxy += p.day * p.t; });
+        const den = n * sxx - sx * sx; if (!den) return null;
+        return (n * sxy - sx * sy) / den; // kg per day
+      }
+
+      function bwAnalyse(pts) {
+        const goal = state.bodyweight.goal; const tgt = BW_TARGETS[goal];
+        const res = { level: 'neutral', title: '', lines: [], tips: [], rateKgWk: null, ratePct: null };
+        const todayNum = bwDayNum(getLocalDayKey(new Date()));
+        if (!pts.length) { res.title = 'Log your first weigh-in'; res.lines.push('Weigh yourself in the morning, after the toilet and before food or drink. Three or more weigh-ins a week gives the clearest read.'); return res; }
+        const last = pts[pts.length - 1];
+        const windowPts = pts.filter(p => p.day >= last.day - 13);
+        const span = windowPts.length ? last.day - windowPts[0].day : 0;
+        if (windowPts.length < 3 || span < 6) {
+          res.title = 'Building your baseline';
+          res.lines.push(`I need at least 3 weigh-ins spread over a week to judge your pace. You have ${windowPts.length} so far across ${span + 1} day${span ? 's' : ''}.`);
+          res.lines.push(`Phase set to ${tgt.label}: target pace is ${bwSigned(tgt.lo, 2)}% to ${bwSigned(tgt.hi, 2)}% of bodyweight per week.`);
+          return res;
+        }
+        const slope = bwSlope(windowPts);
+        const kgWk = slope * 7; const pct = kgWk / last.t * 100;
+        res.rateKgWk = kgWk; res.ratePct = pct;
+        const loKg = tgt.lo / 100 * last.t, hiKg = tgt.hi / 100 * last.t;
+        const midKg = (loKg + hiKg) / 2;
+        const kcalGap = Math.round(((midKg - kgWk) * 7700 / 7) / 25) * 25;
+        const paceTxt = `${bwSigned(kgWk, 2)} kg/week (${bwSigned(pct, 2)}%)`;
+        const absPct = Math.abs(pct);
+
+        if (goal === 'bulk') {
+          if (pct < 0) { res.level = 'alert'; res.title = 'Going the wrong way'; res.lines.push(`You're bulking but trending down at ${paceTxt}.`); res.tips.push(`Add roughly ${Math.abs(kcalGap)} kcal a day, ideally carbs around training.`); }
+          else if (pct < 0.1) { res.level = 'warn'; res.title = 'Bulk has stalled'; res.lines.push(`Weight is flat at ${paceTxt} over the last ${span + 1} days. Your body has caught up with your intake.`); res.tips.push(`Add about ${Math.abs(kcalGap)} kcal a day (a bowl of oats or a shake) and re-check in two weeks.`); }
+          else if (pct < tgt.lo) { res.level = 'warn'; res.title = 'Slow bulk'; res.lines.push(`Gaining at ${paceTxt}, a bit under the ${tgt.lo}% to ${tgt.hi}% sweet spot.`); res.tips.push(`A small bump of ~${Math.abs(kcalGap)} kcal a day would get you on pace, or keep it slow if you want to stay very lean.`); }
+          else if (pct <= tgt.hi) { res.level = 'good'; res.title = 'Lean bulk on track'; res.lines.push(`Gaining at ${paceTxt}, right in the lean-bulk window. Keep intake and training steady.`); }
+          else if (pct <= 1.0) { res.level = 'warn'; res.title = 'Gaining a bit fast'; res.lines.push(`Gaining at ${paceTxt}. Above ~0.5% a week, more of it tends to be fat.`); res.tips.push(`Trim about ${Math.abs(kcalGap)} kcal a day unless you're deliberately going for a fast bulk.`); }
+          else { res.level = 'alert'; res.title = 'Gaining too fast'; res.lines.push(`Gaining at ${paceTxt}. That's well past what muscle can keep up with.`); res.tips.push(`Cut back about ${Math.abs(kcalGap)} kcal a day. If this came from a few salty or carb-heavy days, give it a week before reacting.`); }
+        } else if (goal === 'cut') {
+          if (pct > 0.1) { res.level = 'alert'; res.title = 'Going the wrong way'; res.lines.push(`You're cutting but trending up at ${paceTxt}.`); res.tips.push(`Drop roughly ${Math.abs(kcalGap)} kcal a day, or add daily steps. Double-check portions and liquid calories.`); }
+          else if (pct > -0.15) { res.level = 'warn'; res.title = 'Cut has stalled'; res.lines.push(`Weight is flat at ${paceTxt} over the last ${span + 1} days.`); res.tips.push(`Take off about ${Math.abs(kcalGap)} kcal a day or add 2–3k steps. If you've cut for 8+ weeks, a 1–2 week diet break at maintenance can help.`); }
+          else if (pct > tgt.hi) { res.level = 'warn'; res.title = 'Slow cut'; res.lines.push(`Losing at ${paceTxt}, slower than the ${Math.abs(tgt.hi)}% to ${Math.abs(tgt.lo)}% target.`); res.tips.push(`A ~${Math.abs(kcalGap)} kcal daily trim would speed it up. Slow is fine if strength is holding.`); }
+          else if (pct >= tgt.lo) { res.level = 'good'; res.title = 'Cut on track'; res.lines.push(`Losing at ${paceTxt}, a solid pace that protects muscle. Keep protein high (around 2 g per kg) and keep lifting heavy.`); }
+          else if (pct >= -1.5) { res.level = 'warn'; res.title = 'Losing a bit fast'; res.lines.push(`Losing at ${paceTxt}. Past ~1% a week, muscle loss risk climbs.`); res.tips.push(`Add back about ${Math.abs(kcalGap)} kcal a day, mostly carbs, to keep training quality up.`); }
+          else { res.level = 'alert'; res.title = 'Losing too fast'; res.lines.push(`Losing at ${paceTxt}. That's aggressive and will likely cost muscle and energy.`); res.tips.push(`Eat around ${Math.abs(kcalGap)} kcal a day more. Early in a cut some of this is water, so re-check after week two.`); }
+        } else {
+          if (absPct <= tgt.hi) { res.level = 'good'; res.title = 'Holding steady'; res.lines.push(`Drifting only ${paceTxt}. Maintenance is locked in.`); }
+          else if (absPct <= 0.5) { res.level = 'warn'; res.title = pct > 0 ? 'Creeping up' : 'Drifting down'; res.lines.push(`Moving ${paceTxt}, outside the ±0.2% maintenance band.`); res.tips.push(`${pct > 0 ? 'Trim' : 'Add'} about ${Math.abs(kcalGap)} kcal a day to level off.`); }
+          else { res.level = 'alert'; res.title = pct > 0 ? 'Gaining while maintaining' : 'Losing while maintaining'; res.lines.push(`Moving ${paceTxt}. That's a real trend, not noise.`); res.tips.push(`${pct > 0 ? 'Cut' : 'Add'} roughly ${Math.abs(kcalGap)} kcal a day, or switch phase if this is on purpose.`); }
+        }
+
+        // Noise & behaviour checks
+        const prev = pts.length > 1 ? pts[pts.length - 2] : null;
+        if (prev && last.day - prev.day <= 3) {
+          const jump = last.w - prev.w; const jumpPct = Math.abs(jump) / prev.w * 100;
+          if (jumpPct >= 1.5) res.tips.push(`Today's ${bwSigned(jump, 1)} kg jump is almost certainly water, salt, carbs or digestion, not fat or muscle. The trend line ignores most of it.`);
+        }
+        if (Math.abs(last.w - last.t) / last.t * 100 >= 1.2) res.tips.push(`Today's scale weight is ${bwSigned(last.w - last.t, 1)} kg off your trend. Trust the trend.`);
+        const sinceLast = todayNum - last.day;
+        if (sinceLast >= 5) res.tips.push(`Last weigh-in was ${sinceLast} days ago. A few more each week makes this read sharper.`);
+        const recent = pts.filter(p => p.day > todayNum - 14).length;
+        if (recent > 0 && recent < 4 && sinceLast < 5) res.tips.push(`Only ${recent} weigh-ins in the last 2 weeks. Aim for 3–4 a week.`);
+        // Stagnation over a longer window regardless of short-term wobble
+        const longPts = pts.filter(p => p.day >= last.day - 27);
+        if (goal !== 'maintain' && longPts.length >= 6 && last.day - longPts[0].day >= 21) {
+          const ls = bwSlope(longPts) * 7 / last.t * 100;
+          if (Math.abs(ls) < 0.1) res.tips.push(`Heads up: across the last 4 weeks you've barely moved (${bwSigned(ls, 2)}% a week). Time to change something.`);
+        }
+        return res;
+      }
+
+      function bwRenderChart(pts) {
+        const host = document.getElementById('bw-chart');
+        let shown = pts;
+        if (bwRange && pts.length) { const cut = pts[pts.length - 1].day - bwRange + 1; shown = pts.filter(p => p.day >= cut); }
+        if (shown.length < 2) {
+          host.innerHTML = `<div class="bw-empty">${pts.length ? 'Log one more weigh-in to draw your chart.' : 'Your chart appears after two weigh-ins.'}</div>`;
+          return;
+        }
+        const W = 600, H = 200, pl = 38, pr = 10, pt = 10, pb = 22;
+        const d0 = shown[0].day, d1 = shown[shown.length - 1].day;
+        const vals = shown.flatMap(p => [p.w, p.t]);
+        let mn = Math.min(...vals), mx = Math.max(...vals);
+        const padV = Math.max(0.4, (mx - mn) * 0.15); mn -= padV; mx += padV;
+        const x = d => pl + (d1 === d0 ? 0.5 : (d - d0) / (d1 - d0)) * (W - pl - pr);
+        const y = v => pt + (1 - (v - mn) / (mx - mn)) * (H - pt - pb);
+        let grid = '';
+        for (let i = 0; i <= 3; i++) {
+          const v = mn + (mx - mn) * i / 3; const yy = y(v);
+          grid += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,0.06)"/><text x="${pl - 6}" y="${yy + 3}" text-anchor="end" font-size="10" fill="#9aa5b8">${v.toFixed(1)}</text>`;
+        }
+        grid += `<text x="${pl}" y="${H - 5}" font-size="10" fill="#9aa5b8">${bwFmtDate(shown[0].key)}</text><text x="${W - pr}" y="${H - 5}" font-size="10" fill="#9aa5b8" text-anchor="end">${bwFmtDate(shown[shown.length - 1].key)}</text>`;
+        // target pace cone from the first shown trend point
+        const tgt = BW_TARGETS[state.bodyweight.goal]; const base = shown[0].t; const days = d1 - d0;
+        const lo = base * (1 + tgt.lo / 100 * days / 7), hi = base * (1 + tgt.hi / 100 * days / 7);
+        const clamp = v => Math.min(Math.max(v, mn), mx);
+        const cone = `<polygon points="${x(d0)},${y(base)} ${x(d1)},${y(clamp(hi))} ${x(d1)},${y(clamp(lo))}" fill="rgba(74,214,200,0.10)"/>`;
+        const trendPath = shown.map((p, i) => (i ? 'L' : 'M') + x(p.day).toFixed(1) + ',' + y(p.t).toFixed(1)).join(' ');
+        const dots = shown.map(p => `<circle cx="${x(p.day).toFixed(1)}" cy="${y(p.w).toFixed(1)}" r="3.2" fill="rgba(232,200,136,0.85)"><title>${bwFmtDate(p.key)}: ${p.w.toFixed(1)} kg</title></circle>`).join('');
+        host.innerHTML = `<svg class="bw-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}${cone}<path d="${trendPath}" fill="none" stroke="#4ad6c8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg>`;
+      }
+
+      function renderBodyweight() {
+        const bw = state.bodyweight;
+        document.querySelectorAll('[data-bw-goal]').forEach(b => b.classList.toggle('active', b.dataset.bwGoal === bw.goal));
+        document.querySelectorAll('[data-bw-range]').forEach(b => b.classList.toggle('active', Number(b.dataset.bwRange) === bwRange));
+        if (!elBwDate.value) elBwDate.value = getLocalDayKey(new Date());
+        elBwDate.max = getLocalDayKey(new Date());
+        const pts = bwSeries();
+        const a = bwAnalyse(pts);
+        const last = pts[pts.length - 1];
+        const todayNum = bwDayNum(getLocalDayKey(new Date()));
+        const avgPts = last ? pts.filter(p => p.day > todayNum - 7) : [];
+        const avg = avgPts.length ? avgPts.reduce((s, p) => s + p.w, 0) / avgPts.length : (last ? last.w : null);
+        document.getElementById('bw-cur').textContent = avg != null ? avg.toFixed(1) + 'kg' : '–';
+        document.getElementById('bw-rate').textContent = a.rateKgWk != null ? bwSigned(a.rateKgWk, 2) + 'kg' : '–';
+        // change since phase start
+        let changeTxt = '–';
+        if (pts.length) {
+          const since = bw.goalSince ? bwDayNum(bw.goalSince) : pts[0].day;
+          const startPt = pts.find(p => p.day >= since) || pts[0];
+          if (startPt !== last) changeTxt = bwSigned(last.t - startPt.t, 1) + 'kg';
+        }
+        document.getElementById('bw-change').textContent = changeTxt;
+        let projTxt = '–';
+        const tgtNum = bwDayNum('2027-06-14');
+        if (a.rateKgWk != null && last && tgtNum > last.day) projTxt = (last.t + a.rateKgWk / 7 * (tgtNum - last.day)).toFixed(1) + 'kg';
+        document.getElementById('bw-proj').textContent = projTxt;
+        bwRenderChart(pts);
+        const el = document.getElementById('bw-insight');
+        el.className = 'bw-insight' + (a.level !== 'neutral' ? ' ' + a.level : '');
+        const icon = { good: '✓', warn: '!', alert: '⚠', neutral: '◎' }[a.level];
+        el.innerHTML = `<div class="bw-insight-head"><span>${icon}</span><span>${a.title}</span><span class="bw-insight-tag font-mono">Smart Analysis</span></div>` +
+          a.lines.map(l => `<p>${l}</p>`).join('') + (a.tips.length ? `<ul>${a.tips.map(t => `<li>${t}</li>`).join('')}</ul>` : '');
+        const log = document.getElementById('bw-log');
+        log.innerHTML = pts.slice().reverse().slice(0, 60).map(p => `<div class="bw-log-row"><span>${bwFmtDate(p.key)}</span><span><b class="font-mono">${p.w.toFixed(1)} kg</b><button class="bw-del" type="button" data-bw-del="${p.key}" title="Delete entry" aria-label="Delete ${p.key}">×</button></span></div>`).join('');
+      }
+
+      document.getElementById('btn-bw-add').addEventListener('click', () => {
+        const v = parseFloat(String(elBwInput.value).replace(',', '.'));
+        const key = elBwDate.value || getLocalDayKey(new Date());
+        if (!(v >= 30 && v <= 300)) { showToast('Enter a weight between 30 and 300 kg'); return; }
+        if (key > getLocalDayKey(new Date())) { showToast("Can't log a future date"); return; }
+        const had = state.bodyweight.byDay[key] != null;
+        state.bodyweight.byDay[key] = Math.round(v * 10) / 10;
+        saveState(); elBwInput.value = ''; elBwDate.value = getLocalDayKey(new Date());
+        renderBodyweight();
+        showToast(had ? `Updated ${bwFmtDate(key)} to ${v.toFixed(1)} kg` : `Logged ${v.toFixed(1)} kg`);
+      });
+      elBwInput.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-bw-add').click(); });
+      document.querySelectorAll('[data-bw-goal]').forEach(b => b.addEventListener('click', () => {
+        if (state.bodyweight.goal === b.dataset.bwGoal) return;
+        state.bodyweight.goal = b.dataset.bwGoal; state.bodyweight.goalSince = getLocalDayKey(new Date());
+        saveState(); renderBodyweight(); showToast(`Phase set to ${BW_TARGETS[b.dataset.bwGoal].label}`);
+      }));
+      document.querySelectorAll('[data-bw-range]').forEach(b => b.addEventListener('click', () => { bwRange = Number(b.dataset.bwRange); renderBodyweight(); }));
+      document.getElementById('bw-log').addEventListener('click', e => {
+        const k = e.target && e.target.dataset && e.target.dataset.bwDel; if (!k) return;
+        delete state.bodyweight.byDay[k]; saveState(); renderBodyweight(); showToast(`Deleted ${bwFmtDate(k)}`);
+      });
+      renderBodyweight();
 
       // =====================================================================
       // 13. INITIALIZE
