@@ -1847,7 +1847,7 @@
       </div>
 
       <div class="bw-input-row">
-        <input id="bw-input" class="custom-input font-mono" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="Today's weight (kg)…" aria-label="Bodyweight in kilograms" />
+        <input id="bw-input" class="custom-input font-mono" type="number" inputmode="decimal" step="0.05" min="30" max="300" placeholder="Today's weight (kg), e.g. 82.25" aria-label="Bodyweight in kilograms" />
         <input id="bw-date" class="custom-input font-mono" type="date" aria-label="Date of weigh-in" />
         <button id="btn-bw-add" class="btn-primary-add" type="button">Log</button>
       </div>
@@ -2342,7 +2342,7 @@
         if (bw.byDay && typeof bw.byDay === 'object') {
           Object.keys(bw.byDay).forEach(k => {
             const v = Number(bw.byDay[k]);
-            if (/^\d{4}-\d{2}-\d{2}$/.test(k) && v > 20 && v < 400) out.byDay[k] = Math.round(v * 10) / 10;
+            if (/^\d{4}-\d{2}-\d{2}$/.test(k) && v > 20 && v < 400) out.byDay[k] = Math.round(v * 100) / 100;
           });
         }
         return out;
@@ -3616,11 +3616,14 @@
       // 12b. BODYWEIGHT TRACKER + ON-DEVICE SMART ANALYSIS
       // Trend = exponentially smoothed weight (alpha 0.25 per day, gap-aware).
       // Rate = least-squares slope of the trend over the last 14-21 days.
-      // Targets (per week, % of bodyweight): bulk +0.25 to +0.5, cut -0.5 to
-      // -1.0, maintain within +/-0.2. 1 kg of tissue ~ 7,700 kcal.
+      // Targets tuned for an advanced lifter (7+ yrs), % bodyweight per week:
+      // bulk +0.10 to +0.25 (Iraki 2019 & Helms 2023: 0.25-0.5% for novice/
+      // intermediate, advanced more conservative), cut -0.5 to -1.0 with ~0.7
+      // the sweet spot (Helms 2014, Garthe 2011: 1.4%/wk cost lean mass),
+      // maintain within +/-0.2. 1 kg of tissue ~ 7,700 kcal.
       // =====================================================================
       const BW_TARGETS = {
-        bulk:     { lo: 0.25, hi: 0.5,  label: 'lean bulk' },
+        bulk:     { lo: 0.1,  hi: 0.25, label: 'lean bulk (advanced lifter)' },
         cut:      { lo: -1.0, hi: -0.5, label: 'cut' },
         maintain: { lo: -0.2, hi: 0.2,  label: 'maintenance' }
       };
@@ -3678,17 +3681,17 @@
 
         if (goal === 'bulk') {
           if (pct < 0) { res.level = 'alert'; res.title = 'Going the wrong way'; res.lines.push(`You're bulking but trending down at ${paceTxt}.`); res.tips.push(`Add roughly ${Math.abs(kcalGap)} kcal a day, ideally carbs around training.`); }
-          else if (pct < 0.1) { res.level = 'warn'; res.title = 'Bulk has stalled'; res.lines.push(`Weight is flat at ${paceTxt} over the last ${span + 1} days. Your body has caught up with your intake.`); res.tips.push(`Add about ${Math.abs(kcalGap)} kcal a day (a bowl of oats or a shake) and re-check in two weeks.`); }
-          else if (pct < tgt.lo) { res.level = 'warn'; res.title = 'Slow bulk'; res.lines.push(`Gaining at ${paceTxt}, a bit under the ${tgt.lo}% to ${tgt.hi}% sweet spot.`); res.tips.push(`A small bump of ~${Math.abs(kcalGap)} kcal a day would get you on pace, or keep it slow if you want to stay very lean.`); }
-          else if (pct <= tgt.hi) { res.level = 'good'; res.title = 'Lean bulk on track'; res.lines.push(`Gaining at ${paceTxt}, right in the lean-bulk window. Keep intake and training steady.`); }
-          else if (pct <= 1.0) { res.level = 'warn'; res.title = 'Gaining a bit fast'; res.lines.push(`Gaining at ${paceTxt}. Above ~0.5% a week, more of it tends to be fat.`); res.tips.push(`Trim about ${Math.abs(kcalGap)} kcal a day unless you're deliberately going for a fast bulk.`); }
-          else { res.level = 'alert'; res.title = 'Gaining too fast'; res.lines.push(`Gaining at ${paceTxt}. That's well past what muscle can keep up with.`); res.tips.push(`Cut back about ${Math.abs(kcalGap)} kcal a day. If this came from a few salty or carb-heavy days, give it a week before reacting.`); }
+          else if (pct < 0.05) { res.level = 'warn'; res.title = 'Bulk has stalled'; res.lines.push(`Weight is flat at ${paceTxt} over the last ${span + 1} days. At your training age, no gain usually means no new muscle either.`); res.tips.push(`Add about ${Math.abs(kcalGap)} kcal a day (a small bowl of oats or a shake) and re-check in two weeks.`); }
+          else if (pct < tgt.lo) { res.level = 'warn'; res.title = 'Very slow bulk'; res.lines.push(`Gaining at ${paceTxt}, just under the ${tgt.lo}% to ${tgt.hi}% advanced-lifter window.`); res.tips.push(`A small bump of ~${Math.abs(kcalGap)} kcal a day gets you on pace. If strength is still climbing, this is fine too.`); }
+          else if (pct <= tgt.hi) { res.level = 'good'; res.title = 'Lean bulk on track'; res.lines.push(`Gaining at ${paceTxt}, right in the lean-bulk window for an advanced lifter (about ${(tgt.lo / 100 * last.t * 4.3).toFixed(1)} to ${(tgt.hi / 100 * last.t * 4.3).toFixed(1)} kg a month). Keep intake and training steady.`); }
+          else if (pct <= 0.4) { res.level = 'warn'; res.title = 'Gaining a bit fast'; res.lines.push(`Gaining at ${paceTxt}. After 7+ years of lifting, muscle can't keep pace with that, so the extra is mostly fat.`); res.tips.push(`Trim about ${Math.abs(kcalGap)} kcal a day to stay lean.`); }
+          else { res.level = 'alert'; res.title = 'Dirty bulk territory'; res.lines.push(`Gaining at ${paceTxt}. That's well past what an advanced lifter can build as muscle.`); res.tips.push(`Cut back about ${Math.abs(kcalGap)} kcal a day. If this came from a few salty or carb-heavy days, give it a week before reacting.`); }
         } else if (goal === 'cut') {
           if (pct > 0.1) { res.level = 'alert'; res.title = 'Going the wrong way'; res.lines.push(`You're cutting but trending up at ${paceTxt}.`); res.tips.push(`Drop roughly ${Math.abs(kcalGap)} kcal a day, or add daily steps. Double-check portions and liquid calories.`); }
           else if (pct > -0.15) { res.level = 'warn'; res.title = 'Cut has stalled'; res.lines.push(`Weight is flat at ${paceTxt} over the last ${span + 1} days.`); res.tips.push(`Take off about ${Math.abs(kcalGap)} kcal a day or add 2–3k steps. If you've cut for 8+ weeks, a 1–2 week diet break at maintenance can help.`); }
           else if (pct > tgt.hi) { res.level = 'warn'; res.title = 'Slow cut'; res.lines.push(`Losing at ${paceTxt}, slower than the ${Math.abs(tgt.hi)}% to ${Math.abs(tgt.lo)}% target.`); res.tips.push(`A ~${Math.abs(kcalGap)} kcal daily trim would speed it up. Slow is fine if strength is holding.`); }
-          else if (pct >= tgt.lo) { res.level = 'good'; res.title = 'Cut on track'; res.lines.push(`Losing at ${paceTxt}, a solid pace that protects muscle. Keep protein high (around 2 g per kg) and keep lifting heavy.`); }
-          else if (pct >= -1.5) { res.level = 'warn'; res.title = 'Losing a bit fast'; res.lines.push(`Losing at ${paceTxt}. Past ~1% a week, muscle loss risk climbs.`); res.tips.push(`Add back about ${Math.abs(kcalGap)} kcal a day, mostly carbs, to keep training quality up.`); }
+          else if (pct >= tgt.lo) { res.level = 'good'; res.title = 'Cut on track'; res.lines.push(`Losing at ${paceTxt}, a solid pace that protects muscle (around 0.7% a week is the sweet spot). Keep protein high (around 2 g per kg) and keep lifting heavy.`); }
+          else if (pct >= -1.4) { res.level = 'warn'; res.title = 'Losing a bit fast'; res.lines.push(`Losing at ${paceTxt}. Past ~1% a week, muscle loss risk climbs, especially for a lean, advanced lifter.`); res.tips.push(`Add back about ${Math.abs(kcalGap)} kcal a day, mostly carbs, to keep training quality up.`); }
           else { res.level = 'alert'; res.title = 'Losing too fast'; res.lines.push(`Losing at ${paceTxt}. That's aggressive and will likely cost muscle and energy.`); res.tips.push(`Eat around ${Math.abs(kcalGap)} kcal a day more. Early in a cut some of this is water, so re-check after week two.`); }
         } else {
           if (absPct <= tgt.hi) { res.level = 'good'; res.title = 'Holding steady'; res.lines.push(`Drifting only ${paceTxt}. Maintenance is locked in.`); }
@@ -3700,9 +3703,9 @@
         const prev = pts.length > 1 ? pts[pts.length - 2] : null;
         if (prev && last.day - prev.day <= 3) {
           const jump = last.w - prev.w; const jumpPct = Math.abs(jump) / prev.w * 100;
-          if (jumpPct >= 1.5) res.tips.push(`Today's ${bwSigned(jump, 1)} kg jump is almost certainly water, salt, carbs or digestion, not fat or muscle. The trend line ignores most of it.`);
+          if (jumpPct >= 1.5) res.tips.push(`Today's ${bwSigned(jump, 2)} kg jump is almost certainly water, salt, carbs or digestion, not fat or muscle. The trend line ignores most of it.`);
         }
-        if (Math.abs(last.w - last.t) / last.t * 100 >= 1.2) res.tips.push(`Today's scale weight is ${bwSigned(last.w - last.t, 1)} kg off your trend. Trust the trend.`);
+        if (Math.abs(last.w - last.t) / last.t * 100 >= 1.2) res.tips.push(`Today's scale weight is ${bwSigned(last.w - last.t, 2)} kg off your trend. Trust the trend.`);
         const sinceLast = todayNum - last.day;
         if (sinceLast >= 5) res.tips.push(`Last weigh-in was ${sinceLast} days ago. A few more each week makes this read sharper.`);
         const recent = pts.filter(p => p.day > todayNum - 14).length;
@@ -3711,7 +3714,7 @@
         const longPts = pts.filter(p => p.day >= last.day - 27);
         if (goal !== 'maintain' && longPts.length >= 6 && last.day - longPts[0].day >= 21) {
           const ls = bwSlope(longPts) * 7 / last.t * 100;
-          if (Math.abs(ls) < 0.1) res.tips.push(`Heads up: across the last 4 weeks you've barely moved (${bwSigned(ls, 2)}% a week). Time to change something.`);
+          if (Math.abs(ls) < 0.05) res.tips.push(`Heads up: across the last 4 weeks you've barely moved (${bwSigned(ls, 2)}% a week). Time to change something.`);
         }
         return res;
       }
@@ -3743,7 +3746,7 @@
         const clamp = v => Math.min(Math.max(v, mn), mx);
         const cone = `<polygon points="${x(d0)},${y(base)} ${x(d1)},${y(clamp(hi))} ${x(d1)},${y(clamp(lo))}" fill="rgba(74,214,200,0.10)"/>`;
         const trendPath = shown.map((p, i) => (i ? 'L' : 'M') + x(p.day).toFixed(1) + ',' + y(p.t).toFixed(1)).join(' ');
-        const dots = shown.map(p => `<circle cx="${x(p.day).toFixed(1)}" cy="${y(p.w).toFixed(1)}" r="3.2" fill="rgba(232,200,136,0.85)"><title>${bwFmtDate(p.key)}: ${p.w.toFixed(1)} kg</title></circle>`).join('');
+        const dots = shown.map(p => `<circle cx="${x(p.day).toFixed(1)}" cy="${y(p.w).toFixed(1)}" r="3.2" fill="rgba(232,200,136,0.85)"><title>${bwFmtDate(p.key)}: ${p.w.toFixed(2)} kg</title></circle>`).join('');
         host.innerHTML = `<svg class="bw-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}${cone}<path d="${trendPath}" fill="none" stroke="#4ad6c8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg>`;
       }
 
@@ -3759,19 +3762,19 @@
         const todayNum = bwDayNum(getLocalDayKey(new Date()));
         const avgPts = last ? pts.filter(p => p.day > todayNum - 7) : [];
         const avg = avgPts.length ? avgPts.reduce((s, p) => s + p.w, 0) / avgPts.length : (last ? last.w : null);
-        document.getElementById('bw-cur').textContent = avg != null ? avg.toFixed(1) + 'kg' : '–';
+        document.getElementById('bw-cur').textContent = avg != null ? avg.toFixed(2) + 'kg' : '–';
         document.getElementById('bw-rate').textContent = a.rateKgWk != null ? bwSigned(a.rateKgWk, 2) + 'kg' : '–';
         // change since phase start
         let changeTxt = '–';
         if (pts.length) {
           const since = bw.goalSince ? bwDayNum(bw.goalSince) : pts[0].day;
           const startPt = pts.find(p => p.day >= since) || pts[0];
-          if (startPt !== last) changeTxt = bwSigned(last.t - startPt.t, 1) + 'kg';
+          if (startPt !== last) changeTxt = bwSigned(last.t - startPt.t, 2) + 'kg';
         }
         document.getElementById('bw-change').textContent = changeTxt;
         let projTxt = '–';
         const tgtNum = bwDayNum('2027-06-14');
-        if (a.rateKgWk != null && last && tgtNum > last.day) projTxt = (last.t + a.rateKgWk / 7 * (tgtNum - last.day)).toFixed(1) + 'kg';
+        if (a.rateKgWk != null && last && tgtNum > last.day) projTxt = (last.t + a.rateKgWk / 7 * (tgtNum - last.day)).toFixed(2) + 'kg';
         document.getElementById('bw-proj').textContent = projTxt;
         bwRenderChart(pts);
         const el = document.getElementById('bw-insight');
@@ -3780,7 +3783,7 @@
         el.innerHTML = `<div class="bw-insight-head"><span>${icon}</span><span>${a.title}</span><span class="bw-insight-tag font-mono">Smart Analysis</span></div>` +
           a.lines.map(l => `<p>${l}</p>`).join('') + (a.tips.length ? `<ul>${a.tips.map(t => `<li>${t}</li>`).join('')}</ul>` : '');
         const log = document.getElementById('bw-log');
-        log.innerHTML = pts.slice().reverse().slice(0, 60).map(p => `<div class="bw-log-row"><span>${bwFmtDate(p.key)}</span><span><b class="font-mono">${p.w.toFixed(1)} kg</b><button class="bw-del" type="button" data-bw-del="${p.key}" title="Delete entry" aria-label="Delete ${p.key}">×</button></span></div>`).join('');
+        log.innerHTML = pts.slice().reverse().slice(0, 60).map(p => `<div class="bw-log-row"><span>${bwFmtDate(p.key)}</span><span><b class="font-mono">${p.w.toFixed(2)} kg</b><button class="bw-del" type="button" data-bw-del="${p.key}" title="Delete entry" aria-label="Delete ${p.key}">×</button></span></div>`).join('');
       }
 
       document.getElementById('btn-bw-add').addEventListener('click', () => {
@@ -3789,10 +3792,10 @@
         if (!(v >= 30 && v <= 300)) { showToast('Enter a weight between 30 and 300 kg'); return; }
         if (key > getLocalDayKey(new Date())) { showToast("Can't log a future date"); return; }
         const had = state.bodyweight.byDay[key] != null;
-        state.bodyweight.byDay[key] = Math.round(v * 10) / 10;
+        state.bodyweight.byDay[key] = Math.round(v * 100) / 100;
         saveState(); elBwInput.value = ''; elBwDate.value = getLocalDayKey(new Date());
         renderBodyweight();
-        showToast(had ? `Updated ${bwFmtDate(key)} to ${v.toFixed(1)} kg` : `Logged ${v.toFixed(1)} kg`);
+        showToast(had ? `Updated ${bwFmtDate(key)} to ${v.toFixed(2)} kg` : `Logged ${v.toFixed(2)} kg`);
       });
       elBwInput.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-bw-add').click(); });
       document.querySelectorAll('[data-bw-goal]').forEach(b => b.addEventListener('click', () => {
