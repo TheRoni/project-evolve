@@ -3454,13 +3454,16 @@
           return;
         }
 
-        const pending = pendingRecallWords(unlockedCount);
+        // Use only the same dated entries available in the archive, including
+        // for wrong answers, feedback and a question left open over midnight.
+        const unlocked = LEXICON.slice(0, unlockedCount);
+        const pending = pendingRecallWords(unlocked.length);
         const done = pending.length === 0;
-        if (currentQuiz && (currentQuiz.optionIndices.some(i => i >= unlockedCount) ||
+        if (currentQuiz && (!unlocked[currentQuiz.targetIdx] || currentQuiz.optionIndices.some(i => !unlocked[i]) ||
             (!showFeedback && (currentQuiz.answeredIdx !== null || !pending.includes(currentQuiz.targetIdx))))) {
           currentQuiz = null;
         }
-        if (!currentQuiz && !done) currentQuiz = buildRecallQuestion(unlockedCount, pending[0]);
+        if (!currentQuiz && !done) currentQuiz = buildRecallQuestion(unlocked.length, pending[0]);
 
         const stats = getRecallStats();
         const accPctText = stats.pct !== null ? `${stats.pct}%` : '—%';
@@ -3490,7 +3493,7 @@
         }
 
         const q = currentQuiz;
-        const [targetWord, targetPos, , , targetEx] = LEXICON[q.targetIdx];
+        const [targetWord, targetPos, , , targetEx] = unlocked[q.targetIdx];
         const isAnswered = q.answeredIdx !== null;
         const isCorrect = q.answeredIdx === q.targetIdx;
         const retry = state.lexiconRecall[q.targetIdx]?.attempts === 1;
@@ -3501,7 +3504,7 @@
             if (optIdx === q.targetIdx) cls += ' correct';
             else if (optIdx === q.answeredIdx) cls += ' wrong';
           }
-          return `<button type="button" class="${cls}" data-opt-idx="${optIdx}" ${isAnswered ? 'disabled' : ''}>${LEXICON[optIdx][2]}</button>`;
+          return `<button type="button" class="${cls}" data-opt-idx="${optIdx}" ${isAnswered ? 'disabled' : ''}>${unlocked[optIdx][2]}</button>`;
         }).join('');
 
         const feedbackHtml = isAnswered ? `
@@ -3522,6 +3525,7 @@
               <div>
                 <span class="recall-word font-serif">${targetWord}</span>
                 <span class="word-pos" style="margin-left:8px;">${targetPos}</span>
+                <div class="recall-acc-count font-mono">Unlocked ${formatNiceDate(PROJECT_DAYS[q.targetIdx].utcDate)}</div>
               </div>
               <span class="font-mono" style="font-size:11.5px;color:var(--text-muted);">${!isAnswered && retry ? 'Last try · ' : ''}${pending.length} ${pending.length === 1 ? 'word' : 'words'} left</span>
             </div>
