@@ -683,7 +683,7 @@
     }
 
     /* =====================================================================
-       CARD 1: MEDITATION & HIDDEN NEUROSCIENCE CHECKPOINTS
+       CARD 1: MEDITATION & HIDDEN PRACTICE MILESTONES
        ===================================================================== */
     .med-stats-row {
       display: grid;
@@ -847,7 +847,7 @@
       color: var(--text-muted);
     }
 
-    /* Neuroscience Stage Card */
+    /* practice milestone Card */
     .neuro-card {
       background: linear-gradient(145deg, rgba(232, 200, 136, 0.07), rgba(74, 214, 200, 0.04));
       border: 1px solid rgba(232, 200, 136, 0.22);
@@ -1497,7 +1497,45 @@
        ===================================================================== */
 
     /* ===== BODYWEIGHT TRACKER ===== */
-    .bw-top { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    [aria-labelledby="bw-heading"] { gap:14px; }
+    .bw-top { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+    .bw-phases { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); width:min(100%, 370px); }
+    .bw-phases .seg-tab { padding:6px 2px; min-height:40px; }
+    .bw-phase-info { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; color:var(--text-secondary); font-size:12px; }
+    #bw-when { color:var(--teal); font-weight:600; }
+    .bw-sample { font-size:11px; color:var(--text-secondary); padding-top:6px; }
+    .bw-log-phase { font-size:11px; color:var(--text-secondary); }
+    .bw-log-phase.is-deload { color:#b4baff; }
+    [aria-labelledby="bw-heading"] :is(.bw-stats, .bw-chart-box, .bw-input-row) { margin-bottom:0; }
+    [aria-labelledby="bw-heading"] .bw-log { margin-top:0; }
+    [aria-labelledby="bw-heading"] .bw-log:empty { display:none; }
+    .bw-stats .stat-tile-val { font-size:clamp(14px,4.2vw,18px); white-space:nowrap; }
+    .bw-stats .stat-tile { padding:12px 4px; }
+    .bw-insight-head { flex-wrap:wrap; }
+    .bw-insight-tag { white-space:nowrap; }
+    .word-main, .recall-word { overflow-wrap:anywhere; }
+    @media (max-width:720px) {
+      .bw-phases { width:100%; }
+      .bw-top { align-items:stretch; flex-direction:column; }
+      .bw-input-row { display:grid !important; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); }
+      .bw-input-row .custom-input { width:100%; padding-inline:8px; font-size:13px; }
+      #btn-bw-add { grid-column:1/-1; }
+      .bw-chart-box .bw-range button { min-height:32px; }
+      .bw-log-row .bw-del { min-width:32px; min-height:32px; }
+      .bw-insight .bw-insight-head { gap:5px; }
+      .bw-insight-head .bw-insight-tag { order:-1; width:100%; margin:0 0 4px; }
+      [aria-labelledby="lex-heading"] .card-header { flex-wrap:wrap; }
+      .lexicon-header-right { gap:7px; }
+      .lexicon-header-right .seg-tab { padding-inline:9px; }
+      .word-showcase { padding:17px 15px; }
+      .word-main { font-size:clamp(24px,7vw,32px); }
+    }
+    @media (max-width:375px) {
+      .bw-phases .seg-tab { font-size:11px; }
+      .bw-input-row { grid-template-columns:minmax(0, 1fr); }
+      .bw-log .bw-log-row { font-size:11px; }
+      .lexicon-header-right .seg-tab { padding-inline:5px; }
+    }
     .bw-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
     @media (max-width:640px){ .bw-stats{ grid-template-columns:repeat(2,1fr);} }
     .bw-input-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
@@ -1574,6 +1612,122 @@
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
     }
+    /* The landscape sits behind the brand and stays visible with the timer hidden. */
+    :root { --text-muted:#8c9ab3; --text-secondary:#b0bdd1; }
+    .top-header { position:relative; overflow:hidden; min-height:100px; background:linear-gradient(115deg,#10162a,#131c35 55%,#101628); isolation:isolate; }
+    .night-art { position:absolute; height:100%; width:370px; top:0; right:36%; pointer-events:none; z-index:-1; mask-image:linear-gradient(90deg,transparent 3%,black 39%,black 82%,transparent); }
+    .brand-mark { border-radius:50%; box-shadow:0 0 22px #f9d88c24; }
+    .twinkle { animation:starLight 3s ease-in-out infinite; }
+    @keyframes starLight { 0%,100%{ opacity:.35; } 50%{ opacity:1; } }
+    .week-status-pill, .timer-toggle-btn { background:rgba(8,14,28,.66); }
+    .hero-panel { background:linear-gradient(110deg, #15333755, transparent 58%, #35387545),var(--card-bg); }
+    .cd-value { font-variant-numeric:tabular-nums; }
+    #cd-days { color:var(--gold-bright); }
+    #cd-seconds { color:var(--teal); }
+    .card-panel { --accent:var(--teal); --wash:rgba(74,214,200,.10); background:radial-gradient(ellipse 380px 215px at 0 0, var(--wash), transparent),var(--card-bg); }
+    [aria-labelledby="read-heading"] { --accent:var(--gold-bright); --wash:rgba(232,200,136,.11); }
+    [aria-labelledby="lex-heading"] { --accent:#c3b4ff; --wash:rgba(158,134,255,.13); }
+    [aria-labelledby="bw-heading"] { --accent:#8ac6ff; --wash:rgba(99,161,250,.12); }
+    .card-kicker { color:var(--accent); letter-spacing:.13em; }
+    .card-title { line-height:1.23; }
+    .section-identity { display:flex; align-items:center; gap:12px; }
+    .section-icon { width:40px; height:40px; padding:8px; border:1px solid var(--wash); border-radius:13px; background:var(--wash); color:var(--accent); flex-shrink:0; }
+    .stat-tile-lbl { letter-spacing:.07em; }
+    .neuro-card { position:relative; overflow:hidden; background:radial-gradient(ellipse at top right, #4ad6c818, transparent 62%), linear-gradient(130deg, #e8c88812, #4ad6c803); }
+    .neuro-card::after { content:''; position:absolute; pointer-events:none; border:1px solid #4ad6c822; width:110px; height:110px; right:-48px; top:-57px; border-radius:100%; box-shadow:0 0 0 10px #4ad6c80a,0 0 0 21px #4ad6c809,0 0 0 32px #4ad6c808; }
+    .neuro-title { font-size:18px; }
+    .neuro-desc { font-size:14px; }
+    .neuro-stage-badge { letter-spacing:.08em; }
+    .rhythm-bars { height:83px; }
+    .rhythm-mins { font-size:10px; color:var(--text-secondary); min-height:15px; }
+    .rhythm-col:last-child .rhythm-bar-fill { background:linear-gradient(var(--gold-bright), #dc9f55a1); }
+    .rhythm-col:last-child .rhythm-day-lbl { color:var(--gold-bright); }
+    .med-evidence { font-size:13px; color:var(--text-secondary); line-height:1.6; }
+    .med-evidence summary { cursor:pointer; color:var(--teal); padding-block:8px; font-weight:600; }
+    .med-evidence a { display:inline-block; padding:7px 10px 7px 0; color:var(--gold-bright); }
+    .ring-wrap { background:radial-gradient(ellipse,#4ad6c810,transparent 65%); }
+    .ring-fg { filter:drop-shadow(0 0 3px #4ad6c83b); }
+    .day-cell.missed, .read-key .missed { background:linear-gradient(140deg,#ff8287,#ce465d); border:1px solid #ff969aaa; position:relative; }
+    .day-cell.missed::after,.read-key .missed::after { position:absolute; content:''; height:2px; width:55%; background:#5e1724; left:50%; top:50%; border-radius:2px; transform:translate(-50%,-50%); }
+    .constellation-scroll { padding:4px 3px 8px; }
+    .constellation-grid { grid-template-rows:repeat(7,16px); grid-auto-columns:16px; gap:5px; }
+    .day-cell { width:16px; height:16px; border-radius:4px; }
+    .read-key { display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:var(--text-secondary); }
+    .read-key span { display:inline-flex; align-items:center; gap:6px; }
+    .read-key i { width:11px; height:11px; border-radius:3px; }
+    .read-key .read { background:linear-gradient(135deg,var(--gold),var(--teal)); }
+    .read-key .today { border:1.5px solid var(--gold-bright); }
+    .word-showcase { background:linear-gradient(116deg,#8572d313,#f4d39507); }
+    .word-example { color:#c3ccdc; }
+    .recall-opt-btn.correct:disabled, .recall-opt-btn.wrong:disabled { opacity:1; }
+    button:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+    button:active:not(:disabled) { transform:scale(.97); }
+    .toast-bar { max-width:94vw; white-space:normal; width:max-content; text-align:center; }
+    @media(max-width:1030px){
+      .night-art { right:323px; opacity:.88; mask-image:linear-gradient(90deg,transparent 40%, black 67%,black 82%,transparent); }
+    }
+    @media(max-width:780px){
+      .top-header { gap:15px; padding:18px 16px 14px; }
+      .brand-group { min-height:49px; }
+      .header-controls { width:100%; justify-content:space-between; gap:6px; }
+      .night-art { right:0; top:0; height:106px; width:340px; mask-image:linear-gradient(90deg,transparent 28%,black 69%); }
+      .brand-title,.brand-sub { text-shadow:0 1px 4px #03070f; }
+      .brand-sub { color:#b8c4d9; }
+      .week-status-pill { padding-inline:10px; gap:7px; }
+      .week-pill-left { gap:6px; }
+      .timer-toggle-btn { padding-inline:10px; gap:6px; }
+      .week-dots-wrap { padding-left:7px; gap:4px; }
+    }
+    @media(max-width:640px) {
+      .app-shell { gap:14px; }
+      .hero-collapse-wrap.collapsed { margin-top:-14px; }
+      .hero-panel { gap:13px; padding:15px 16px; }
+      .countdown-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+      .cd-cell { padding:12px 2px 10px; border-radius:12px; }
+      .cd-value { font-size:clamp(20px,6.3vw,30px); }
+      .cd-label { font-size:9px; letter-spacing:.07em; }
+      .progress-header { gap:4px; }
+      .progress-meta { font-size:10px; }
+      .progress-section { gap:5px; }
+      .progress-pct { font-size:15px; }
+      .phase-pill { font-size:10px; }
+      .card-title { font-size:18px; }
+      .card-kicker,.stat-tile-lbl { font-size:9px; }
+      .card-header { align-items:center; gap:9px; }
+      .section-identity { gap:9px; }
+      .section-icon { width:35px; height:35px; border-radius:11px; padding:6px; }
+      .med-stats-row { gap:6px; grid-template-columns:1fr 1.25fr 1fr; }
+      .med-stats-row .stat-tile { padding-inline:3px; }
+      .med-stats-row .stat-tile-val { font-size:clamp(14px,3.9vw,18px); }
+      .card-panel { gap:15px; }
+      .brand-title { font-size:15px; letter-spacing:.14em; }
+      .brand-sub { font-size:10px; letter-spacing:.01em; }
+      .brand-group { gap:8px; }
+      .night-art { width:315px; height:97px; right:-16px; mask-image:linear-gradient(90deg,transparent 34%,black 71%); }
+      .lexicon-header-right { width:100%; justify-content:space-between; }
+      .constellation-box { padding-inline:11px; }
+    }
+    @media(max-width:374px) {
+      .top-header { padding-inline:11px; }
+      .brand-mark { width:29px; height:29px; }
+      .brand-title { font-size:13px; }
+      .brand-sub { font-size:9px; }
+      .night-art { width:267px; height:83px; right:-19px; }
+      .timer-toggle-btn { font-size:11px; padding-inline:7px; }
+      .timer-toggle-btn svg { display:none; }
+      .week-status-pill { padding-inline:6px; }
+      .week-label-text { font-size:10px; }
+      .week-dots-wrap { gap:3px; }
+      .section-icon { width:31px; height:31px; }
+      .card-title { font-size:16px; }
+      .btn-ghost-sm { padding-inline:9px; font-size:11px; }
+      .cd-label { font-size:8px; }
+      .med-stats-row .stat-tile-lbl { font-size:8px; }
+      .progress-meta { font-size:9px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation:none !important; transition:none !important; }
+    }
   </style>
 </head>
 <body data-phase="1">
@@ -1585,6 +1739,36 @@
          TOP HEADER BAR (ALWAYS VISIBLE)
          =================================================================== -->
     <header class="glass-panel top-header">
+      <svg class="night-art" viewBox="0 0 350 108" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="halo"><stop stop-color="#ffd388" stop-opacity=".52"/><stop offset=".46" stop-color="#df9678" stop-opacity=".19"/><stop offset="1" stop-color="#605bff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1b8"/><stop offset=".58" stop-color="#ffc88d"/><stop offset="1" stop-color="#ed9492"/></linearGradient>
+          <linearGradient id="sky"><stop stop-color="#5351c8" stop-opacity="0"/><stop offset=".65" stop-color="#454a98" stop-opacity=".5"/><stop offset="1" stop-color="#197c88" stop-opacity=".3"/></linearGradient>
+          <linearGradient id="range" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6379a3"/><stop offset="1" stop-color="#192540"/></linearGradient>
+          <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#468995"/><stop offset="1" stop-color="#14223d"/></linearGradient>
+          <path id="spark" d="M0 -5 Q.4 -.6 4 0 Q.4 .5 0 5 Q-.5 .5 -4 0 Q-.4 -.6 0 -5Z"/>
+        </defs>
+        <path fill="url(#sky)" d="M0 0H350V108H0Z"/>
+        <circle cx="261" cy="54" r="96" fill="url(#halo)"/>
+        <g fill="none" stroke="#f5dda8" stroke-width=".55">
+          <circle cx="261" cy="54" r="35" opacity=".48"/>
+          <circle cx="261" cy="54" r="44" opacity=".36" stroke-dasharray="1 3"/>
+          <circle cx="261" cy="54" r="54" opacity=".26"/>
+          <ellipse cx="259" cy="54" rx="116" ry="28" transform="rotate(-19 259 54)" opacity=".42"/>
+        </g>
+        <g fill="#ffebc0"><circle cx="229" cy="40" r="1.7"/><circle cx="300" cy="17" r="2"/><circle cx="168" cy="25" r="1.2"/><circle cx="198" cy="39" r="1"/><circle cx="338" cy="30" r=".95"/><circle cx="247" cy="17" r=".9"/>
+          <use href="#spark" x="206" y="21" class="twinkle"/><use href="#spark" x="322" y="37"/><use href="#spark" x="160" y="51"/>
+        </g>
+        <circle cx="261" cy="54" r="26" fill="url(#sun)"/>
+        <path fill="#7774a4" d="M99 93L168 59L189 73L223 52L238 62L248 59L260 69L278 58L291 60L323 43L350 57V108H99Z"/>
+        <path fill="url(#range)" d="M132 89L188 48L207 65L215 63L241 76L255 71L268 79L296 54L308 60L324 48L350 44V108H132Z"/>
+        <path fill="#a7a9c7" opacity=".64" d="M177 60L188 48L207 65L187 53L189 58L184 54ZM279 70L296 54L308 60L296 58L293 62L293 59Z"/>
+        <path fill="#29425b" d="M88 89L153 61L175 71L190 64L221 73L247 86L285 78L320 65L350 55V108H88Z"/>
+        <path fill="url(#lake)" d="M188 83H316V108H188Z"/>
+        <path fill="none" stroke="#f6d096" stroke-linecap="round" opacity=".82" d="M249 84h29m-18 2h24m-48 1h29m-9 2h15m-11 3h15m-23 2h9m6 0h6m-22 3h16m-8 4h8"/>
+        <path fill="#14223b" d="M28 108L117 67L149 76L168 72L210 84L237 87L198 91L238 96L249 108ZM350 60L322 76L281 85L318 88L273 97L268 108H350Z"/>
+        <path fill="#0c1426" d="M0 108L128 81L166 90L189 94L182 96L231 108ZM350 80L312 92L321 94L286 108H350Z"/>
+      </svg>
       <div class="brand-group">
         <div class="brand-mark" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1677,11 +1861,12 @@
       <!-- CARD 1: MINDFULNESS MEDITATION -->
       <section class="glass-panel card-panel" aria-labelledby="med-heading">
         <div class="card-header">
-          <div>
-            <div class="card-kicker">Mindfulness Practice</div>
-            <h2 id="med-heading" class="card-title">Meditation &amp; Neuroplasticity</h2>
+          <div class="section-identity">
+            <svg class="section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19c-5-4-5-10 0-16 5 6 5 12 0 16ZM8 10 3 8c0 7 2 11 9 11s9-4 9-11l-5 2M6 21h12"/></svg>
+            <div><div class="card-kicker">Mindfulness</div>
+            <h2 id="med-heading" class="card-title">Meditation</h2></div>
           </div>
-          <button id="btn-med-log" class="btn-ghost-sm" type="button">Unlocked Log</button>
+          <button id="btn-med-log" class="btn-ghost-sm" type="button">Milestones</button>
         </div>
 
         <div id="med-locked-banner" class="locked-banner hidden">
@@ -1695,7 +1880,7 @@
           </div>
           <div class="stat-tile">
             <div id="med-total-val" class="stat-tile-val gold font-mono">0m</div>
-            <div class="stat-tile-lbl">Cumulative</div>
+            <div class="stat-tile-lbl">Total</div>
           </div>
           <div class="stat-tile">
             <div id="med-streak-val" class="stat-tile-val font-mono">0d</div>
@@ -1711,7 +1896,7 @@
         </div>
 
         <div class="custom-med-row">
-          <input id="med-custom-input" class="custom-input font-mono" type="number" min="1" max="300" placeholder="Custom minutes…" aria-label="Custom meditation minutes" />
+          <input id="med-custom-input" class="custom-input font-mono" type="number" min="1" max="600" placeholder="Minutes" aria-label="Custom meditation minutes" />
           <button id="btn-med-add" class="btn-primary-add" type="button">Add</button>
           <button id="btn-med-undo" class="btn-ghost-sm" type="button" title="Undo last entry">Undo</button>
         </div>
@@ -1726,10 +1911,10 @@
 
         <div id="neuro-card" class="neuro-card">
           <div class="neuro-top">
-            <span id="neuro-stage-badge" class="neuro-stage-badge font-mono">STAGE 0 · BASELINE</span>
+            <span id="neuro-stage-badge" class="neuro-stage-badge font-mono">GETTING STARTED</span>
           </div>
-          <div id="neuro-title" class="neuro-title">Baseline State</div>
-          <p id="neuro-desc" class="neuro-desc">Baseline state: no cumulative meditation adaptation yet. Your first session initiates acute autonomic down-regulation.</p>
+          <div id="neuro-title" class="neuro-title">Begin where you are</div>
+          <p id="neuro-desc" class="neuro-desc">Choose a comfortable place to sit. Pick one sound or the feeling of your feet on the floor and rest your attention there.</p>
           <div id="neuro-tags" class="neuro-tags"></div>
         </div>
       </section>
@@ -1737,9 +1922,10 @@
       <!-- CARD 2: DAILY READING TRACKER -->
       <section class="glass-panel card-panel" aria-labelledby="read-heading">
         <div class="card-header">
-          <div>
-            <div class="card-kicker">Daily Discipline</div>
-            <h2 id="read-heading" class="card-title">Daily Reading Attendance</h2>
+          <div class="section-identity">
+            <svg class="section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2.5-10-1v14c4-1.5 7-1 10 1 3-2 6-2.5 10-1V5c-4-1.5-7-1-10 1Zm0 0v14M5 9l4 .5M5 13l4 .5M15 9.5l4-.5M15 13.5l4-.5"/></svg>
+            <div><div class="card-kicker">Daily Discipline</div>
+            <h2 id="read-heading" class="card-title">Daily Reading</h2></div>
           </div>
           <span id="read-count-pill" class="phase-roman-badge font-mono" style="height:28px;padding:0 10px;">0 / 0</span>
         </div>
@@ -1795,7 +1981,12 @@
           <div id="constellation-scroll" class="constellation-scroll">
             <div id="constellation-grid" class="constellation-grid"></div>
           </div>
-          <div id="constellation-tooltip" class="constellation-tooltip font-mono">Hover or tap any day to inspect</div>
+          <div class="read-key">
+            <span><i class="read" aria-hidden="true"></i>Read</span>
+            <span><i class="missed" aria-hidden="true"></i>Missed</span>
+            <span><i class="today" aria-hidden="true"></i>Today</span>
+          </div>
+          <div id="constellation-tooltip" class="constellation-tooltip font-mono" aria-live="polite"></div>
         </div>
       </section>
     </div>
@@ -1805,10 +1996,11 @@
          =================================================================== -->
     <section class="glass-panel card-panel" aria-labelledby="lex-heading">
       <div class="card-header">
-        <div>
-          <div class="card-kicker">Articulate Mind</div>
-          <h2 id="lex-heading" class="card-title">Daily Lexicon</h2>
-        </div>
+        <div class="section-identity">
+            <svg class="section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 21 7-7m-4 4 1-8 8-7a4.3 4.3 0 0 1 6 6l-3 3h-4l2 2-4 3-6 1Zm4-4 6-6"/></svg>
+            <div><div class="card-kicker">Articulate Mind</div>
+          <h2 id="lex-heading" class="card-title">Daily Lexicon</h2></div>
+          </div>
 
         <div class="lexicon-header-right">
           <div class="seg-tabs" role="tablist">
@@ -1827,27 +2019,33 @@
          CARD 4 (FULL WIDTH): BODYWEIGHT TRACKER WITH SMART ANALYSIS
          =================================================================== -->
     <section class="glass-panel card-panel" aria-labelledby="bw-heading">
-      <div class="card-header">
-        <div>
-          <div class="card-kicker">Physique Phase</div>
-          <h2 id="bw-heading" class="card-title">Bodyweight Tracker</h2>
-        </div>
-        <div class="seg-tabs" role="tablist" aria-label="Current phase">
+      <div class="bw-top">
+        <div class="section-identity">
+            <svg class="section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-35 12 12)"><rect x="3" y="6" width="4" height="12" rx="1.4"/><rect x="17" y="6" width="4" height="12" rx="1.4"/><path d="M7 10.5h10m-10 3h10M1 10v4m22-4v4"/></g></svg>
+            <div><div class="card-kicker">Physique Phase</div>
+          <h2 id="bw-heading" class="card-title">Bodyweight Tracker</h2></div>
+          </div>
+        <div class="seg-tabs bw-phases" role="group" aria-label="Current phase">
           <button class="seg-tab" type="button" data-bw-goal="bulk">Bulk</button>
           <button class="seg-tab" type="button" data-bw-goal="maintain">Maintain</button>
           <button class="seg-tab" type="button" data-bw-goal="cut">Cut</button>
+          <button class="seg-tab" type="button" data-bw-goal="deload">Deload</button>
         </div>
+      </div>
+      <div class="bw-phase-info font-mono" aria-live="polite">
+        <span id="bw-when"></span>
+        <span id="bw-target"></span>
       </div>
 
       <div class="bw-stats">
         <div class="stat-tile"><div id="bw-cur" class="stat-tile-val teal font-mono">–</div><div class="stat-tile-lbl">7-Day Avg</div></div>
         <div class="stat-tile"><div id="bw-rate" class="stat-tile-val gold font-mono">–</div><div class="stat-tile-lbl">Per Week</div></div>
         <div class="stat-tile"><div id="bw-change" class="stat-tile-val font-mono">–</div><div class="stat-tile-lbl">Since Phase Start</div></div>
-        <div class="stat-tile"><div id="bw-proj" class="stat-tile-val font-mono">–</div><div class="stat-tile-lbl">Projected 14 Jun</div></div>
+        <div class="stat-tile"><div id="bw-proj" class="stat-tile-val font-mono">–</div><div class="stat-tile-lbl" id="bw-proj-label">Projected 14 Jun</div></div>
       </div>
 
       <div class="bw-input-row">
-        <input id="bw-input" class="custom-input font-mono" type="number" inputmode="decimal" step="0.05" min="30" max="300" placeholder="Today's weight (kg), e.g. 82.25" aria-label="Bodyweight in kilograms" />
+        <input id="bw-input" class="custom-input font-mono" type="number" inputmode="decimal" step="0.01" min="30" max="300" placeholder="Weight (kg)" aria-label="Bodyweight in kilograms" />
         <input id="bw-date" class="custom-input font-mono" type="date" aria-label="Date of weigh-in" />
         <button id="btn-bw-add" class="btn-primary-add" type="button">Log</button>
       </div>
@@ -1864,12 +2062,13 @@
         <div id="bw-chart"></div>
         <div class="bw-legend font-mono">
           <span><i style="background:rgba(232,200,136,0.85)"></i>Weigh-ins</span>
-          <span><i style="background:var(--teal)"></i>Smoothed trend</span>
-          <span><i style="background:rgba(74,214,200,0.18);border-radius:2px"></i>Target pace</span>
+          <span><i style="background:var(--teal)"></i>Weight trend</span>
+          <span id="bw-target-key" hidden><i style="background:rgba(74,214,200,0.35);border-radius:2px"></i>Phase target</span>
+          <span id="bw-deload-key" hidden><i style="background:rgba(129,140,248,0.55);border-radius:2px"></i>Deload</span>
         </div>
       </div>
 
-      <div id="bw-insight" class="bw-insight"></div>
+      <div id="bw-insight" class="bw-insight" aria-live="polite"></div>
 
       <div id="bw-log" class="bw-log"></div>
     </section>
@@ -1889,11 +2088,11 @@
     </footer>
   </main>
 
-  <!-- UNLOCKED NEUROSCIENCE LOG MODAL -->
+  <!-- UNLOCKED MEDITATION LOG MODAL -->
   <div id="modal-neuro" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-neuro-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modal-neuro-title" class="modal-title">Unlocked Neuroscience Log</h3>
+        <h3 id="modal-neuro-title" class="modal-title">Meditation milestones</h3>
         <button class="btn-ghost-sm" type="button" data-close-modal="modal-neuro">Close</button>
       </div>
       <div id="modal-neuro-body" class="modal-body"></div>
@@ -2001,91 +2200,25 @@
       }
 
       // =====================================================================
-      // 2. HIDDEN SCIENCE-BACKED MEDITATION CHECKPOINTS
+      // 2. MEDITATION PRACTICE MILESTONES
       //    (Locked stages are NEVER revealed in UI)
       // =====================================================================
       const NEURO_STAGES = [
-        {
-          stage: 0,
-          min: 0,
-          title: 'Baseline State',
-          desc: 'Baseline state: no cumulative meditation adaptation yet. Your first session initiates acute autonomic down-regulation.',
-          tags: ['Baseline']
-        },
-        {
-          stage: 1,
-          min: 15,
-          title: 'Acute Parasympathetic Shift',
-          desc: 'Sustained slow-breath awareness activates vagal efferents, nudging heart-rate variability upward and lowering acute sympathetic arousal.',
-          tags: ['Vagal Tone', 'HRV Shift']
-        },
-        {
-          stage: 2,
-          min: 60,
-          title: 'Attentional Noticing',
-          desc: 'Early frontoparietal engagement sharpens meta-awareness—you begin catching mind-wandering seconds sooner rather than minutes later.',
-          tags: ['Salience Network', 'Meta-Awareness']
-        },
-        {
-          stage: 3,
-          min: 180,
-          title: 'Reduced Stress Reactivity',
-          desc: 'Repeated non-reactive observation begins dampening acute cortisol spikes and shortening emotional recovery time after daily friction.',
-          tags: ['HPA Axis', 'Stress Buffer']
-        },
-        {
-          stage: 4,
-          min: 450,
-          title: 'Sustained-Attention Stability',
-          desc: 'Dorsal attention network efficiency strengthens, reducing micro-lapses in focus and improving working-memory shielding against distractions.',
-          tags: ['Dorsal Attention', 'Working Memory']
-        },
-        {
-          stage: 5,
-          min: 900,
-          title: 'MBSR Functional Connectivity',
-          desc: 'Comparable to an 8-week mindfulness-based stress reduction course: stronger functional coupling between prefrontal control regions and limbic circuitry.',
-          tags: ['Prefrontal–Limbic', '8-Week Benchmark']
-        },
-        {
-          stage: 6,
-          min: 1620,
-          title: 'Structural Neuroplasticity Threshold',
-          desc: 'Aligned with Hölzel & Lazar (~27h) MRI benchmarks associated with increased gray-matter density in the hippocampus and temporo-parietal junction.',
-          tags: ['Hippocampal Density', 'Neuroplasticity']
-        },
-        {
-          stage: 7,
-          min: 3000,
-          title: 'Default Mode Quieting',
-          desc: 'At 50 cumulative hours, self-referential rumination in the posterior cingulate cortex and medial prefrontal cortex quiets measurably even at rest.',
-          tags: ['DMN Attenuation', '50h Milestone']
-        },
-        {
-          stage: 8,
-          min: 4800,
-          title: 'Amygdala Attenuation & Equanimity',
-          desc: 'At 80 hours, top-down emotional regulation stabilizes; threat-detection reactivity in the amygdala softens under cognitive and interpersonal pressure.',
-          tags: ['Amygdala Regulation', '80h Milestone']
-        },
-        {
-          stage: 9,
-          min: 6600,
-          title: 'Metacognitive Stability',
-          desc: 'At 110 hours, cognitive decentering becomes habitual—thoughts and impulses are experienced as transient mental events rather than imperatives.',
-          tags: ['Decentering', '110h Milestone']
-        },
-        {
-          stage: 10,
-          min: 9000,
-          title: 'Enduring Trait-Level Resilience',
-          desc: 'At 150 hours, state-level calm consolidates into trait-level neurocognitive resilience, marked by steady baseline clarity and low cognitive friction.',
-          tags: ['Trait Resilience', '150h Apex']
-        }
+        {"stage": 0, "min": 0, "title": "Begin where you are", "desc": "Choose a comfortable place to sit. Pick one sound or the feeling of your feet on the floor and rest your attention there.", "tags": ["Getting started"]},
+        {"stage": 1, "min": 15, "title": "Notice the return", "desc": "When your mind wanders, notice where it went and gently come back. Each time you catch it is a chance to practise.", "tags": ["Attention", "Awareness"]},
+        {"stage": 2, "min": 60, "title": "Recognise a pattern", "desc": "You’ve logged an hour. What tends to draw your attention away first? Try naming it quietly, perhaps “planning” or “remembering”.", "tags": ["Distraction", "Noticing"]},
+        {"stage": 3, "min": 180, "title": "Find your anchor", "desc": "Try the sounds around you for one session and the feeling of your breath for another. Which is easier to come back to?", "tags": ["Listening", "Breath"]},
+        {"stage": 4, "min": 450, "title": "Catch the first signal", "desc": "When something irritates you, see what you notice first. It might be a thought, a change in your voice or tension in your jaw.", "tags": ["Body awareness", "Stress"]},
+        {"stage": 5, "min": 900, "title": "Make room for a pause", "desc": "Next time you feel the urge to interrupt, let the other person finish. Notice whether what you want to say changes.", "tags": ["Listening", "Patience"]},
+        {"stage": 6, "min": 1620, "title": "Look beyond the clock", "desc": "You’ve spent 27 hours practising. Think of a recent distraction. How did you respond to it compared with when you began?", "tags": ["Reflection", "Attention"]},
+        {"stage": 7, "min": 3000, "title": "Spot the familiar story", "desc": "When the same thought keeps coming back, try adding “I’m having the thought that…” before it. Does that change how it feels?", "tags": ["Perspective", "Thoughts"]},
+        {"stage": 8, "min": 4800, "title": "Stay with a feeling", "desc": "Pick a mild frustration. Notice where you feel it and what changes from one moment to the next. You can stop whenever you like.", "tags": ["Curiosity", "Emotions"]},
+        {"stage": 9, "min": 6600, "title": "Practise in motion", "desc": "Take the first minute of a familiar walk to notice your steps, the sounds nearby and the air on your skin. What usually escapes your attention?", "tags": ["Movement", "Daily life"]},
+        {"stage": 10, "min": 9000, "title": "Choose what to keep", "desc": "You’ve logged 150 hours. Think of one moment when your practice helped and one when it didn’t. What would you like to carry forward?", "tags": ["Reflection", "Consistency"]}
       ];
 
       // =====================================================================
-      // 3. DAILY LEXICON — 183 CURATED EVERYDAY-ELEVATING WORDS
+      // 3. DAILY LEXICON — 183 WORDS · ORIGINAL DAYS 1–8, THEN FIVE SETS OF 35
       //    Format: [word, partOfSpeech, definition, "syn1, syn2", example]
       // =====================================================================
       const LEXICON = [
@@ -2097,223 +2230,181 @@
         ["Concise","adj.","Giving a lot of information clearly in very few words.","brief, succinct","Keep the summary concise so everyone can read it in two minutes."],
         ["Cogent","adj.","Clear, logical, and convincing.","compelling, persuasive","He made a cogent case for moving the deadline back by a week."],
         ["Adept","adj.","Very skilled or proficient at something.","skilled, proficient","She became adept at steering difficult meetings toward a decision."],
-        ["Alacrity","noun","Brisk and cheerful readiness.","eagerness, willingness","He accepted the challenge with surprising alacrity."],
-        ["Amicable","adj.","Characterized by friendliness and absence of discord.","friendly, cordial","Despite their differences, they reached an amicable agreement."],
-        ["Astute","adj.","Having an ability to accurately assess situations and turn them to advantage.","shrewd, sharp","That was an astute observation about why customers were dropping off."],
-        ["Bolster","verb","To support, strengthen, or prop up.","reinforce, strengthen","The new data helped bolster our confidence in the plan."],
-        ["Brevity","noun","Concise and exact use of words in writing or speech.","conciseness, shortness","Good emails value brevity over unnecessary formality."],
-        ["Catalyst","noun","A person or thing that precipitates a meaningful change.","spark, trigger","Moving to a new city was the catalyst for her creative breakthrough."],
-        ["Circumspect","adj.","Wary and unwilling to take unnecessary risks.","cautious, prudent","He remained circumspect before signing the long-term lease."],
-        ["Coalesce","verb","To come together to form one unified whole.","merge, unite","Over several weeks, our rough ideas began to coalesce into a real plan."],
-        ["Complacent","adj.","Showing uncritical satisfaction with oneself or current achievements.","smug, self-satisfied","We cannot afford to get complacent just because last month went well."],
-        ["Concur","verb","To be of the same opinion; to agree.","agree, align","Both reviewers concur that the second chapter is the strongest."],
-        ["Conducive","adj.","Making a certain situation or outcome likely or possible.","favorable, helpful","A quiet, phone-free desk is far more conducive to deep work."],
-        ["Consensus","noun","General agreement among a group.","agreement, harmony","It took an hour of debate, but we finally reached a consensus."],
-        ["Corroborate","verb","To confirm or give support to a statement or finding.","confirm, verify","Two independent reports corroborate what she noticed earlier."],
-        ["Credible","adj.","Able to be believed; convincing.","believable, trustworthy","They offered a credible timeline for completing the renovation."],
-        ["Culminate","verb","To reach a climax or point of highest development.","peak, conclude","Months of quiet preparation will culminate in June's final review."],
-        ["Deft","adj.","Neatly skillful and quick in movement or execution.","nimble, adroit","With a deft edit, she cut three paragraphs down to one sharp line."],
-        ["Deliberate","adj.","Done consciously, carefully, and intentionally.","intentional, measured","He spoke in a calm, deliberate cadence that steadied the room."],
-        ["Discerning","adj.","Having or showing good judgment and taste.","selective, perceptive","She has a discerning eye for design details most people miss."],
-        ["Discourse","noun","Written or spoken communication or debate.","dialogue, discussion","We need more thoughtful discourse and less reactive arguing."],
-        ["Disparate","adj.","Essentially different in kind; not able to be compared.","distinct, contrasting","The book weaves three disparate stories into a single theme."],
-        ["Distill","verb","To extract the essential meaning or most important aspects of something.","condense, extract","Try to distill your main point into one clear sentence."],
-        ["Diverge","verb","To separate from another route and go in a different direction.","split, branch","Our opinions diverge slightly on how fast we should expand."],
-        ["Ebullient","adj.","Cheerful and full of energy.","exuberant, lively","Her ebullient mood lifted the entire team on Monday morning."],
-        ["Eclectic","adj.","Deriving ideas, style, or taste from a broad and diverse range of sources.","varied, diverse","His reading list is delightfully eclectic, mixing history with physics."],
-        ["Efficacy","noun","The ability to produce a desired or intended result.","effectiveness, potency","The study tested the efficacy of short daily walks on mood."],
-        ["Eloquent","adj.","Fluent, persuasive, and graceful in speaking or writing.","articulate, expressive","She gave an eloquent toast that left everyone smiling."],
-        ["Elucidate","verb","To make something clear; to explain.","clarify, illuminate","Could you elucidate how the new pricing affects existing members?"],
-        ["Emulate","verb","To match or surpass a person or achievement, typically by imitation.","model, mirror","Choose habits worth emulating rather than chasing quick hacks."],
-        ["Endemic","adj.","Regularly found among particular people or in a certain area.","widespread, ingrained","Burnout has become almost endemic in always-online work cultures."],
-        ["Engender","verb","To cause or give rise to a feeling, situation, or condition.","foster, generate","Consistent follow-through will naturally engender trust."],
-        ["Ephemeral","adj.","Lasting for a very short time.","fleeting, brief","The viral hype was ephemeral, fading before the week ended."],
-        ["Equanimity","noun","Mental calmness and composure, especially in a difficult situation.","composure, poise","He handled the unexpected delay with remarkable equanimity."],
-        ["Erratic","adj.","Not even or regular in pattern or movement; unpredictable.","irregular, inconsistent","His sleep schedule was erratic until he set a fixed bedtime."],
-        ["Esoteric","adj.","Intended for or likely to be understood by only a small number of people.","obscure, specialized","The paper was full of esoteric jargon that obscured a simple idea."],
-        ["Exemplify","verb","To be a typical or ideal example of.","illustrate, embody","Her daily routine exemplifies quiet, sustainable discipline."],
-        ["Exacerbate","verb","To make a problem, bad situation, or negative feeling worse.","worsen, aggravate","Skipping sleep will only exacerbate your afternoon brain fog."],
-        ["Expedite","verb","To make an action or process happen sooner or be accomplished more quickly.","accelerate, speed up","Sending the signed form today will expedite the approval."],
-        ["Explicit","adj.","Stated clearly and in detail, leaving no room for confusion.","clear, specific","Let's set explicit expectations before the project begins."],
-        ["Facetious","adj.","Treating serious issues with deliberately inappropriate humor.","flippant, tongue-in-cheek","I was only being facetious when I suggested moving to an island."],
-        ["Fastidious","adj.","Very attentive to and concerned about accuracy and detail.","meticulous, thorough","He is fastidious about keeping his workspace uncluttered."],
-        ["Feasible","adj.","Possible to do easily or conveniently.","viable, workable","Finishing the prototype by Friday is ambitious, yet feasible."],
-        ["Fervent","adj.","Having or displaying a passionate intensity.","passionate, ardent","She has been a fervent supporter of community libraries for years."],
-        ["Fickle","adj.","Changing frequently, especially as regards loyalties or interests.","changeable, unpredictable","Motivation is fickle, which is why habits matter more."],
-        ["Foment","verb","To instigate or stir up an undesirable sentiment or course of action.","provoke, incite","The rumor only served to foment unnecessary anxiety."],
-        ["Forthright","adj.","Direct and outspoken; straightforward and honest.","direct, candid","I prefer a forthright 'no' over a vague 'maybe later.'"],
-        ["Fortuitous","adj.","Happening by a lucky chance rather than intention.","fortunate, serendipitous","Running into my former mentor on the train was completely fortuitous."],
-        ["Frugal","adj.","Sparing or economical with regard to money or resources.","thrifty, economical","Being frugal on daily extras freed up budget for travel."],
-        ["Furtive","adj.","Attempting to avoid notice or attention, typically because of guilt.","secretive, stealthy","He cast a furtive glance at his watch during the long speech."],
-        ["Galvanize","verb","To shock or excite someone into taking action.","energize, spur","The tight deadline helped galvanize the whole group into motion."],
-        ["Garrulous","adj.","Excessively talkative, especially on trivial matters.","chatty, loquacious","Our garrulous taxi driver shared his entire life story in ten minutes."],
-        ["Gregarious","adj.","Fond of company; sociable.","sociable, outgoing","She is naturally gregarious and makes friends wherever she travels."],
-        ["Hackneyed","adj.","Lacking significance through having been overused.","cliché, stale","Avoid hackneyed phrases like 'think outside the box' in your pitch."],
-        ["Haphazard","adj.","Lacking any obvious principle of organization.","random, disorganized","My notes were haphazard until I started grouping them by week."],
-        ["Harbinger","noun","A person or thing that announces or signals the approach of another.","forerunner, sign","Longer, brighter evenings are a welcome harbinger of spring."],
-        ["Hegemony","noun","Leadership or dominance, especially by one group over others.","dominance, supremacy","No single platform holds permanent hegemony over how people read."],
-        ["Imminent","adj.","About to happen.","impending, approaching","Dark clouds on the horizon warned that a downpour was imminent."],
-        ["Immutable","adj.","Unchanging over time or unable to be changed.","unchangeable, fixed","Your past habits are not immutable; they shift with repetition."],
-        ["Impartial","adj.","Treating all rivals or disputants equally; fair and just.","unbiased, neutral","We asked an impartial colleague to review both proposals."],
-        ["Impede","verb","To delay or prevent someone or something by obstructing them.","hinder, obstruct","Constant notifications impede your ability to finish complex work."],
-        ["Imperative","adj.","Of vital importance; crucial.","essential, vital","Clear communication is imperative when timelines get tight."],
-        ["Implicit","adj.","Suggested though not directly expressed.","implied, unspoken","There was an implicit understanding that we would split the bill."],
-        ["Impromptu","adj.","Done without being planned, organized, or rehearsed.","spontaneous, unscripted","We held an impromptu brainstorming session over coffee."],
-        ["Inadvertent","adj.","Not resulting from or achieved through deliberate planning.","unintentional, accidental","The delay was caused by an inadvertent typo in the address."],
-        ["Incisive","adj.","Intelligently analytical and clear-thinking.","sharp, penetrating","Her incisive question cut straight to the heart of the issue."],
-        ["Incongruous","adj.","Not in harmony or keeping with the surroundings or other aspects.","out of place, mismatched","The neon sign looked incongruous on the quiet historic street."],
-        ["Indelible","adj.","Making marks that cannot be removed; not able to be forgotten.","lasting, permanent","That solo trip left an indelible impression on how I see the world."],
-        ["Indifferent","adj.","Having no particular interest or sympathy; unconcerned.","unconcerned, apathetic","He seemed indifferent to the hype surrounding the new gadget."],
-        ["Indolent","adj.","Wanting to avoid activity or exertion; lazy.","sluggish, idle","We spent a blissfully indolent Sunday afternoon reading in the park."],
-        ["Inevitable","adj.","Certain to happen; unavoidable.","unavoidable, certain","Small setbacks are inevitable whenever you learn something worthwhile."],
-        ["Ingenious","adj.","Clever, original, and inventive.","inventive, resourceful","She came up with an ingenious way to organize cables behind the desk."],
-        ["Inherent","adj.","Existing in something as a permanent, essential attribute.","built-in, intrinsic","There is an inherent risk in waiting until the last minute."],
-        ["Innocuous","adj.","Not harmful or offensive.","harmless, benign","What sounded like an innocuous comment sparked a lively debate."],
-        ["Insatiable","adj.","Impossible to satisfy.","unquenchable, relentless","He has an insatiable curiosity about how everyday systems work."],
-        ["Insidious","adj.","Proceeding in a gradual, subtle way, but with harmful effects.","subtle, creeping","Doomscrolling is insidious because ten minutes quietly becomes an hour."],
-        ["Insular","adj.","Ignorant of or uninterested in cultures, ideas, or peoples outside one's own.","narrow-minded, isolated","Reading widely prevents your thinking from becoming insular."],
-        ["Intangible","adj.","Unable to be touched or grasped; not having physical presence.","abstract, nonphysical","Good mentorship brings intangible benefits that compound over years."],
-        ["Intrepid","adj.","Fearless and adventurous.","bold, fearless","The intrepid hikers set out before sunrise to catch the clear view."],
-        ["Intrinsic","adj.","Belonging naturally; essential.","inherent, core","The intrinsic joy of learning outlasts any external reward."],
-        ["Inundate","verb","To overwhelm someone with things or people to be dealt with.","flood, overwhelm","After the announcement, her inbox was inundated with questions."],
-        ["Irascible","adj.","Having or showing a tendency to be easily angered.","irritable, short-tempered","Lack of lunch makes even the calmest person slightly irascible."],
-        ["Juxtapose","verb","To place or deal with close together for contrasting effect.","contrast, compare","The documentary juxtaposes quiet rural life with bustling megacities."],
-        ["Kinetic","adj.","Relating to or resulting from motion; lively and energetic.","dynamic, energetic","The studio had a kinetic energy right before the doors opened."],
-        ["Laconic","adj.","Using very few words.","terse, concise","His laconic reply—just 'Done.'—told us everything we needed."],
-        ["Lament","verb","To express passionate grief, regret, or disappointment about.","mourn, bemoan","People often lament how fast a year passes when routines blur together."],
-        ["Latent","adj.","Existing but not yet developed or manifest; hidden.","dormant, untapped","Daily practice helps unlock latent skills you didn't know you had."],
-        ["Laudable","adj.","Deserving praise and commendation.","praiseworthy, admirable","Her commitment to reading every single evening is genuinely laudable."],
-        ["Lethargic","adj.","Affected by sluggishness and lack of energy.","sluggish, listless","A heavy lunch left me feeling lethargic during the afternoon call."],
-        ["Levity","noun","Humor or frivolity, especially the treatment of a serious matter with humor.","lightness, humor","A touch of levity helped ease the tension in the interview room."],
-        ["Lithe","adj.","Thin, supple, and graceful.","agile, limber","Stretching every morning kept his posture noticeably more lithe."],
-        ["Loquacious","adj.","Tending to talk a great deal.","talkative, voluble","Once the topic turned to cinema, he became unexpectedly loquacious."],
-        ["Luminous","adj.","Full of or shedding light; bright and shining.","radiant, glowing","The skyline looked luminous against the deep twilight sky."],
-        ["Magnanimous","adj.","Generous or forgiving, especially toward a rival or less powerful person.","generous, noble","She was magnanimous in victory, praising her opponent's preparation."],
-        ["Malleable","adj.","Easily influenced, trained, or shaped.","adaptable, pliable","The adult brain remains far more malleable than people once believed."],
-        ["Maverick","noun","An independent-minded person who does not conform to convention.","nonconformist, trailblazer","He was a quiet maverick who built his career outside the usual path."],
-        ["Meticulous","adj.","Showing great attention to detail; very careful and precise.","thorough, exact","Her meticulous preparation made the complex launch look effortless."],
-        ["Mitigate","verb","To make something less severe, serious, or painful.","reduce, lessen","Leaving ten minutes early helps mitigate the stress of traffic."],
-        ["Modicum","noun","A small quantity of a particular thing, especially something desirable.","small amount, bit","Even a modicum of daily structure makes weekends feel more restful."],
-        ["Mollify","verb","To appease the anger or anxiety of someone.","soothe, calm","A sincere apology did more to mollify him than any excuse could."],
-        ["Mundane","adj.","Lacking interest or excitement; dull and ordinary.","ordinary, everyday","Mindfulness turns even mundane chores into moments of calm."],
-        ["Myriad","noun","A countless or extremely great number.","multitude, host","There are a myriad of small ways to sharpen your focus each day."],
-        ["Nascent","adj.","Just coming into existence and beginning to display signs of future potential.","emerging, budding","We are still in the nascent stages of this new habit."],
-        ["Nebulous","adj.","In the form of a cloud or haze; vague or ill-defined.","vague, hazy","His goal felt nebulous until he wrote down a concrete date."],
-        ["Nonchalant","adj.","Feeling or appearing casually calm and relaxed.","casual, unbothered","She gave a nonchalant shrug, completely unfazed by the sudden change."],
-        ["Nostalgia","noun","A sentimental longing or wistful affection for the past.","longing, remembrance","Hearing that old track triggered an instant wave of nostalgia."],
-        ["Novel","adj.","Interestingly new or unusual.","original, fresh","They proposed a novel solution that cut the process in half."],
-        ["Obdurate","adj.","Stubbornly refusing to change one's opinion or course of action.","stubborn, unyielding","Despite clear evidence, he remained obdurate in his first assumption."],
-        ["Obfuscate","verb","To render obscure, unclear, or unintelligible.","confuse, muddle","Dense corporate buzzwords only obfuscate what the team actually means."],
-        ["Oblivious","adj.","Not aware of or not concerned about what is happening around one.","unaware, heedless","With headphones on, he was completely oblivious to the rain outside."],
-        ["Obsolete","adj.","No longer produced or used; out of date.","outdated, antiquated","Rapid updates can make last year's workflow feel obsolete."],
-        ["Obstinate","adj.","Stubbornly refusing to change one's opinion despite persuasion.","headstrong, stubborn","An obstinate cold kept him indoors for the whole weekend."],
-        ["Omnipresent","adj.","Widely or constantly encountered; common or widespread.","everywhere, pervasive","Short-form videos have become omnipresent in modern downtime."],
-        ["Onerous","adj.","Involving an amount of effort and difficulty that is oppressively burdensome.","burdensome, taxing","Breaking the onerous task into twenty-minute blocks made it painless."],
-        ["Opaque","adj.","Not able to be seen through; hard to understand.","unclear, obscure","The fee structure was so opaque that nobody knew the real total."],
-        ["Opportune","adj.","Done or occurring at a favorable or useful time.","timely, well-timed","Her message arrived at an opportune moment just before I booked."],
-        ["Ostensible","adj.","Stated or appearing to be true, but not necessarily so.","apparent, seeming","The ostensible reason for the meeting was updates, though it was really a celebration."],
-        ["Palpable","adj.","So intense as to seem almost tangible.","tangible, unmistakable","There was a palpable sense of relief once the exam ended."],
-        ["Panacea","noun","A solution or remedy for all difficulties or diseases.","cure-all, universal fix","Meditation isn't a panacea, but it steadily raises your baseline calm."],
-        ["Paradigm","noun","A typical example, pattern, or underlying framework of something.","model, framework","Remote work triggered a lasting paradigm shift in how teams collaborate."],
-        ["Paradox","noun","A seemingly absurd or contradictory statement that may prove to be true.","contradiction, irony","It is a paradox that slowing down often helps you finish faster."],
-        ["Parsimonious","adj.","Unwilling to spend money or use resources; overly frugal.","stingy, sparing","Be parsimonious with your attention—it is your scarcest resource."],
-        ["Pedantic","adj.","Excessively concerned with minor details or rules.","nitpicky, fussy","Not to be pedantic, but the meeting actually starts at half past."],
-        ["Pellucid","adj.","Translucently clear; easily understood.","crystal-clear, lucid","Her pellucid prose makes complex neuroscience effortless to read."],
-        ["Penchant","noun","A strong or habitual liking for something or tendency to do something.","fondness, inclination","He has a penchant for late-night walks when the streets are quiet."],
-        ["Perfunctory","adj.","Carried out with a minimum of effort or reflection.","cursory, half-hearted","A perfunctory skim won't help you retain what the chapter argues."],
-        ["Permeate","verb","To spread throughout something; pervade.","pervade, saturate","A quiet optimism began to permeate his daily outlook."],
-        ["Pernicious","adj.","Having a harmful effect, especially in a gradual or subtle way.","harmful, destructive","Constant comparison is a pernicious habit that drains real progress."],
-        ["Perspicacious","adj.","Having a ready insight into and understanding of things.","perceptive, astute","Her perspicacious feedback spotted a flaw nobody else caught."],
-        ["Pertinent","adj.","Relevant or applicable to a particular matter.","relevant, apposite","Let's stick to the facts most pertinent to today's decision."],
-        ["Pervasive","adj.","Spreading widely throughout an area or a group of people.","widespread, prevalent","There is a pervasive myth that willpower alone builds habits."],
-        ["Placate","verb","To make someone less angry or hostile.","appease, pacify","Offering a clear timeline helped placate the frustrated client."],
-        ["Plausible","adj.","Seeming reasonable or probable.","believable, credible","That sounds like a completely plausible explanation for the delay."],
-        ["Plethora","noun","A large or excessive amount of something.","abundance, surplus","We have a plethora of tools, yet simplicity still wins."],
-        ["Poignant","adj.","Evoking a keen sense of sadness or deep emotional resonance.","moving, touching","The final chapter offered a poignant reminder of how quickly years pass."],
-        ["Polarize","verb","To divide or cause to divide into two sharply contrasting groups.","divide, split","Online headlines are designed to polarize rather than inform."],
-        ["Pragmatism","noun","A sensible, realistic attitude focused on practical results.","practicality, realism","Quiet pragmatism beats grand plans that never leave the notebook."],
-        ["Precarious","adj.","Not securely held or in position; dangerously likely to fall or collapse.","unstable, shaky","Balancing three major projects at once felt precarious."],
-        ["Preclude","verb","To prevent from happening; make impossible.","prevent, rule out","A busy morning shouldn't preclude five quiet minutes of breathing."],
-        ["Precocious","adj.","Having developed certain abilities or proclivities at an earlier age than usual.","advanced, gifted","She was a precocious reader who finished novels before age eight."],
-        ["Predilection","noun","A preference or special liking for something.","preference, leaning","He has a predilection for strong black coffee and early mornings."],
-        ["Preeminent","adj.","Surpassing all others; very distinguished in some way.","foremost, leading","Consistency is the preeminent driver of long-term transformation."],
-        ["Prescient","adj.","Having or showing knowledge of events before they take place.","far-sighted, perceptive","Looking back, his advice to start small turned out to be prescient."],
-        ["Proclivity","noun","A tendency to choose or do something regularly.","inclination, tendency","She has a natural proclivity for turning messy ideas into clean systems."],
-        ["Prodigious","adj.","Remarkably or impressively great in extent, size, or degree.","extraordinary, immense","Over six months, small daily efforts add up to a prodigious total."],
-        ["Prolific","adj.","Producing much fruit, foliage, or many works.","productive, abundant","By writing just one page a day, he became surprisingly prolific."],
-        ["Propensity","noun","An inclination or natural tendency to behave in a particular way.","tendency, inclination","When tired, we all have a propensity to take the easiest shortcut."],
-        ["Prosaic","adj.","Having the style or diction of prose; commonplace or unromantic.","ordinary, matter-of-fact","The real secret to mastery is far more prosaic than people expect."],
-        ["Prudent","adj.","Acting with or showing care and thought for the future.","wise, sensible","It is prudent to back up your data before making big changes."],
-        ["Pugnacious","adj.","Eager or quick to argue, quarrel, or fight.","combative, feisty","There is no need to get pugnacious over a friendly debate."],
-        ["Quintessential","adj.","Representing the most perfect or typical example of a quality or class.","classic, archetypal","A crisp autumn morning in London is the quintessential walking weather."],
-        ["Quixotic","adj.","Exceedingly idealistic; unrealistic and impractical.","idealistic, starry-eyed","Rebuilding your entire life in one weekend is a quixotic goal."],
-        ["Rancor","noun","Bitterness or resentfulness, especially when long-standing.","bitterness, resentment","They settled the dispute cleanly and moved on without rancor."],
-        ["Recalcitrant","adj.","Having an obstinately uncooperative attitude toward authority or discipline.","defiant, unruly","Even a recalcitrant mind settles down once you stop fighting thoughts."],
-        ["Reconcile","verb","To restore friendly relations or make two things compatible.","harmonize, resolve","It took time to reconcile his ambition with the need for rest."],
-        ["Redundant","adj.","Not or no longer needed or useful; superfluous.","unnecessary, repetitive","Cutting redundant steps made the morning routine effortless."],
-        ["Refute","verb","To prove a statement or theory to be wrong or false.","disprove, rebut","The updated numbers cleanly refute the earlier assumption."],
-        ["Relegate","verb","To consign or dismiss to an inferior rank or position.","demote, sideline","Relegate your phone to another room while you read."],
-        ["Resilient","adj.","Able to withstand or recover quickly from difficult conditions.","tough, adaptable","A resilient routine bends on chaotic days instead of breaking."],
-        ["Resolute","adj.","Admirably purposeful, determined, and unwavering.","determined, steadfast","She remained resolute about protecting her evening reading hour."],
-        ["Reticent","adj.","Not revealing one's thoughts or feelings readily.","reserved, quiet","He is reticent in large groups but insightful one-on-one."],
-        ["Revere","verb","To feel deep respect or admiration for something.","admire, honor","We often revere talent while overlooking the quiet hours behind it."],
-        ["Sagacious","adj.","Having or showing keen mental discernment and good judgment.","wise, perceptive","Her sagacious advice saved me from an expensive mistake."],
-        ["Salient","adj.","Most noticeable or important.","key, prominent","Let's focus on the three most salient points from the report."],
-        ["Sanguine","adj.","Optimistic or positive, especially in an apparently bad or difficult situation.","optimistic, upbeat","Despite the slow start, he stayed sanguine about the final outcome."],
-        ["Scrupulous","adj.","Diligent, thorough, and extremely attentive to details.","conscientious, meticulous","She is scrupulous about keeping promises, even small ones."],
-        ["Serendipity","noun","The occurrence of finding valuable or agreeable things not sought for.","good fortune, chance","Browsing a physical bookshop still invites real serendipity."],
-        ["Skepticism","noun","A skeptical attitude; doubt as to the truth of something.","doubt, questioning","Healthy skepticism helps you separate real science from hype."],
-        ["Solicitous","adj.","Characterized by or showing interest, care, or concern.","attentive, caring","He was genuinely solicitous, checking in after a tough week."],
-        ["Soporific","adj.","Tending to induce drowsiness or sleep.","sleep-inducing, drowsy","The warm rain against the window had a wonderfully soporific effect."],
-        ["Spurious","adj.","Not being what it purports to be; false or fake.","false, bogus","Don't get distracted by spurious claims that promise overnight IQ gains."],
-        ["Staid","adj.","Sedate, respectable, and unadventurous.","sober, conventional","The staid exterior of the building hid a vibrant modern studio."],
-        ["Steadfast","adj.","Resolutely or dutifully firm and unwavering.","unwavering, loyal","Steadfast daily effort outperforms occasional bursts of inspiration."],
-        ["Stoic","adj.","Enduring pain or hardship without showing feelings or complaining.","composed, resilient","He took the unexpected setback with calm, stoic grace."],
-        ["Stringent","adj.","Strict, precise, and exacting.","strict, rigorous","The lab applied stringent controls before publishing its findings."],
-        ["Succinct","adj.","Briefly and clearly expressed.","concise, crisp","Her succinct summary captured the entire book in five bullets."],
-        ["Superfluous","adj.","Unnecessary, especially through being more than enough.","excess, needless","Strip away superfluous features until only the essentials remain."],
-        ["Synergy","noun","The interaction of elements that produces a combined effect greater than the sum.","combined power, harmony","There is quiet synergy between daily meditation, reading, and sleep."],
-        ["Tacit","adj.","Understood or implied without being stated.","unspoken, implicit","We had a tacit agreement to keep Sundays free of work talk."],
-        ["Taciturn","adj.","Reserved or uncommunicative in speech; saying little.","quiet, reserved","Though taciturn at first, he opened up once we talked about books."],
-        ["Tangible","adj.","Perceptible by touch; clear and definite; real.","concrete, real","Six months of steady practice leaves tangible proof of who you are becoming."],
-        ["Tenuous","adj.","Very weak or slight.","fragile, flimsy","The connection between those two trends turned out to be tenuous."],
-        ["Terse","adj.","Sparing in the use of words; abrupt.","brief, curt","His terse note wasn't rude—he was simply boarding a flight."],
-        ["Tranquil","adj.","Free from disturbance; calm.","peaceful, serene","Ten minutes of stillness can make a hectic evening feel tranquil."],
-        ["Transient","adj.","Lasting only for a short time; impermanent.","temporary, fleeting","Stressful moods are transient when you observe them without clinging."],
-        ["Trenchant","adj.","Vigorous or incisive in expression or style.","sharp, incisive","She wrote a trenchant critique that reshaped the whole conversation."],
-        ["Ubiquitous","adj.","Present, appearing, or found everywhere.","everywhere, pervasive","Coffee shops with laptops have become ubiquitous across the city."],
-        ["Unanimous","adj.","Two or more people fully in agreement.","united, agreed","The decision to extend the trip by two days was unanimous."],
-        ["Unassuming","adj.","Not pretentious or arrogant; modest.","modest, humble","He has an unassuming manner that puts everyone immediately at ease."],
-        ["Undermine","verb","To lessen the effectiveness, power, or ability of, especially gradually.","weaken, erode","Checking your phone first thing can quietly undermine your morning focus."],
-        ["Unequivocal","adj.","Leaving no doubt; unambiguous.","clear-cut, unmistakable","Her answer was unequivocal: she was all in."],
-        ["Unfettered","adj.","Released from restraint or inhibition.","unrestricted, free","Without notifications, his attention felt completely unfettered."],
-        ["Unilateral","adj.","Performed by or affecting only one person, group, or country.","one-sided, independent","Rather than making a unilateral call, she asked the team first."],
-        ["Unprecedented","adj.","Never done or known before.","unmatched, novel","He finished the six-month stretch with unprecedented consistency."],
-        ["Unravel","verb","To undo twisted threads or investigate and solve something complicated.","untangle, resolve","Writing thoughts down on paper helps unravel mental clutter."],
-        ["Unwieldy","adj.","Difficult to carry or move because of its size, shape, or weight.","clumsy, bulky","The old spreadsheet grew too unwieldy to update on a phone."],
-        ["Urbane","adj.","Suave, courteous, and refined in manner.","polished, sophisticated","He had an urbane charm that made hosting look effortless."],
-        ["Vacillate","verb","To alternate or waver between different opinions or actions.","waver, hesitate","Stop vacillating and commit to one clear direction for thirty days."],
-        ["Venerable","adj.","Accorded a great deal of respect, especially because of age or wisdom.","respected, esteemed","She quoted a venerable proverb that still feels modern today."],
-        ["Veracious","adj.","Speaking or representing the truth.","truthful, honest","A veracious journal entry is far more useful than a flattering one."],
-        ["Verbose","adj.","Using or expressed in more words than are needed.","wordy, long-winded","Editing out verbose phrases immediately sharpened the essay."],
-        ["Vernacular","noun","The language or dialect spoken by ordinary people in a region.","everyday speech, idiom","Good vocabulary blends naturally into your everyday vernacular."],
-        ["Vex","verb","To make someone feel annoyed, frustrated, or worried.","annoy, irritate","Small technical glitches used to vex me far more than they do now."],
-        ["Viable","adj.","Capable of working successfully; feasible.","workable, practical","Five minutes a day is always a viable starting point."],
-        ["Vicarious","adj.","Experienced in the imagination through the feelings or actions of another.","indirect, secondhand","Good biographies offer a vicarious lifetime of hard-won lessons."],
-        ["Vigilant","adj.","Keeping careful watch for possible danger or difficulties.","alert, watchful","Stay vigilant against letting one missed day turn into a missed week."],
-        ["Vindicate","verb","To clear someone of blame or prove a choice was right.","justify, validate","Six months of quiet progress will vindicate your patience."],
-        ["Virulent","adj.","Extremely severe, hostile, or harmful in its effects.","intense, bitter","Step away from virulent comment threads and protect your headspace."],
-        ["Visceral","adj.","Relating to deep inward feelings rather than to the intellect.","instinctive, gut-level","Finishing a long-term commitment brings a visceral sense of pride."],
-        ["Vivacious","adj.","Attractively lively and animated.","lively, spirited","Her vivacious storytelling kept the whole table laughing."],
-        ["Volatile","adj.","Liable to change rapidly and unpredictably, especially for the worse.","unstable, unpredictable","Energy levels feel less volatile when sleep and meals stay steady."],
-        ["Volition","noun","The faculty or power of using one's will.","free will, choice","He started the habit entirely of his own volition."],
-        ["Voracious","adj.","Wanting or devouring great quantities; engaging eagerly in an activity.","avid, eager","Over the spring, she became a voracious reader of history."],
-        ["Wane","verb","To decrease in vigor, power, or extent; become weaker.","fade, diminish","Excitement may wane after week three, which is when discipline takes over."],
-        ["Wary","adj.","Feeling or showing caution about possible dangers or problems.","cautious, guarded","Be wary of advice that sounds impressive but lacks real evidence."],
-        ["Whimsical","adj.","Playfully quaint or fanciful, especially in an appealing way.","playful, fanciful","The bookshop had a whimsical spiral staircase tucked in the corner."],
-        ["Wistful","adj.","Having or showing a feeling of vague or regretful longing.","nostalgic, longing","She felt a wistful pride looking back at where she started six months ago."],
-        ["Zealous","adj.","Having or showing great energy or enthusiasm in pursuit of a cause.","enthusiastic, devoted","Stay steady rather than overly zealous on day one so you last all 26 weeks."],
-        ["Zenith","noun","The time at which something is most powerful or successful.","peak, pinnacle","Arriving at June 14 with six months of compounding habits marks a new zenith."]
+        ["Caveat","noun","A warning or condition that limits what you’ve just said.","qualification, proviso","I’d recommend the flat with one caveat. You can hear everything upstairs."],
+        ["Forthcoming","adj.","Willing to give information or talk openly.","open, communicative","She was quite forthcoming about the salary when I asked."],
+        ["Misnomer","noun","A name that gives the wrong impression of something.","misleading name, inaccurate label","Calling it a rest day is a bit of a misnomer. We walked twelve miles."],
+        ["Placate","verb","To calm someone who’s annoyed, often by offering them something.","appease, soothe","They offered us free drinks to placate us while we waited."],
+        ["Skewed","adj.","Distorted because one side or factor carries too much weight.","biased, unbalanced","If you only ask regulars, you’ll get a skewed picture."],
+        ["Remiss","adj.","Careless about doing something you should have done.","negligent, forgetful","I’ve been a bit remiss about replying to messages lately."],
+        ["Qualm","noun","A feeling of unease about whether something is right.","doubt, reservation","My only qualm is that we’d be leaving Sam to clear up on his own."],
+        ["Diplomatic","adj.","Skilled at handling a sensitive issue without upsetting anyone.","tactful, delicate","What’s the most diplomatic way to tell him he’s talking too much?"],
+        ["Undercut","verb","To weaken the effect or force of something.","weaken, undermine","That last joke rather undercut the apology."],
+        ["Capricious","adj.","Changing suddenly for no obvious reason, especially when making decisions.","unpredictable, fickle","Getting a refund seems to depend on the rather capricious judgement of whoever answers the phone."],
+        ["Hiatus","noun","A break in something that would normally carry on.","pause, interruption","I’m back at the gym after a six-month hiatus."],
+        ["Bristle","verb","To react sharply because something feels insulting.","take offence, get annoyed","I tend to bristle when people tell me to calm down."],
+        ["Ominous","adj.","Suggesting that something unpleasant is about to happen.","foreboding, threatening","That silence from the kitchen is a bit ominous."],
+        ["Concede","verb","To admit that a point is true, especially after arguing against it.","acknowledge, admit","I’ll concede that the train was quicker, but it cost twice as much."],
+        ["Antsy","adj.","Restless or impatient because you feel nervous or can’t settle.","fidgety, uneasy","I get a bit antsy if I spend the whole weekend indoors."],
+        ["Contentious","adj.","Likely to cause disagreement or heated debate.","controversial, divisive","I didn’t realise the seating plan was such a contentious issue."],
+        ["Noncommittal","adj.","Careful to avoid giving a firm opinion or promise.","uncommitted, evasive","He was fairly noncommittal when I asked about a second date."],
+        ["Bode","verb","To be a sign of how something is likely to turn out.","signal, foreshadow","If we’re already lost, that doesn’t bode well for the rest of the walk."],
+        ["Gripe","noun","A complaint about something that keeps annoying you.","complaint, grumble","My one gripe with this gym is how early it shuts on Sundays."],
+        ["Disarming","adj.","Making people feel less suspicious or angry through unexpected charm or honesty.","winning, endearing","There’s something disarming about how freely she admits her mistakes."],
+        ["Overstate","verb","To make something sound bigger or more important than it is.","exaggerate, inflate","I don’t want to overstate it, but that chat changed my mind."],
+        ["Finicky","adj.","Very particular about small details, sometimes to an annoying degree.","fussy, hard to please","I’m a bit finicky about how I like my tea."],
+        ["Deterrent","noun","Something that puts you off doing something.","discouragement, disincentive","The parking charges are quite a deterrent when you’re only popping in."],
+        ["Grudging","adj.","Given with obvious reluctance.","reluctant, unwilling","Even my dad gave the new recipe a grudging nod of approval."],
+        ["Rankle","verb","To keep bothering you long after an unfair or hurtful event.","sting, irritate","I thought I’d be over it by now, but that comment still manages to rankle."],
+        ["Tepid","adj.","Showing very little interest, excitement or support.","lukewarm, unenthusiastic","The suggestion got a fairly tepid response, so we dropped it."],
+        ["Broach","verb","To bring up a difficult subject for the first time.","raise, introduce","How do I broach the subject of money without making it awkward?"],
+        ["Precedent","noun","An earlier decision or action that people use as a guide later.","example, model","If I answer emails on holiday, I’ll set a precedent."],
+        ["Sheepish","adj.","Slightly embarrassed because you know you’ve done something silly.","embarrassed, self-conscious","I felt a bit sheepish when I realised I’d been pushing a pull door."],
+        ["Warrant","verb","To be a good enough reason for something.","justify, merit","Does a five-minute delay really warrant a formal complaint?"],
+        ["Tenuous","adj.","Too weak or uncertain to be convincing.","flimsy, slight","The link between those two things seems pretty tenuous to me."],
+        ["Reprieve","noun","A temporary escape from something difficult or unpleasant.","respite, postponement","The cancelled meeting gave us a welcome reprieve from the paperwork."],
+        ["Undercurrent","noun","A feeling that runs beneath the surface of a situation.","undertone, hidden tension","Did you pick up on that undercurrent of rivalry between them?"],
+        ["Presume","verb","To take the liberty of doing something without first being invited to.","take it upon yourself, venture","I wouldn’t presume to tell you how to run your business."],
+        ["Flippant","adj.","Treating something serious too lightly, often by joking about it.","dismissive, frivolous","Sorry, that sounded flippant. I do understand why you’re worried."],
+        ["Pertinent","adj.","Directly connected to the issue being discussed.","relevant, applicable","That’s a fair question, but I’m not sure it’s pertinent to this decision."],
+        ["Pre-empt","verb","To act before someone else can, often to prevent a problem.","head off, anticipate","Let me pre-empt the obvious question. Yes, I’ve checked the dates."],
+        ["Leeway","noun","The freedom to vary something within certain limits.","flexibility, room to manoeuvre","How much leeway have we got on the checkout time?"],
+        ["Inadvertently","adv.","Without meaning to or realising what you’re doing.","accidentally, unintentionally","I think I’ve inadvertently invited the entire group."],
+        ["Rationalise","verb","To invent a reasonable-sounding explanation for what you really want to do.","justify, explain away","I’m trying to rationalise buying another pair of trainers."],
+        ["Discrepancy","noun","A difference between two things that ought to match.","mismatch, inconsistency","There’s a small discrepancy between the quote and the final bill."],
+        ["Tentative","adj.","Suggested or arranged for now, with the possibility of a change.","provisional, unconfirmed","Shall we make a tentative booking for eight?"],
+        ["Abate","verb","To become less intense or severe.","ease, subside","Shall we wait for the rain to abate before we head out?"],
+        ["Convoluted","adj.","So complicated or indirect that it’s hard to follow.","tangled, overcomplicated","There must be a less convoluted way to cancel a membership."],
+        ["Inclination","noun","A natural wish or tendency to do something.","urge, tendency","My first inclination was to say yes and worry about it later."],
+        ["Chime","verb","To agree or fit well with something else, usually followed by ‘with’.","agree, fit","That doesn’t quite chime with what he told me yesterday."],
+        ["Disconcerting","adj.","Making you feel uneasy or unsure how to react.","unsettling, unnerving","It’s a bit disconcerting hearing your own voice played back."],
+        ["Stipulate","verb","To state clearly that something is a condition of an agreement.","specify, require","Did they stipulate how much notice you have to give?"],
+        ["Foregone","adj.","Decided or predictable before the event, usually in ‘a foregone conclusion’.","inevitable, certain","Everyone treated his win as a foregone conclusion."],
+        ["Repercussion","noun","An indirect and usually unwelcome result of an action.","consequence, knock-on effect","One unexpected repercussion of moving was losing my place at the local dentist."],
+        ["Wary","adj.","Cautious because you suspect there may be a risk.","guarded, cautious","I’m a bit wary of signing up before I’ve seen the small print."],
+        ["Distil","verb","To draw out the most important part of something complex.","condense, boil down","Could you distil the whole argument into a sentence?"],
+        ["Irksome","adj.","Annoying in a persistent, often fairly minor way.","irritating, bothersome","I find it particularly irksome having to sign in every time."],
+        ["Concession","noun","Something you agree to give up to reach an agreement.","compromise, allowance","Their only concession was to let us leave our bags at reception."],
+        ["Condone","verb","To accept or allow behaviour that most people think is wrong.","tolerate, turn a blind eye to","I can understand why she did it without having to condone it."],
+        ["Disingenuous","adj.","Giving a misleading impression by pretending to know or mean less than you do.","insincere, misleading","It’s a bit disingenuous to call it free when you have to pay to join."],
+        ["Scope","noun","The opportunity or freedom to do something.","room, opportunity","Is there any scope for moving the appointment forward?"],
+        ["Falter","verb","To start losing strength or confidence while doing something.","waver, hesitate","I could hear his voice falter when he got to the last line."],
+        ["Unwitting","adj.","Involved in something without realising it.","unsuspecting, unaware","I ended up being an unwitting accomplice in my own surprise party."],
+        ["Impasse","noun","A point where neither side can see a way to move forward.","deadlock, stalemate","We’ve reached an impasse over who gets the bigger room."],
+        ["Defer","verb","To accept someone else’s judgement, usually because they know more.","yield, give way","I’ll defer to you on the route. You’ve done this walk before."],
+        ["Incidental","adj.","Happening as a minor part of something else.","secondary, minor","The discount was incidental. I’d already decided to go."],
+        ["Fallacy","noun","A mistaken belief or a flaw in the way an argument is put together.","misconception, error in reasoning","It’s a fallacy that being busy always means you’re getting things done."],
+        ["Overbearing","adj.","Trying to control others in a forceful, unpleasant way.","domineering, bossy","I know he’s trying to help, but he can be quite overbearing."],
+        ["Elicit","verb","To draw a response or information out of someone.","draw out, prompt","I couldn’t even elicit a smile from him."],
+        ["Fanciful","adj.","Based on imagination and rather unlikely to be true or workable.","unrealistic, far-fetched","The idea that we’ll finish all this by lunch seems a bit fanciful."],
+        ["Rationale","noun","The reasoning behind a decision or approach.","reasoning, justification","What was the rationale behind changing the opening hours?"],
+        ["Officious","adj.","Too eager to impose rules or use whatever authority you have.","bossy, interfering","The steward was a bit officious about where we could stand."],
+        ["Palatable","adj.","Acceptable or easier to agree to, especially after a change.","acceptable, tolerable","Splitting the cost three ways makes it a bit more palatable."],
+        ["Conflate","verb","To treat two different things as if they were the same.","confuse, mix up","I think we’re starting to conflate being honest with being rude."],
+        ["Reticent","adj.","Reluctant to say much about your thoughts or feelings.","reserved, guarded","He’s usually quite reticent about his family."],
+        ["Allay","verb","To make a fear or worry less intense.","ease, calm","Did speaking to the manager do anything to allay your concerns?"],
+        ["Staunch","adj.","Firmly loyal to a person, principle or cause.","steadfast, committed","My sister’s a staunch defender of pineapple on pizza."],
+        ["Stymie","verb","To prevent someone from making progress with a plan.","hinder, thwart","I didn’t think one missing signature could stymie the whole project."],
+        ["Cursory","adj.","Done quickly and without much attention to detail.","superficial, hasty","I’ve only had a cursory glance at the menu."],
+        ["Temper","verb","To make a feeling or reaction less intense by balancing it with something else.","moderate, soften","I don’t want to temper your enthusiasm, but have you seen the cost?"],
+        ["Protracted","adj.","Lasting much longer than expected or wanted.","drawn-out, prolonged","How did choosing a sofa turn into such a protracted debate?"],
+        ["Moot","adj.","No longer worth debating because the circumstances have changed.","academic, irrelevant","Whether we could afford it is a moot point now. It’s sold out."],
+        ["Unequivocal","adj.","So clear that there’s no room for another interpretation.","unambiguous, definite","I asked if there was any chance of a refund and got an unequivocal no."],
+        ["Reconcile","verb","To find a way for two apparently conflicting things to fit together.","square, bring into line","I can’t reconcile that story with the person I know."],
+        ["Inopportune","adj.","Happening at a particularly inconvenient time.","badly timed, inconvenient","Have I caught you at an inopportune moment?"],
+        ["Conjecture","noun","An explanation or opinion based on incomplete information.","speculation, guesswork","Until we’ve heard her side, it’s all conjecture."],
+        ["Wry","adj.","Showing dry amusement at something disappointing or awkward.","dryly humorous, ironic","He gave me a wry smile when the lift broke down again."],
+        ["Curtail","verb","To cut short an activity or reduce how much of it is possible.","shorten, cut back","We had to curtail the trip when the car broke down."],
+        ["Dispel","verb","To make a doubt, fear or mistaken belief go away.","clear up, put to rest","Can we dispel the myth that I enjoy organising these things?"],
+        ["Perfunctory","adj.","Done with little care because you feel obliged to do it.","half-hearted, mechanical","He gave the room a perfunctory look and handed back the keys."],
+        ["Averse","adj.","Strongly opposed to doing or accepting something.","opposed, reluctant","I’m not averse to getting up early if there’s a good breakfast involved."],
+        ["Ostensible","adj.","Given as the reason for something, though the real reason may be different.","stated, apparent","The ostensible reason for the visit was to see us, but I think she missed the dog."],
+        ["Underpin","verb","To provide the support or basis that something depends on.","support, form the basis of","What assumptions underpin those figures?"],
+        ["Amenable","adj.","Willing to accept or consider a suggestion.","open, agreeable","Would you be amenable to swapping shifts on Friday?"],
+        ["Quandary","noun","A situation in which it’s hard to decide what to do.","dilemma, predicament","I’m in a bit of a quandary. Both interviews are on Friday."],
+        ["Impromptu","adj.","Done on the spot without planning or preparation.","spontaneous, unplanned","We ended up having an impromptu picnic in the car park."],
+        ["Dissonance","noun","A jarring lack of agreement between two things.","clash, inconsistency","There’s a strange dissonance between what they promise and what they actually do."],
+        ["Misplaced","adj.","Directed at the wrong person or thing, or based on poor judgement.","misguided, ill-judged","It turns out my confidence in the weather forecast was misplaced."],
+        ["Belie","verb","To give a false impression of what something is really like.","mask, disguise","Those photos belie just how steep the hill is."],
+        ["Grating","adj.","Irritating in a way that gets harder to ignore over time.","jarring, annoying","That little tune gets quite grating after ten minutes on hold."],
+        ["Remit","noun","The range of things a person or group is responsible for.","responsibility, area of authority","That’s slightly outside my remit, but I know who to ask."],
+        ["Conducive","adj.","Helping to create the right conditions for something.","helpful, favourable","A flat above a pub isn’t terribly conducive to an early night."],
+        ["Couch","verb","To express something in a particular way, often to soften it.","phrase, put into words","I’d couch it as a suggestion if I were you."],
+        ["Preoccupation","noun","Something that takes up a lot of your attention, often at the expense of other things.","fixation, overriding concern","His preoccupation with the price meant he never checked the size."],
+        ["Sporadic","adj.","Happening occasionally with no regular pattern.","intermittent, irregular","The messages have been a bit sporadic since he moved abroad."],
+        ["Coax","verb","To persuade someone gently and patiently.","persuade, talk round","How did you manage to coax him out onto the dance floor?"],
+        ["Trepidation","noun","An anxious feeling about something you’re about to do.","apprehension, nervousness","I opened the email with some trepidation."],
+        ["Cumbersome","adj.","Difficult to use or manage because of awkward size or complexity.","unwieldy, awkward","The booking system’s a bit cumbersome on a phone."],
+        ["Tacit","adj.","Understood and accepted without being said aloud.","unspoken, implicit","We’ve got a tacit agreement that whoever cooks doesn’t wash up."],
+        ["Incongruous","adj.","Seeming strange because it doesn’t fit its surroundings.","out of place, mismatched","A chandelier in the staff kitchen looked a bit incongruous."],
+        ["Capitulate","verb","To stop resisting and accept what someone has been pushing for.","give in, surrender","After an hour of negotiations with a four-year-old, I was ready to capitulate."],
+        ["Scruple","noun","A moral doubt that makes you hesitate to do something.","reservation, qualm","He didn’t have a single scruple about taking credit for her work."],
+        ["Presumptuous","adj.","Going beyond what’s polite by assuming you have a right to something.","forward, overfamiliar","Would it be presumptuous of me to bring a friend?"],
+        ["Exacerbate","verb","To make an existing problem or unpleasant feeling worse.","aggravate, worsen","Another last-minute change will only exacerbate the confusion."],
+        ["Equivocal","adj.","Open to more than one interpretation, often deliberately so.","ambiguous, noncommittal","Her reply was so equivocal I still don’t know whether she’s coming."],
+        ["Oblique","adj.","Expressed indirectly, leaving the listener to work out the meaning.","indirect, roundabout","Was that an oblique reference to the time I forgot your birthday?"],
+        ["Corroborate","verb","To give independent support to someone’s account or claim.","back up, confirm","Can anyone corroborate his version of events?"],
+        ["Fastidious","adj.","Extremely attentive to detail and hard to satisfy.","meticulous, particular","He’s incredibly fastidious about keeping his records in order."],
+        ["Pretext","noun","A reason given to hide the real purpose behind an action.","excuse, cover","I used the empty glasses as a pretext to leave the table."],
+        ["Acquiesce","verb","To accept something without protest, despite some reluctance.","go along, give in","I’m happy to compromise, but I won’t just acquiesce to every demand."],
+        ["Emphatic","adj.","Expressed so firmly that there’s no doubt about the speaker’s feelings.","forceful, decisive","She gave me a pretty emphatic no when I suggested karaoke."],
+        ["Renege","verb","To go back on a promise or agreement.","break your word, back out","Surely they can’t renege on the deal after we’ve paid the deposit?"],
+        ["Malign","verb","To speak about someone in an unfairly damaging way.","bad-mouth, run down","It’s a bit unfair to malign the whole team over one mistake."],
+        ["Uncouth","adj.","Rude or lacking the manners a situation calls for.","ill-mannered, coarse","Is it uncouth to ask how much someone earns?"],
+        ["Culpable","adj.","Deserving blame for something that went wrong.","at fault, responsible","If we knew about it and did nothing, we’re just as culpable."],
+        ["Invariably","adv.","On every occasion, in a way that’s very predictable.","always, without fail","I invariably think of the perfect reply on the way home."],
+        ["Deference","noun","Respect shown by letting someone else’s wishes or judgement guide you.","respect, regard","We kept the music down out of deference to the neighbours."],
+        ["Err","verb","To make a mistake in a judgement or decision.","be mistaken, misjudge","If I’ve got to be wrong, I’d rather err on the side of caution."],
+        ["Disparate","adj.","So different in nature that a connection is hard to see.","dissimilar, very different","How did you get such a disparate group of people into one room?"],
+        ["Labour","verb","To explain something at unnecessary length, especially in ‘labour the point’.","belabour, dwell on","I don’t want to labour the point, but we have asked three times."],
+        ["Incumbent","adj.","Required as a duty, usually in ‘incumbent on someone’.","obligatory, required","If we change the plans, it’s incumbent on us to let everyone know."],
+        ["Untenable","adj.","Impossible to defend or continue under the circumstances.","unsustainable, indefensible","The rent increase made staying there untenable."],
+        ["Discretion","noun","The freedom to decide what to do based on your own judgement.","choice, latitude","They can waive the fee at their discretion."],
+        ["Coerce","verb","To pressure or threaten someone into doing something against their wishes.","force, compel","I said I’d ask him. I’m hardly going to coerce him into it."],
+        ["Superfluous","adj.","More than is needed, so adding no real value.","unnecessary, surplus","Do we need that last paragraph? It feels a bit superfluous."],
+        ["Counterproductive","adj.","Having the opposite effect to the one you intended.","self-defeating, unhelpful","Isn’t reminding him every five minutes a bit counterproductive?"],
+        ["Mollify","verb","To make an angry person feel less upset.","soothe, calm down","I don’t think a ten-pound voucher will do much to mollify her."],
+        ["Ambivalence","noun","The experience of having conflicting feelings about the same thing.","mixed feelings, uncertainty","My ambivalence about the promotion comes down to the extra travel."],
+        ["Indiscreet","adj.","Careless about saying or doing things that ought to stay private.","unguarded, tactless","I’d rather not be indiscreet about why she left."],
+        ["Unduly","adv.","To a greater extent than is reasonable or necessary.","excessively, too much","I wouldn’t be unduly worried about one poor result."],
+        ["Rebuttal","noun","A response that gives reasons why a claim or criticism is wrong.","counterargument, reply","That’s a good point, but it’s hardly a rebuttal of what she actually said."],
+        ["Shrewd","adj.","Showing sharp practical judgement, especially in spotting an advantage.","astute, canny","Booking before the fixtures came out was a shrewd move."],
+        ["Propitious","adj.","Suggesting that the conditions are right for a good result.","promising, favourable","With everyone in a good mood, it seemed a propitious moment to ask."],
+        ["Derisory","adj.","So small or inadequate that it feels insulting.","pitiful, laughable","After a three-hour delay, a pound off my next ticket felt derisory."],
+        ["Circumspect","adj.","Careful about what you say or do because you’ve considered the risks.","cautious, guarded","I’d be a bit more circumspect about posting that online."],
+        ["Tendentious","adj.","Presenting an issue in a way that deliberately favours one side.","slanted, partisan","That’s a rather tendentious account of what actually happened."],
+        ["Chagrin","noun","Embarrassment mixed with annoyance at how something has turned out.","mortification, dismay","Much to my chagrin, my little brother beat me on his first attempt."],
+        ["Ingratiate","verb","To try to win someone’s approval, often in a way that seems insincere.","curry favour, get on someone’s good side","Is he trying to ingratiate himself with the new boss?"],
+        ["Glib","adj.","Sounding confident and fluent while giving too little thought to the issue.","slick, superficial","‘Just move house’ is a pretty glib answer to a complicated problem."],
+        ["Prevaricate","verb","To avoid giving a straight answer by being deliberately vague.","evade, dodge the question","Every time I ask what it’ll cost, they prevaricate."],
+        ["Acrimonious","adj.","Full of bitterness and angry disagreement.","bitter, hostile","How did a chat about parking turn so acrimonious?"],
+        ["Apposite","adj.","Particularly suitable or relevant in the circumstances.","apt, fitting","Given what happened last night, that’s a rather apposite example."],
+        ["Onerous","adj.","Demanding so much effort or responsibility that it feels like a burden.","burdensome, taxing","I hadn’t realised how onerous it would be to organise the whole trip."],
+        ["Disabuse","verb","To show someone that an idea they believe is mistaken.","correct, set straight","Let me disabuse you of the idea that I’m good at DIY."],
+        ["Intransigent","adj.","Refusing to change your position or agree to a compromise.","unyielding, inflexible","They’ve been surprisingly intransigent about a ten-minute change."],
+        ["Magnanimous","adj.","Generous or forgiving towards someone you could easily treat less kindly.","gracious, generous","It was magnanimous of her to give him so much credit after their falling-out."],
+        ["Paucity","noun","A noticeable shortage of something needed or expected.","scarcity, lack","What struck me was the paucity of evidence for such a big claim."],
+        ["Spurious","adj.","Appearing reasonable or genuine but lacking a sound basis.","false, unfounded","That sounds like a spurious excuse to charge us twice."],
+        ["Prescient","adj.","Showing an unusual ability to see what is likely to happen.","far-sighted, perceptive","That warning about the roof turned out to be rather prescient."],
+        ["Laconic","adj.","Using very few words, often to amusing or striking effect.","brief, terse","In his usual laconic way, he summed up the whole trip in three words."],
+        ["Beguile","verb","To charm someone, sometimes so much that they overlook a problem.","captivate, enchant","Don’t let that sea view beguile you into ignoring the damp."],
+        ["Equanimity","noun","The ability to remain calm and balanced under pressure.","composure, calmness","I wish I could take criticism with that much equanimity."],
+        ["Obviate","verb","To remove a difficulty or make a further step unnecessary.","eliminate, do away with","Would a video call obviate the need for a second trip?"],
+        ["Mercurial","adj.","Changing mood or behaviour quickly and unpredictably.","volatile, changeable","He’s a bit mercurial. I never know which version of him I’ll get."],
+        ["Diffident","adj.","Hesitant to put yourself forward because you lack confidence.","self-effacing, shy","She’s surprisingly diffident about sharing her work, given how good it is."],
+        ["Pyrrhic","adj.","Describing a victory that costs so much it hardly feels worthwhile.","hollow, dearly bought","Winning the argument and losing a friend would be a Pyrrhic victory."],
+        ["Inscrutable","adj.","Giving so little away that others can’t tell what you’re thinking.","unreadable, hard to fathom","Her face was completely inscrutable when she opened the present."],
+        ["Impunity","noun","Freedom from punishment or unpleasant consequences for wrongdoing.","exemption from punishment, freedom from consequences","They seem to think they can cancel trains with impunity."],
+        ["Prosaic","adj.","Ordinary and rather dull compared with what you might imagine.","mundane, unremarkable","The explanation was far more prosaic. We’d simply run out of petrol."],
+        ["Contrite","adj.","Showing genuine regret for something you’ve done wrong.","remorseful, apologetic","He sounded genuinely contrite when he rang this morning."],
+        ["Invidious","adj.","Unpleasant because it forces an unfair or awkward choice between people.","unenviable, awkward","That puts me in the invidious position of choosing between two friends."],
+        ["Preclude","verb","To make something impossible or rule it out in advance.","prevent, rule out","Does taking the temporary job preclude me from applying for the permanent one?"],
+        ["Anodyne","adj.","So carefully inoffensive that it sounds dull or empty.","bland, uncontroversial","I asked why she resigned and got a rather anodyne statement about new opportunities."],
+        ["Incredulity","noun","A strong feeling that something is too surprising to believe.","disbelief, astonishment","She stared at me in complete incredulity when I told her the price."],
+        ["Galling","adj.","Particularly annoying because something feels unfair or humiliating.","infuriating, vexing","What’s galling is that we warned them about this months ago."],
+        ["Demur","verb","To express a polite objection or show reluctance.","object, raise doubts","When I suggested splitting the bill evenly, nobody seemed inclined to demur."],
+        ["Inexorable","adj.","Continuing in a way that seems impossible to stop or reverse.","unstoppable, relentless","Have you noticed the inexorable rise in the price of a haircut?"],
+        ["Aplomb","noun","Calm confidence in dealing with a tricky or unexpected situation.","poise, self-assurance","She handled that awkward question with far more aplomb than I would have."],
+        ["Sanguine","adj.","Confident that things will work out despite reasons to worry.","optimistic, hopeful","I’m feeling a lot more sanguine about the move now that we’ve got the keys."]
       ];
 
       // =====================================================================
@@ -2330,20 +2421,35 @@
             byDay: {}      // { 'YYYY-MM-DD': true }
           },
           lexiconRecall: {}, // { [wordIdx]: { attempts, correct, lastTested } }
-          bodyweight: { goal: 'maintain', goalSince: null, byDay: {} } // { 'YYYY-MM-DD': kg }
+          bodyweight: { goal: 'maintain', goalSince: null, byDay: {}, phases: {} } // { 'YYYY-MM-DD': kg }
         };
       }
 
+      // Phase starts are optional YYYY-MM-DD -> goal entries. Keep the original
+      // goal, goalSince and byDay fields for existing backups and Gist data.
+      function bwValidDate(key) {
+        return typeof key === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(key) &&
+          bwKeyFromNum(bwDayNum(key)) === key;
+      }
       function normaliseBodyweight(bw) {
-        const out = { goal: 'maintain', goalSince: null, byDay: {} };
+        const out = { goal: 'maintain', goalSince: null, byDay: {}, phases: {} };
         if (!bw || typeof bw !== 'object') return out;
-        if (['bulk', 'cut', 'maintain'].includes(bw.goal)) out.goal = bw.goal;
-        if (typeof bw.goalSince === 'string') out.goalSince = bw.goalSince;
+        const valid = goal => ['bulk', 'cut', 'maintain', 'deload'].includes(goal);
+        if (valid(bw.goal)) out.goal = bw.goal;
+        if (bwValidDate(bw.goalSince)) out.goalSince = bw.goalSince;
         if (bw.byDay && typeof bw.byDay === 'object') {
           Object.keys(bw.byDay).forEach(k => {
             const v = Number(bw.byDay[k]);
-            if (/^\d{4}-\d{2}-\d{2}$/.test(k) && v > 20 && v < 400) out.byDay[k] = Math.round(v * 100) / 100;
+            if (bwValidDate(k) && v > 20 && v < 400) out.byDay[k] = Math.round(v * 100) / 100;
           });
+        }
+        if (out.goalSince) {
+          if (bw.phases && typeof bw.phases === 'object') {
+            for (const [d, g] of Object.entries(bw.phases)) {
+              if (bwValidDate(d) && d < out.goalSince && valid(g)) out.phases[d] = g;
+            }
+          }
+          out.phases[out.goalSince] = out.goal;
         }
         return out;
       }
@@ -2587,6 +2693,7 @@
       // =====================================================================
       // 6. 6-PHASE PROGRESSIVE CELESTIAL CANVAS ENGINE
       // =====================================================================
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       let visualPhase = 1;
       const PHASE_ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
@@ -2766,13 +2873,19 @@
             ctx.stroke();
           }
 
-          rafId = requestAnimationFrame(draw);
+          rafId = reduceMotion.matches ? null : requestAnimationFrame(draw);
         }
 
+        reduceMotion.addEventListener?.('change', () => {
+          if (!reduceMotion.matches && !rafId) rafId = requestAnimationFrame(draw);
+        });
         document.addEventListener('visibilitychange', () => {
           if (!document.hidden && !rafId) rafId = requestAnimationFrame(draw);
         });
-        window.addEventListener('resize', resize);
+        window.addEventListener('resize', () => {
+          resize();
+          if (!rafId) rafId = requestAnimationFrame(draw);
+        });
         resize();
         rafId = requestAnimationFrame(draw);
       })();
@@ -2799,6 +2912,8 @@
       let lastRenderedDayKey = null;
 
       function renderWeekDots(dayOfWeekIdx) {
+        if (elWeekDotsWrap.dataset.day === String(dayOfWeekIdx)) return;
+        elWeekDotsWrap.dataset.day = String(dayOfWeekIdx);
         elWeekDotsWrap.innerHTML = '';
         for (let i = 0; i < 7; i++) {
           const item = document.createElement('div');
@@ -2907,7 +3022,7 @@
       }
 
       // =====================================================================
-      // 9. CARD 1: MEDITATION & HIDDEN NEUROSCIENCE CHECKPOINTS
+      // 9. CARD 1: MEDITATION & HIDDEN PRACTICE MILESTONES
       // =====================================================================
       function getTotalMeditationMinutes() {
         let sum = 0;
@@ -2932,7 +3047,7 @@
         let streak = 0;
         let idx = elapsed - 1;
         // If today has 0m so far, check streak ending yesterday
-        if (!(state.meditation.byDay[PROJECT_DAYS[idx].key] > 0)) {
+        if (isProjectActive(now) && !(state.meditation.byDay[PROJECT_DAYS[idx].key] > 0)) {
           idx--;
         }
         while (idx >= 0 && (state.meditation.byDay[PROJECT_DAYS[idx].key] > 0)) {
@@ -2972,10 +3087,11 @@
         const newStage = getCurrentNeuroStage(getTotalMeditationMinutes()).stage;
         renderMeditation();
         if (newStage > prevStage) {
+          spawnBurst(elMedTotal);
           elNeuroCard.classList.remove('just-unlocked');
           void elNeuroCard.offsetWidth;
           elNeuroCard.classList.add('just-unlocked');
-          showToast(`New checkpoint reached: Stage ${newStage}`);
+          showToast(`Milestone ${newStage} unlocked`);
         } else {
           showToast(`Logged +${n}m of mindfulness`);
         }
@@ -3034,6 +3150,7 @@
           const pct = Math.round((d.val / peak) * 100);
           return `
             <div class="rhythm-col" title="${d.val}m">
+              <span class="rhythm-mins font-mono">${d.val || ''}</span>
               <div class="rhythm-bar-track">
                 <div class="rhythm-bar-fill" style="height:${pct}%"></div>
               </div>
@@ -3042,9 +3159,9 @@
           `;
         }).join('');
 
-        // Hidden Neuroscience Stage (only current highest unlocked stage)
+        // Hidden practice milestone (only current highest unlocked stage)
         const stage = getCurrentNeuroStage(totalMin);
-        elNeuroStageBadge.textContent = `STAGE ${stage.stage} · ${stage.stage === 0 ? 'BASELINE' : 'UNLOCKED'}`;
+        elNeuroStageBadge.textContent = stage.stage ? `MILESTONE ${stage.stage} · ${formatHoursMinutes(stage.min)}` : 'GETTING STARTED';
         elNeuroTitle.textContent = stage.title;
         elNeuroDesc.textContent = stage.desc;
         elNeuroTags.innerHTML = stage.tags.map((t) => `<span class="neuro-tag">${t}</span>`).join('');
@@ -3068,16 +3185,22 @@
 
       elBtnMedUndo.addEventListener('click', undoMeditation);
 
-      // Unlocked Neuroscience Log Modal (strictly ONLY achieved stages)
+      // Meditation milestones Modal (strictly ONLY achieved stages)
       document.getElementById('btn-med-log').addEventListener('click', () => {
         const totalMin = getTotalMeditationMinutes();
         const unlocked = NEURO_STAGES.filter((s) => totalMin >= s.min).reverse();
         const body = document.getElementById('modal-neuro-body');
-        body.innerHTML = unlocked.map((s) => `
+        body.innerHTML = `<details class="med-evidence">
+          <summary>What do these milestones mean?</summary>
+          <p>Each milestone celebrates your time in practice. Mindfulness may help some people manage stress. Your minutes alone can’t tell us whether your brain structure, heart rate or stress hormones have changed.</p>
+          <p>Two randomised trials found no clear differences in brain structure after an eight-week mindfulness programme compared with control groups.</p>
+          <a href="https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety" target="_blank" rel="noopener noreferrer">Research overview ↗</a>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9122316/" target="_blank" rel="noopener noreferrer">Kral et al. (2022) ↗</a>
+        </details>` + unlocked.map((s) => `
           <div class="modal-item">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <span class="neuro-stage-badge font-mono">STAGE ${s.stage}</span>
-              <span class="font-mono" style="font-size:11px;color:var(--text-muted);">${formatHoursMinutes(s.min)} threshold</span>
+              <span class="neuro-stage-badge font-mono">${s.stage ? 'MILESTONE ' + s.stage : 'START'}</span>
+              <span class="font-mono" style="font-size:11px;color:var(--text-muted);">${formatHoursMinutes(s.min)}</span>
             </div>
             <div style="font-size:16px;font-weight:600;color:var(--text-primary);">${s.title}</div>
             <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">${s.desc}</div>
@@ -3091,6 +3214,7 @@
       // 10. CARD 2: DAILY READING TRACKER & 26-WEEK CONSTELLATION
       // =====================================================================
       function spawnBurst(originEl) {
+        if (reduceMotion.matches || !originEl.animate) return;
         const rect = originEl.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
@@ -3152,7 +3276,7 @@
         // Current streak (ending today or yesterday if today not yet checked)
         let curStreak = 0;
         let idx = elapsed - 1;
-        if (idx >= 0 && !state.reading.byDay[PROJECT_DAYS[idx].key]) idx--;
+        if (active && idx >= 0 && !state.reading.byDay[PROJECT_DAYS[idx].key]) idx--;
         while (idx >= 0 && state.reading.byDay[PROJECT_DAYS[idx].key]) {
           curStreak++;
           idx--;
@@ -3178,35 +3302,44 @@
           : '<circle cx="12" cy="12" r="9"/>';
 
         // 26-Week Constellation Heatmap (183 days, Monday-aligned)
+        const keepScroll = elConstGrid.childElementCount && elConstGrid.dataset.day === String(dayIdx);
+        const scrollLeft = elConstScroll.scrollLeft;
+        elConstGrid.dataset.day = String(dayIdx);
+        elConstTooltip.textContent = todayPending ? 'Today stays open until midnight.' : (active ? 'Today’s reading is complete.' : 'Reading history');
         elConstGrid.innerHTML = '';
         for (let i = 0; i < TOTAL_LOG_DAYS; i++) {
           const d = PROJECT_DAYS[i];
           const isElapsed = i < elapsed;
-          const isRead = Boolean(state.reading.byDay[d.key]);
+          const isRead = isElapsed && Boolean(state.reading.byDay[d.key]);
+          const missed = isElapsed && i < dayIdx && !isRead;
           const isToday = i === dayIdx && active;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `day-cell ${isElapsed ? 'elapsed' : 'locked'} ${isRead ? 'read' : ''} ${isToday ? 'today' : ''}`;
+          btn.className = `day-cell ${isElapsed ? 'elapsed' : 'locked'} ${isRead ? 'read' : missed ? 'missed' : ''} ${isToday ? 'today' : ''}`;
           btn.disabled = !isElapsed;
-          const statusTxt = !isElapsed ? 'Locked' : isRead ? 'Read' : 'Not logged';
+          const statusTxt = !isElapsed ? 'Locked' : isRead ? 'Read' : missed ? 'Missed' : 'Pending';
           const label = `${formatNiceDate(d.utcDate)} · ${statusTxt}`;
           btn.setAttribute('aria-label', label);
           btn.addEventListener('mouseenter', () => { elConstTooltip.textContent = label; });
           btn.addEventListener('focus', () => { elConstTooltip.textContent = label; });
           if (isElapsed) {
             btn.addEventListener('click', () => {
+              const keyboard = document.activeElement === btn && btn.matches(':focus-visible');
               toggleReadingDay(i, null);
-              elConstTooltip.textContent = `${formatNiceDate(d.utcDate)} · ${state.reading.byDay[d.key] ? 'Read' : 'Not logged'}`;
+              if (keyboard) elConstGrid.children[i].focus({ preventScroll: true });
+              elConstTooltip.textContent = `${formatNiceDate(d.utcDate)} · ${state.reading.byDay[d.key] ? 'Read' : i < getDayIndex(new Date()) ? 'Missed' : 'Pending'}`;
             });
           }
           elConstGrid.appendChild(btn);
         }
 
         // Auto-scroll to current week on mobile
-        if (elapsed > 0) {
+        if (keepScroll) elConstScroll.scrollLeft = scrollLeft;
+        else if (elapsed > 0) {
           const currentWeekCol = Math.floor((elapsed - 1) / 7);
-          const ratio = currentWeekCol / 26;
-          elConstScroll.scrollLeft = Math.max(0, (elConstScroll.scrollWidth - elConstScroll.clientWidth) * ratio);
+          const column = elConstGrid.children[7].offsetLeft - elConstGrid.children[0].offsetLeft;
+          const visible = Math.max(1, Math.floor((elConstScroll.clientWidth - 6) / column));
+          elConstScroll.scrollLeft = Math.max(0, currentWeekCol - Math.floor(visible / 2)) * column;
         }
       }
 
@@ -3332,7 +3465,7 @@
           return;
         }
 
-        if (!currentQuiz || currentQuiz.targetIdx >= unlockedCount) {
+        if (!currentQuiz || currentQuiz.optionIndices.some(i => i >= unlockedCount)) {
           currentQuiz = buildRecallQuestion(unlockedCount);
         }
 
@@ -3398,7 +3531,10 @@
             currentQuiz.answeredIdx = chosen;
             const rec = state.lexiconRecall[currentQuiz.targetIdx] || { attempts: 0, correct: 0, lastTested: 0 };
             rec.attempts += 1;
-            if (chosen === currentQuiz.targetIdx) rec.correct += 1;
+            if (chosen === currentQuiz.targetIdx) {
+              rec.correct += 1;
+              spawnBurst(btn);
+            }
             rec.lastTested = Date.now();
             state.lexiconRecall[currentQuiz.targetIdx] = rec;
             saveState();
@@ -3619,201 +3755,296 @@
 
       // =====================================================================
       // 12b. BODYWEIGHT TRACKER + ON-DEVICE SMART ANALYSIS
-      // Trend = exponentially smoothed weight (alpha 0.25 per day, gap-aware).
-      // Rate = least-squares slope of the trend over the last 14-21 days.
-      // Targets tuned for an advanced lifter (7+ yrs), % bodyweight per week:
-      // bulk +0.10 to +0.25 (Iraki 2019 & Helms 2023: 0.25-0.5% for novice/
-      // intermediate, advanced more conservative), cut -0.5 to -1.0 with ~0.7
-      // the sweet spot (Helms 2014, Garthe 2011: 1.4%/wk cost lean mass),
-      // maintain within +/-0.2. 1 kg of tissue ~ 7,700 kcal.
-      // =====================================================================
+      // Personal targets expressed as percentage of bodyweight per week.
       const BW_TARGETS = {
-        bulk:     { lo: 0.1,  hi: 0.25, label: 'lean bulk (advanced lifter)' },
-        cut:      { lo: -1.0, hi: -0.5, label: 'cut' },
-        maintain: { lo: -0.2, hi: 0.2,  label: 'maintenance' }
+        bulk:     { lo: 0.10, hi: 0.25, label: 'Bulk', range: '+0.10 to +0.25%' },
+        maintain: { lo: -0.20, hi: 0.20, label: 'Maintain', range: '±0.20%' },
+        cut:      { lo: -1.00, hi: -0.50, label: 'Cut', range: '−0.50 to −1.00%' },
+        deload:   { lo: -0.20, hi: 0.20, label: 'Deload', range: '±0.20%' }
       };
       let bwRange = 90;
       const elBwInput = document.getElementById('bw-input');
       const elBwDate = document.getElementById('bw-date');
+      let bwAutoDate = '';
 
       function bwDayNum(key) { const [y, m, d] = key.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
       function bwKeyFromNum(n) { const dt = new Date(n * 86400000); return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0'); }
       function bwFmtDate(key) { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
-      function bwSigned(v, dp) { const r = v.toFixed(dp); return (v > 0 ? '+' : (v < 0 ? '' : '±')) + r; }
+      function bwSigned(v) { return (Math.abs(v) < 0.005 ? '0.00' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2)); }
 
-      function bwSeries() {
-        const byDay = state.bodyweight.byDay;
-        const keys = Object.keys(byDay).sort();
-        const pts = keys.map(k => ({ key: k, day: bwDayNum(k), w: byDay[k] }));
-        let trend = null, prevDay = null;
-        pts.forEach(p => {
-          if (trend === null) trend = p.w;
-          else { const gap = Math.max(1, p.day - prevDay); const a = 1 - Math.pow(0.75, gap); trend = trend + a * (p.w - trend); }
-          p.t = trend; prevDay = p.day;
-        });
+      // Follow midnight when the date was automatic. Keep deliberate backfills.
+      function bwRefreshDate(reset = false) {
+        const today = getLocalDayKey(new Date());
+        if (reset || !elBwDate.value || elBwDate.value === bwAutoDate) elBwDate.value = today;
+        elBwDate.max = today;
+        bwAutoDate = today;
+        return today;
+      }
+
+      function bwSwitch(goal) {
+        const bw = state.bodyweight;
+        if (bw.goal === goal) return;
+        const today = bwRefreshDate(true);
+        const phases = bw.phases;
+        // The original default phase did not have a start date.
+        if (!bw.goalSince) {
+          const first = Object.keys(bw.byDay).sort()[0];
+          if (first && first < today) phases[first] = bw.goal;
+        }
+        // One choice per local date. Tapping back the same day cancels a switch.
+        delete phases[today];
+        const previous = Object.keys(phases).sort().pop();
+        if (previous && phases[previous] === goal) {
+          bw.goalSince = previous;
+        } else {
+          phases[today] = goal;
+          bw.goalSince = today;
+        }
+        bw.goal = goal;
+        saveState();
+        renderBodyweight();
+        showToast('Phase set to ' + BW_TARGETS[goal].label);
+      }
+
+      function bwMedian(values) {
+        values.sort((a, b) => a - b);
+        const m = Math.floor(values.length / 2);
+        return values.length % 2 ? values[m] : (values[m - 1] + values[m]) / 2;
+      }
+
+      // Theil–Sen regression on actual calendar gaps, not log indices.
+      // The median slope limits the influence of a single unusual reading.
+      function bwFit(rows) {
+        const slopes = [];
+        for (let j = 1; j < rows.length; j++) {
+          for (let i = 0; i < j; i++) {
+            slopes.push((rows[j].w - rows[i].w) / (rows[j].day - rows[i].day));
+          }
+        }
+        const slope = slopes.length ? bwMedian(slopes) : 0;
+        const end = rows[rows.length - 1].day;
+        const weight = bwMedian(rows.map(p => p.w + slope * (end - p.day)));
+        return { weight, weekly: slope * 7, pct: slope * 700 / weight };
+      }
+
+      function bwSeries(today) {
+        const { byDay, phases, goal, goalSince } = state.bodyweight;
+        const starts = Object.keys(phases).sort();
+        const pts = [];
+        let start = null, next = 0, windowPts = [];
+        for (const key of Object.keys(byDay).sort()) {
+          if (key > today) break;
+          while (next < starts.length && starts[next] <= key) {
+            start = starts[next++];
+            windowPts = [];
+          }
+          const p = { key, day: bwDayNum(key), w: byDay[key], start,
+            goal: start ? phases[start] : (goalSince ? null : goal) };
+          windowPts.push(p);
+          while (windowPts[0].day < p.day - 20) windowPts.shift();
+          p.t = windowPts.length < 4 ? bwMedian(windowPts.map(r => r.w)) : bwFit(windowPts).weight;
+          pts.push(p);
+        }
         return pts;
       }
-      function bwSlope(pts) {
-        if (pts.length < 2) return null;
-        const n = pts.length; let sx = 0, sy = 0, sxx = 0, sxy = 0;
-        pts.forEach(p => { sx += p.day; sy += p.t; sxx += p.day * p.day; sxy += p.day * p.t; });
-        const den = n * sxx - sx * sx; if (!den) return null;
-        return (n * sxy - sx * sy) / den; // kg per day
-      }
 
-      function bwAnalyse(pts) {
-        const goal = state.bodyweight.goal; const tgt = BW_TARGETS[goal];
-        const res = { level: 'neutral', title: '', lines: [], tips: [], rateKgWk: null, ratePct: null };
-        const todayNum = bwDayNum(getLocalDayKey(new Date()));
-        if (!pts.length) { res.title = 'Log your first weigh-in'; res.lines.push('Weigh yourself in the morning, after the toilet and before food or drink. Three or more weigh-ins a week gives the clearest read.'); return res; }
-        const last = pts[pts.length - 1];
-        const windowPts = pts.filter(p => p.day >= last.day - 13);
-        const span = windowPts.length ? last.day - windowPts[0].day : 0;
-        if (windowPts.length < 3 || span < 6) {
-          res.title = 'Building your baseline';
-          res.lines.push(`I need at least 3 weigh-ins spread over a week to judge your pace. You have ${windowPts.length} so far across ${span + 1} day${span ? 's' : ''}.`);
-          res.lines.push(`Phase set to ${tgt.label}: target pace is ${bwSigned(tgt.lo, 2)}% to ${bwSigned(tgt.hi, 2)}% of bodyweight per week.`);
+      function bwAnalyse(current, today) {
+        const { goal } = state.bodyweight;
+        const target = BW_TARGETS[goal];
+        const deload = goal === 'deload';
+        const last = current[current.length - 1];
+        const rows = current.filter(p => p.day >= today - 20);
+        const n = rows.length;
+        const days = n ? last.day - rows[0].day + 1 : 0;
+        const res = { title: '', lines: [], level: 'neutral', rate: null, projection: null,
+          sample: n ? `${n} weigh-in${n === 1 ? '' : 's'} over ${days} day${days === 1 ? '' : 's'}` : '' };
+        const finish = (title, message, level = 'neutral') => {
+          res.title = title;
+          res.level = level;
+          if (message) res.lines.push(message);
+          if (deload) res.lines.push('Keep logging as usual. Choose your next phase when you return to regular training.');
           return res;
-        }
-        const slope = bwSlope(windowPts);
-        const kgWk = slope * 7; const pct = kgWk / last.t * 100;
-        res.rateKgWk = kgWk; res.ratePct = pct;
-        const loKg = tgt.lo / 100 * last.t, hiKg = tgt.hi / 100 * last.t;
-        const midKg = (loKg + hiKg) / 2;
-        const kcalGap = Math.round(((midKg - kgWk) * 7700 / 7) / 25) * 25;
-        const paceTxt = `${bwSigned(kgWk, 2)} kg/week (${bwSigned(pct, 2)}%)`;
-        const absPct = Math.abs(pct);
-
-        if (goal === 'bulk') {
-          if (pct < 0) { res.level = 'alert'; res.title = 'Going the wrong way'; res.lines.push(`You're bulking but trending down at ${paceTxt}.`); res.tips.push(`Add roughly ${Math.abs(kcalGap)} kcal a day, ideally carbs around training.`); }
-          else if (pct < 0.05) { res.level = 'warn'; res.title = 'Bulk has stalled'; res.lines.push(`Weight is flat at ${paceTxt} over the last ${span + 1} days. At your training age, no gain usually means no new muscle either.`); res.tips.push(`Add about ${Math.abs(kcalGap)} kcal a day (a small bowl of oats or a shake) and re-check in two weeks.`); }
-          else if (pct < tgt.lo) { res.level = 'warn'; res.title = 'Very slow bulk'; res.lines.push(`Gaining at ${paceTxt}, just under the ${tgt.lo}% to ${tgt.hi}% advanced-lifter window.`); res.tips.push(`A small bump of ~${Math.abs(kcalGap)} kcal a day gets you on pace. If strength is still climbing, this is fine too.`); }
-          else if (pct <= tgt.hi) { res.level = 'good'; res.title = 'Lean bulk on track'; res.lines.push(`Gaining at ${paceTxt}, right in the lean-bulk window for an advanced lifter (about ${(tgt.lo / 100 * last.t * 4.3).toFixed(1)} to ${(tgt.hi / 100 * last.t * 4.3).toFixed(1)} kg a month). Keep intake and training steady.`); }
-          else if (pct <= 0.4) { res.level = 'warn'; res.title = 'Gaining a bit fast'; res.lines.push(`Gaining at ${paceTxt}. After 7+ years of lifting, muscle can't keep pace with that, so the extra is mostly fat.`); res.tips.push(`Trim about ${Math.abs(kcalGap)} kcal a day to stay lean.`); }
-          else { res.level = 'alert'; res.title = 'Dirty bulk territory'; res.lines.push(`Gaining at ${paceTxt}. That's well past what an advanced lifter can build as muscle.`); res.tips.push(`Cut back about ${Math.abs(kcalGap)} kcal a day. If this came from a few salty or carb-heavy days, give it a week before reacting.`); }
-        } else if (goal === 'cut') {
-          if (pct > 0.1) { res.level = 'alert'; res.title = 'Going the wrong way'; res.lines.push(`You're cutting but trending up at ${paceTxt}.`); res.tips.push(`Drop roughly ${Math.abs(kcalGap)} kcal a day, or add daily steps. Double-check portions and liquid calories.`); }
-          else if (pct > -0.15) { res.level = 'warn'; res.title = 'Cut has stalled'; res.lines.push(`Weight is flat at ${paceTxt} over the last ${span + 1} days.`); res.tips.push(`Take off about ${Math.abs(kcalGap)} kcal a day or add 2–3k steps. If you've cut for 8+ weeks, a 1–2 week diet break at maintenance can help.`); }
-          else if (pct > tgt.hi) { res.level = 'warn'; res.title = 'Slow cut'; res.lines.push(`Losing at ${paceTxt}, slower than the ${Math.abs(tgt.hi)}% to ${Math.abs(tgt.lo)}% target.`); res.tips.push(`A ~${Math.abs(kcalGap)} kcal daily trim would speed it up. Slow is fine if strength is holding.`); }
-          else if (pct >= tgt.lo) { res.level = 'good'; res.title = 'Cut on track'; res.lines.push(`Losing at ${paceTxt}, a solid pace that protects muscle (around 0.7% a week is the sweet spot). Keep protein high (around 2 g per kg) and keep lifting heavy.`); }
-          else if (pct >= -1.4) { res.level = 'warn'; res.title = 'Losing a bit fast'; res.lines.push(`Losing at ${paceTxt}. Past ~1% a week, muscle loss risk climbs, especially for a lean, advanced lifter.`); res.tips.push(`Add back about ${Math.abs(kcalGap)} kcal a day, mostly carbs, to keep training quality up.`); }
-          else { res.level = 'alert'; res.title = 'Losing too fast'; res.lines.push(`Losing at ${paceTxt}. That's aggressive and will likely cost muscle and energy.`); res.tips.push(`Eat around ${Math.abs(kcalGap)} kcal a day more. Early in a cut some of this is water, so re-check after week two.`); }
-        } else {
-          if (absPct <= tgt.hi) { res.level = 'good'; res.title = 'Holding steady'; res.lines.push(`Drifting only ${paceTxt}. Maintenance is locked in.`); }
-          else if (absPct <= 0.5) { res.level = 'warn'; res.title = pct > 0 ? 'Creeping up' : 'Drifting down'; res.lines.push(`Moving ${paceTxt}, outside the ±0.2% maintenance band.`); res.tips.push(`${pct > 0 ? 'Trim' : 'Add'} about ${Math.abs(kcalGap)} kcal a day to level off.`); }
-          else { res.level = 'alert'; res.title = pct > 0 ? 'Gaining while maintaining' : 'Losing while maintaining'; res.lines.push(`Moving ${paceTxt}. That's a real trend, not noise.`); res.tips.push(`${pct > 0 ? 'Cut' : 'Add'} roughly ${Math.abs(kcalGap)} kcal a day, or switch phase if this is on purpose.`); }
+        };
+        if (!last) return finish(deload ? 'Deload at maintenance' : 'Start this phase',
+          'Log your first weight for a fresh baseline. Earlier phases stay in your history.');
+        if (today - last.day >= 5) return finish('Time for a fresh reading',
+          `Your last weigh-in was ${today - last.day} days ago. Add a recent weight to update your pace.`);
+        if (n < 4 || days < 7) {
+          return finish(deload ? 'Deload at maintenance' : 'Building your baseline',
+            deload ? 'A short deload is fine. Your weigh-ins here stay separate from your regular training trend.'
+              : 'Weekly pace appears after four weigh-ins spanning at least seven days in this phase. Use the same scales at a similar time of day.');
         }
 
-        // Noise & behaviour checks
-        const prev = pts.length > 1 ? pts[pts.length - 2] : null;
-        if (prev && last.day - prev.day <= 3) {
-          const jump = last.w - prev.w; const jumpPct = Math.abs(jump) / prev.w * 100;
-          if (jumpPct >= 1.5) res.tips.push(`Today's ${bwSigned(jump, 2)} kg jump is almost certainly water, salt, carbs or digestion, not fat or muscle. The trend line ignores most of it.`);
+        const fit = bwFit(rows);
+        const pct = fit.pct;
+        res.rate = fit.weekly;
+        const band = v => v < target.lo - 1e-8 ? -1 : v > target.hi + 1e-8 ? 1 : 0;
+        const side = band(pct);
+        const pace = `${bwSigned(pct)}% per week`;
+        const distance = last.w - fit.weight;
+        const scatter = bwMedian(rows.map(p => Math.abs(p.w - (fit.weight - fit.weekly * (last.day - p.day) / 7))));
+        const unusual = Math.abs(distance) > Math.max(0.006 * fit.weight, 3 * scatter);
+        if (unusual) res.lines.push(`The latest reading is ${bwSigned(distance)} kg from your trend. Check your next reading before drawing conclusions.`);
+
+        // Personal warning threshold takes precedence over the stability label.
+        if (goal === 'cut' && pct <= -1.4 + 1e-8) {
+          return finish('Above your loss limit', `At ${pace}, your estimated loss has reached your 1.40% warning threshold. Check your entries and review the pace of your cut.`, 'alert');
         }
-        if (Math.abs(last.w - last.t) / last.t * 100 >= 1.2) res.tips.push(`Today's scale weight is ${bwSigned(last.w - last.t, 2)} kg off your trend. Trust the trend.`);
-        const sinceLast = todayNum - last.day;
-        if (sinceLast >= 5) res.tips.push(`Last weigh-in was ${sinceLast} days ago. A few more each week makes this read sharper.`);
-        const recent = pts.filter(p => p.day > todayNum - 14).length;
-        if (recent > 0 && recent < 4 && sinceLast < 5) res.tips.push(`Only ${recent} weigh-ins in the last 2 weeks. Aim for 3–4 a week.`);
-        // Stagnation over a longer window regardless of short-term wobble
-        const longPts = pts.filter(p => p.day >= last.day - 27);
-        if (goal !== 'maintain' && longPts.length >= 6 && last.day - longPts[0].day >= 21) {
-          const ls = bwSlope(longPts) * 7 / last.t * 100;
-          if (Math.abs(ls) < 0.05) res.tips.push(`Heads up: across the last 4 weeks you've barely moved (${bwSigned(ls, 2)}% a week). Time to change something.`);
+        if (deload) return finish('Deload at maintenance',
+          `Your deload trend is ${pace}. ${side ? 'That’s outside your maintenance range so far.' : 'That’s within your maintenance range.'}`);
+        if (n < 6 || days < 14 || rows.filter(p => p.day > today - 7).length < 2) {
+          return finish('Early estimate', `Your pace so far is ${pace}. A firmer estimate needs six readings over at least 14 days, including two in the last week.`);
         }
-        return res;
+        // Withhold a firm verdict if omitting any one reading changes the
+        // target classification or shifts the weekly estimate substantially.
+        const checks = rows.map((_, i) => bwFit(rows.filter((_, j) => i !== j)).pct);
+        const unstable = checks.some(v => band(v) !== side || Math.abs(v - pct) > 0.15);
+        if (unstable || unusual) return finish('Trend still settling',
+          `Your estimate is ${pace}. ${unstable ? 'Leaving out one reading changes the assessment. Give it a few more weigh-ins.' : 'The projection is paused until readings settle.'}`);
+        const remaining = TARGET_UTC / 86400000 - last.day;
+        const projection = fit.weight + fit.weekly * remaining / 7;
+        if (today < TARGET_UTC / 86400000 && remaining > 0 && projection >= 30 && projection <= 300 && Math.abs(pct) < 1.4) {
+          res.projection = projection;
+        }
+        const results = {
+          bulk: ['Below your bulk target', 'Lean bulk on track', 'Above your bulk target'],
+          cut: ['Losing faster than planned', 'Cut on track', 'Below your loss target'],
+          maintain: ['Drifting down', 'Holding steady', 'Drifting up']
+        };
+        const next = side === 0 ? 'You’re within your target range.' :
+          (side < 0 ? 'Review whether you’re eating enough for this phase.' :
+          'Check your average intake against your plan before making a change.');
+        return finish(results[goal][side + 1], `Your trend is ${pace}. ${next}`, side ? 'warn' : 'good');
       }
 
       function bwRenderChart(pts) {
         const host = document.getElementById('bw-chart');
-        let shown = pts;
-        if (bwRange && pts.length) { const cut = pts[pts.length - 1].day - bwRange + 1; shown = pts.filter(p => p.day >= cut); }
+        const shown = bwRange && pts.length ? pts.filter(p => p.day > pts[pts.length - 1].day - bwRange) : pts;
+        const legend = document.getElementById('bw-deload-key');
+        const targetLegend = document.getElementById('bw-target-key');
+        legend.hidden = targetLegend.hidden = true;
         if (shown.length < 2) {
           host.innerHTML = `<div class="bw-empty">${pts.length ? 'Log one more weigh-in to draw your chart.' : 'Your chart appears after two weigh-ins.'}</div>`;
           return;
         }
-        const W = 600, H = 200, pl = 38, pr = 10, pt = 10, pb = 22;
+        const W = Math.max(235, host.clientWidth), H = 200, pl = 39, pr = 8, pt = 10, pb = 25;
         const d0 = shown[0].day, d1 = shown[shown.length - 1].day;
         const vals = shown.flatMap(p => [p.w, p.t]);
         let mn = Math.min(...vals), mx = Math.max(...vals);
-        const padV = Math.max(0.4, (mx - mn) * 0.15); mn -= padV; mx += padV;
-        const x = d => pl + (d1 === d0 ? 0.5 : (d - d0) / (d1 - d0)) * (W - pl - pr);
-        const y = v => pt + (1 - (v - mn) / (mx - mn)) * (H - pt - pb);
+        const padV = Math.max(0.4, (mx - mn) * 0.15);
+        mn -= padV;
+        mx += padV;
+        const x = d => pl + (d - d0) / (d1 - d0) * (W - pl - pr);
+        const y = v => pt + (mx - v) / (mx - mn) * (H - pt - pb);
         let grid = '';
         for (let i = 0; i <= 3; i++) {
-          const v = mn + (mx - mn) * i / 3; const yy = y(v);
-          grid += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,0.06)"/><text x="${pl - 6}" y="${yy + 3}" text-anchor="end" font-size="10" fill="#9aa5b8">${v.toFixed(1)}</text>`;
+          const v = mn + (mx - mn) * i / 3;
+          const yy = y(v);
+          grid += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,0.08)"/><text x="${pl - 6}" y="${yy + 3}" text-anchor="end" font-size="10" fill="#9aa5b8">${v.toFixed(1)}</text>`;
         }
         grid += `<text x="${pl}" y="${H - 5}" font-size="10" fill="#9aa5b8">${bwFmtDate(shown[0].key)}</text><text x="${W - pr}" y="${H - 5}" font-size="10" fill="#9aa5b8" text-anchor="end">${bwFmtDate(shown[shown.length - 1].key)}</text>`;
-        // target pace cone from the first shown trend point
-        const tgt = BW_TARGETS[state.bodyweight.goal]; const base = shown[0].t; const days = d1 - d0;
-        const lo = base * (1 + tgt.lo / 100 * days / 7), hi = base * (1 + tgt.hi / 100 * days / 7);
-        const clamp = v => Math.min(Math.max(v, mn), mx);
-        const cone = `<polygon points="${x(d0)},${y(base)} ${x(d1)},${y(clamp(hi))} ${x(d1)},${y(clamp(lo))}" fill="rgba(74,214,200,0.10)"/>`;
-        const trendPath = shown.map((p, i) => (i ? 'L' : 'M') + x(p.day).toFixed(1) + ',' + y(p.t).toFixed(1)).join(' ');
-        const dots = shown.map(p => `<circle cx="${x(p.day).toFixed(1)}" cy="${y(p.w).toFixed(1)}" r="3.2" fill="rgba(232,200,136,0.85)"><title>${bwFmtDate(p.key)}: ${p.w.toFixed(2)} kg</title></circle>`).join('');
-        host.innerHTML = `<svg class="bw-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}${cone}<path d="${trendPath}" fill="none" stroke="#4ad6c8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg>`;
+
+        const { phases, goalSince, goal } = state.bodyweight;
+        const starts = Object.keys(phases).sort();
+        let spans = '';
+        starts.forEach((k, i) => {
+          if (phases[k] !== 'deload') return;
+          const left = Math.max(d0, bwDayNum(k) - 0.5);
+          const right = Math.min(d1, starts[i + 1] ? bwDayNum(starts[i + 1]) - 0.5 : d1);
+          if (right <= left) return;
+          legend.hidden = false;
+          spans += `<rect x="${x(left)}" y="${pt}" width="${x(right) - x(left)}" height="${H - pt - pb}" fill="rgba(129,140,248,0.18)"/>`;
+        });
+        // Clip to the plot rather than flattening the target slopes at the edges.
+        let cone = '';
+        const start = pts.find(p => p.start === goalSince);
+        if (start && start.day < d1) {
+          const tgt = BW_TARGETS[goal];
+          const endY = pct => y(start.w * (1 + pct / 100 * (d1 - start.day) / 7));
+          cone = `<clipPath id="bw-plot"><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${H - pt - pb}"/></clipPath><polygon clip-path="url(#bw-plot)" points="${x(start.day)},${y(start.w)} ${x(d1)},${endY(tgt.hi)} ${x(d1)},${endY(tgt.lo)}" fill="rgba(74,214,200,0.16)"/>`;
+          targetLegend.hidden = false;
+        }
+        const trendPath = shown.map((p, i) => (i && p.start === shown[i - 1].start ? 'L' : 'M') + x(p.day).toFixed(1) + ',' + y(p.t).toFixed(1)).join(' ');
+        const dots = shown.map(p => `<circle cx="${x(p.day).toFixed(1)}" cy="${y(p.w).toFixed(1)}" r="3" fill="rgba(232,200,136,0.88)"><title>${bwFmtDate(p.key)} · ${p.w.toFixed(2)} kg${p.goal ? ' · ' + BW_TARGETS[p.goal].label : ''}</title></circle>`).join('');
+        host.innerHTML = `<svg class="bw-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight history with a separate trend for each phase">${spans}${grid}${cone}<path d="${trendPath}" fill="none" stroke="#4ad6c8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg>`;
       }
 
       function renderBodyweight() {
         const bw = state.bodyweight;
-        document.querySelectorAll('[data-bw-goal]').forEach(b => b.classList.toggle('active', b.dataset.bwGoal === bw.goal));
-        document.querySelectorAll('[data-bw-range]').forEach(b => b.classList.toggle('active', Number(b.dataset.bwRange) === bwRange));
-        if (!elBwDate.value) elBwDate.value = getLocalDayKey(new Date());
-        elBwDate.max = getLocalDayKey(new Date());
-        const pts = bwSeries();
-        const a = bwAnalyse(pts);
-        const last = pts[pts.length - 1];
-        const todayNum = bwDayNum(getLocalDayKey(new Date()));
-        const avgPts = last ? pts.filter(p => p.day > todayNum - 7) : [];
-        const avg = avgPts.length ? avgPts.reduce((s, p) => s + p.w, 0) / avgPts.length : (last ? last.w : null);
-        document.getElementById('bw-cur').textContent = avg != null ? avg.toFixed(2) + 'kg' : '–';
-        document.getElementById('bw-rate').textContent = a.rateKgWk != null ? bwSigned(a.rateKgWk, 2) + 'kg' : '–';
-        // change since phase start
-        let changeTxt = '–';
-        if (pts.length) {
-          const since = bw.goalSince ? bwDayNum(bw.goalSince) : pts[0].day;
-          const startPt = pts.find(p => p.day >= since) || pts[0];
-          if (startPt !== last) changeTxt = bwSigned(last.t - startPt.t, 2) + 'kg';
-        }
-        document.getElementById('bw-change').textContent = changeTxt;
-        let projTxt = '–';
-        const tgtNum = bwDayNum('2027-06-14');
-        if (a.rateKgWk != null && last && tgtNum > last.day) projTxt = (last.t + a.rateKgWk / 7 * (tgtNum - last.day)).toFixed(2) + 'kg';
-        document.getElementById('bw-proj').textContent = projTxt;
+        const today = bwRefreshDate();
+        const todayNum = bwDayNum(today);
+        const target = BW_TARGETS[bw.goal];
+        const deload = bw.goal === 'deload';
+        const pts = bwSeries(today);
+        const current = pts.filter(p => p.start === bw.goalSince);
+        const a = bwAnalyse(current, todayNum);
+        const last = current[current.length - 1];
+        const first = current[0];
+        const since = bw.goalSince || (first && first.key);
+        const day = since ? todayNum - bwDayNum(since) + 1 : 0;
+        const set = (id, value) => { document.getElementById(id).textContent = value; };
+        document.querySelectorAll('[data-bw-goal], [data-bw-range]').forEach(b => {
+          const on = b.dataset.bwGoal ? b.dataset.bwGoal === bw.goal : Number(b.dataset.bwRange) === bwRange;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        set('bw-when', target.label + (day > 0 ? ' · Day ' + day : ''));
+        set('bw-target', (deload ? 'Maintenance ' : 'Target ') + target.range + ' / week');
+        const avgPts = current.filter(p => p.day > todayNum - 7);
+        const avg = avgPts.length ? avgPts.reduce((s, p) => s + p.w, 0) / avgPts.length : null;
+        set('bw-cur', avg != null ? avg.toFixed(2) + ' kg' : '–');
+        set('bw-rate', a.rate != null ? bwSigned(a.rate) + ' kg' : '–');
+        set('bw-change', current.length >= 2 ? bwSigned(last.t - first.w) + ' kg' : '–');
+        set('bw-proj-label', deload ? 'Deload start' : 'Projected 14 Jun');
+        set('bw-proj', deload ? (first ? first.w.toFixed(2) + ' kg' : '–') : (a.projection != null ? a.projection.toFixed(2) + ' kg' : '–'));
         bwRenderChart(pts);
         const el = document.getElementById('bw-insight');
         el.className = 'bw-insight' + (a.level !== 'neutral' ? ' ' + a.level : '');
         const icon = { good: '✓', warn: '!', alert: '⚠', neutral: '◎' }[a.level];
         el.innerHTML = `<div class="bw-insight-head"><span>${icon}</span><span>${a.title}</span><span class="bw-insight-tag font-mono">Smart Analysis</span></div>` +
-          a.lines.map(l => `<p>${l}</p>`).join('') + (a.tips.length ? `<ul>${a.tips.map(t => `<li>${t}</li>`).join('')}</ul>` : '');
+          a.lines.map(l => `<p>${l}</p>`).join('') +
+          (a.sample ? `<div class="bw-sample font-mono">${a.sample}${a.projection != null ? ' · Projection assumes this pace continues' : ''}</div>` : '');
         const log = document.getElementById('bw-log');
-        log.innerHTML = pts.slice().reverse().slice(0, 60).map(p => `<div class="bw-log-row"><span>${bwFmtDate(p.key)}</span><span><b class="font-mono">${p.w.toFixed(2)} kg</b><button class="bw-del" type="button" data-bw-del="${p.key}" title="Delete entry" aria-label="Delete ${p.key}">×</button></span></div>`).join('');
+        log.innerHTML = pts.slice().reverse().slice(0, 60).map(p => `<div class="bw-log-row"><span>${bwFmtDate(p.key)}</span><span class="bw-log-phase ${p.goal === 'deload' ? 'is-deload' : ''}">${p.goal ? BW_TARGETS[p.goal].label : ''}</span><span><b class="font-mono">${p.w.toFixed(2)} kg</b><button class="bw-del" type="button" data-bw-del="${p.key}" title="Delete entry" aria-label="Delete ${p.key}">×</button></span></div>`).join('');
       }
 
       document.getElementById('btn-bw-add').addEventListener('click', () => {
-        const v = parseFloat(String(elBwInput.value).replace(',', '.'));
-        const key = elBwDate.value || getLocalDayKey(new Date());
+        const v = Number(String(elBwInput.value).replace(',', '.'));
+        const today = bwRefreshDate();
+        const key = elBwDate.value;
         if (!(v >= 30 && v <= 300)) { showToast('Enter a weight between 30 and 300 kg'); return; }
-        if (key > getLocalDayKey(new Date())) { showToast("Can't log a future date"); return; }
+        if (!bwValidDate(key) || key > today) { showToast('Choose today or an earlier date'); return; }
         const had = state.bodyweight.byDay[key] != null;
-        state.bodyweight.byDay[key] = Math.round(v * 100) / 100;
-        saveState(); elBwInput.value = ''; elBwDate.value = getLocalDayKey(new Date());
+        const weight = Math.round(v * 100) / 100;
+        state.bodyweight.byDay[key] = weight;
+        saveState();
+        elBwInput.value = '';
+        bwRefreshDate(true);
         renderBodyweight();
-        showToast(had ? `Updated ${bwFmtDate(key)} to ${v.toFixed(2)} kg` : `Logged ${v.toFixed(2)} kg`);
+        showToast((had ? 'Updated ' : 'Logged ') + bwFmtDate(key) + ' · ' + weight.toFixed(2) + ' kg');
       });
       elBwInput.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-bw-add').click(); });
-      document.querySelectorAll('[data-bw-goal]').forEach(b => b.addEventListener('click', () => {
-        if (state.bodyweight.goal === b.dataset.bwGoal) return;
-        state.bodyweight.goal = b.dataset.bwGoal; state.bodyweight.goalSince = getLocalDayKey(new Date());
-        saveState(); renderBodyweight(); showToast(`Phase set to ${BW_TARGETS[b.dataset.bwGoal].label}`);
-      }));
+      document.querySelectorAll('[data-bw-goal]').forEach(b => b.addEventListener('click', () => bwSwitch(b.dataset.bwGoal)));
       document.querySelectorAll('[data-bw-range]').forEach(b => b.addEventListener('click', () => { bwRange = Number(b.dataset.bwRange); renderBodyweight(); }));
       document.getElementById('bw-log').addEventListener('click', e => {
-        const k = e.target && e.target.dataset && e.target.dataset.bwDel; if (!k) return;
-        delete state.bodyweight.byDay[k]; saveState(); renderBodyweight(); showToast(`Deleted ${bwFmtDate(k)}`);
+        const k = e.target && e.target.dataset && e.target.dataset.bwDel;
+        if (!k) return;
+        delete state.bodyweight.byDay[k];
+        saveState();
+        renderBodyweight();
+        showToast('Deleted ' + bwFmtDate(k));
       });
-      renderBodyweight();
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && bwAutoDate !== getLocalDayKey(new Date())) renderBodyweight();
+      });
+      if ('ResizeObserver' in window) {
+        let oldWidth = 0;
+        new ResizeObserver(([entry]) => {
+          if (entry.contentRect.width === oldWidth) return;
+          oldWidth = entry.contentRect.width;
+          bwRenderChart(bwSeries(getLocalDayKey(new Date())));
+        }).observe(document.getElementById('bw-chart'));
+      }
 
       // =====================================================================
       // 13. INITIALIZE
