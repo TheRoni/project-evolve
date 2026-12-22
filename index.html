@@ -1115,15 +1115,8 @@
     }
 
     /* =====================================================================
-       CARD 3 (FULL WIDTH): DAILY LEXICON & SPACED-REPETITION RECALL
+       CARD 3 (FULL WIDTH): DAILY LEXICON
        ===================================================================== */
-    .lexicon-header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .seg-tabs {
       display: inline-flex;
       background: rgba(255, 255, 255, 0.04);
@@ -1214,149 +1207,6 @@
       font-style: italic;
       color: var(--text-secondary);
       line-height: 1.55;
-    }
-
-    /* Recall View */
-    .recall-container {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .recall-accuracy-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .recall-acc-left {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .recall-acc-pct {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--teal);
-      line-height: 1;
-    }
-
-    .recall-acc-label {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-
-    .recall-acc-count {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .recall-acc-bar-track {
-      width: 160px;
-      max-width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .recall-acc-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold) 0%, var(--teal) 100%);
-      transition: width 0.55s var(--ease-expo);
-    }
-
-    .recall-prompt-bar {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .recall-word {
-      font-size: clamp(28px, 4.5vw, 38px);
-      font-weight: 600;
-      color: var(--gold-bright);
-    }
-
-    .recall-options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .recall-opt-btn {
-      text-align: left;
-      min-height: 52px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      font-size: 13.5px;
-      line-height: 1.48;
-      color: #e2e8f0;
-      transition: all 0.2s var(--ease-expo);
-    }
-
-    .recall-opt-btn:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.075);
-      border-color: rgba(232, 200, 136, 0.36);
-    }
-
-    .recall-opt-btn.correct {
-      background: rgba(74, 214, 200, 0.16);
-      border-color: var(--teal);
-      color: #d1faf5;
-    }
-
-    .recall-opt-btn.wrong {
-      background: rgba(248, 113, 113, 0.15);
-      border-color: var(--rose);
-      color: #fecaca;
-    }
-
-    .recall-feedback-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .recall-feedback-text {
-      font-size: 13px;
-      color: var(--text-secondary);
-      flex: 1;
-      min-width: 200px;
-    }
-
-    .btn-next-word {
-      min-height: 44px;
-      padding: 10px 20px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--teal) 100%);
-      color: #07090f;
-      font-size: 13px;
-      font-weight: 700;
-      flex-shrink: 0;
     }
 
     /* =====================================================================
@@ -1513,7 +1363,7 @@
     .bw-stats .stat-tile { padding:12px 4px; }
     .bw-insight-head { flex-wrap:wrap; }
     .bw-insight-tag { white-space:nowrap; }
-    .word-main, .recall-word { overflow-wrap:anywhere; }
+    .word-main { overflow-wrap:anywhere; }
     @media (max-width:720px) {
       .bw-phases { width:100%; }
       .bw-top { align-items:stretch; flex-direction:column; }
@@ -1525,8 +1375,6 @@
       .bw-insight .bw-insight-head { gap:5px; }
       .bw-insight-head .bw-insight-tag { order:-1; width:100%; margin:0 0 4px; }
       [aria-labelledby="lex-heading"] .card-header { flex-wrap:wrap; }
-      .lexicon-header-right { gap:7px; }
-      .lexicon-header-right .seg-tab { padding-inline:9px; }
       .word-showcase { padding:17px 15px; }
       .word-main { font-size:clamp(24px,7vw,32px); }
     }
@@ -1534,7 +1382,6 @@
       .bw-phases .seg-tab { font-size:11px; }
       .bw-input-row { grid-template-columns:minmax(0, 1fr); }
       .bw-log .bw-log-row { font-size:11px; }
-      .lexicon-header-right .seg-tab { padding-inline:5px; }
     }
     .bw-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
     @media (max-width:640px){ .bw-stats{ grid-template-columns:repeat(2,1fr);} }
@@ -1590,12 +1437,6 @@
         justify-items: center;
       }
       .reading-side {
-        width: 100%;
-      }
-      .recall-options-grid {
-        grid-template-columns: 1fr;
-      }
-      .recall-acc-bar-track {
         width: 100%;
       }
       .progress-milestones {
@@ -1659,7 +1500,6 @@
     .read-key .today { border:1.5px solid var(--gold-bright); }
     .word-showcase { background:linear-gradient(116deg,#8572d313,#f4d39507); }
     .word-example { color:#c3ccdc; }
-    .recall-opt-btn.correct:disabled, .recall-opt-btn.wrong:disabled { opacity:1; }
     button:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
     button:active:not(:disabled) { transform:scale(.97); }
     .toast-bar { max-width:94vw; white-space:normal; width:max-content; text-align:center; }
@@ -1704,7 +1544,6 @@
       .brand-sub { font-size:10px; letter-spacing:.01em; }
       .brand-group { gap:8px; }
       .night-art { width:315px; height:97px; right:-16px; mask-image:linear-gradient(90deg,transparent 34%,black 71%); }
-      .lexicon-header-right { width:100%; justify-content:space-between; }
       .constellation-box { padding-inline:11px; }
     }
     @media(max-width:374px) {
@@ -1992,7 +1831,7 @@
     </div>
 
     <!-- ===================================================================
-         CARD 3 (FULL WIDTH): DAILY LEXICON & SPACED-REPETITION RECALL
+         CARD 3 (FULL WIDTH): DAILY LEXICON
          =================================================================== -->
     <section class="glass-panel card-panel" aria-labelledby="lex-heading">
       <div class="card-header">
@@ -2001,14 +1840,7 @@
             <div><div class="card-kicker">Articulate Mind</div>
           <h2 id="lex-heading" class="card-title">Daily Lexicon</h2></div>
           </div>
-
-        <div class="lexicon-header-right">
-          <div class="seg-tabs" role="tablist">
-            <button id="tab-lex-today" class="seg-tab active" type="button" role="tab" aria-selected="true">Today's Word</button>
-            <button id="tab-lex-recall" class="seg-tab" type="button" role="tab" aria-selected="false">Recall</button>
-          </div>
-          <button id="btn-lex-archive" class="btn-ghost-sm" type="button">Archive</button>
-        </div>
+        <button id="btn-lex-archive" class="btn-ghost-sm" type="button">Archive</button>
       </div>
 
       <div id="lexicon-body"></div>
@@ -2420,7 +2252,7 @@
           reading: {
             byDay: {}      // { 'YYYY-MM-DD': true }
           },
-          lexiconRecall: {}, // { [wordIdx]: { attempts, correct, lastTested } }
+          lexiconRecall: {}, // Legacy backup compatibility
           bodyweight: { goal: 'maintain', goalSince: null, byDay: {}, phases: {} } // { 'YYYY-MM-DD': kg }
         };
       }
@@ -2677,8 +2509,6 @@
       const elConstGrid = document.getElementById('constellation-grid');
       const elConstTooltip = document.getElementById('constellation-tooltip');
 
-      const elTabLexToday = document.getElementById('tab-lex-today');
-      const elTabLexRecall = document.getElementById('tab-lex-recall');
       const elLexiconBody = document.getElementById('lexicon-body');
 
       const elToast = document.getElementById('toast-bar');
@@ -3350,69 +3180,15 @@
       });
 
       // =====================================================================
-      // 11. CARD 3: DAILY LEXICON & SPACED-REPETITION RECALL
+      // 11. CARD 3: DAILY LEXICON
       // =====================================================================
-      let lexiconMode = 'today'; // 'today' | 'recall'
-      let currentQuiz = null;    // { targetIdx, optionIndices, answeredIdx }
-
       function getUnlockedLexiconCount(now) {
         return Math.min(LEXICON.length, getElapsedLogCount(now));
       }
 
-      function getRecallStats() {
-        let attempts = 0;
-        let correct = 0;
-        const map = state.lexiconRecall || {};
-        for (const k in map) {
-          if (Object.prototype.hasOwnProperty.call(map, k) && map[k]) {
-            attempts += Number(map[k].attempts) || 0;
-            correct += Number(map[k].correct) || 0;
-          }
-        }
-        const pct = attempts > 0 ? Math.round((correct / attempts) * 100) : null;
-        return { attempts, correct, pct };
-      }
-
-      // One correct answer retires a word. A miss gets just one retry,
-      // after all unseen words. Saved attempts also count after a reload.
-      function pendingRecallWords(unlockedCount) {
-        const fresh = [], retries = [];
-        for (let i = 0; i < unlockedCount; i++) {
-          const rec = state.lexiconRecall[i];
-          if (rec && (rec.correct > 0 || rec.attempts >= 2)) continue;
-          if (rec && rec.attempts > 0) retries.push(i);
-          else fresh.push(i);
-        }
-        retries.sort((a, b) => state.lexiconRecall[a].lastTested - state.lexiconRecall[b].lastTested);
-        return fresh.concat(retries);
-      }
-
-      function buildRecallQuestion(unlockedCount, targetIdx) {
-        // Pick 3 distinct distractor definitions strictly from unlocked words
-        const pool = [];
-        for (let i = 0; i < unlockedCount; i++) {
-          if (i !== targetIdx) pool.push(i);
-        }
-        for (let i = pool.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
-        const optionIndices = [targetIdx, pool[0], pool[1], pool[2]];
-        for (let i = optionIndices.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [optionIndices[i], optionIndices[j]] = [optionIndices[j], optionIndices[i]];
-        }
-        return { targetIdx, optionIndices, answeredIdx: null };
-      }
-
-      function renderLexicon(showFeedback = false) {
+      function renderLexicon() {
         const now = new Date();
         const unlockedCount = getUnlockedLexiconCount(now);
-
-        elTabLexToday.classList.toggle('active', lexiconMode === 'today');
-        elTabLexToday.setAttribute('aria-selected', String(lexiconMode === 'today'));
-        elTabLexRecall.classList.toggle('active', lexiconMode === 'recall');
-        elTabLexRecall.setAttribute('aria-selected', String(lexiconMode === 'recall'));
 
         if (unlockedCount === 0) {
           elLexiconBody.innerHTML = `
@@ -3423,154 +3199,24 @@
           return;
         }
 
-        if (lexiconMode === 'today') {
-          const idx = unlockedCount - 1;
-          const [word, pos, def, syns, example] = LEXICON[idx];
-          const synHtml = syns.split(',').map((s) => `<span class="syn-pill">${s.trim()}</span>`).join('');
-          elLexiconBody.innerHTML = `
-            <div class="word-showcase">
-              <div class="word-title-row">
-                <span class="word-main font-serif">${word}</span>
-                <span class="word-pos">${pos}</span>
-              </div>
-              <div class="word-def">${def}</div>
-              <div class="word-syns">
-                <span>Close synonyms:</span>
-                ${synHtml}
-              </div>
-              <div class="word-example">“${example}”</div>
-            </div>
-          `;
-          return;
-        }
-
-        // RECALL MODE
-        if (unlockedCount < 7) {
-          elLexiconBody.innerHTML = `
-            <div class="locked-banner">
-              Recall activates after your first week of words (starting Sunday, 20 December 2026). Keep absorbing each day's word until then.
-            </div>
-          `;
-          return;
-        }
-
-        // Use only the same dated entries available in the archive, including
-        // for wrong answers, feedback and a question left open over midnight.
-        const unlocked = LEXICON.slice(0, unlockedCount);
-        const pending = pendingRecallWords(unlocked.length);
-        const done = pending.length === 0;
-        if (currentQuiz && (!unlocked[currentQuiz.targetIdx] || currentQuiz.optionIndices.some(i => !unlocked[i]) ||
-            (!showFeedback && (currentQuiz.answeredIdx !== null || !pending.includes(currentQuiz.targetIdx))))) {
-          currentQuiz = null;
-        }
-        if (!currentQuiz && !done) currentQuiz = buildRecallQuestion(unlocked.length, pending[0]);
-
-        const stats = getRecallStats();
-        const accPctText = stats.pct !== null ? `${stats.pct}%` : '—%';
-        const accCountText = stats.attempts > 0 ? `${stats.correct} / ${stats.attempts} correct` : 'No recalls yet';
-        const accBarWidth = stats.pct !== null ? stats.pct : 0;
-
-        const accuracyHtml = `
-            <div class="recall-accuracy-strip">
-              <div class="recall-acc-left">
-                <span class="recall-acc-pct font-mono">${accPctText}</span>
-                <span class="recall-acc-label">Recall Accuracy</span>
-                <span class="recall-acc-count font-mono">${accCountText}</span>
-              </div>
-              <div class="recall-acc-bar-track" aria-hidden="true">
-                <div class="recall-acc-bar-fill" style="width:${accBarWidth}%"></div>
-              </div>
-            </div>`;
-        const doneHtml = done ? `
-          <div class="recall-feedback-row" role="status">
-            <span class="recall-feedback-text"><strong style="color:var(--teal)">All caught up!</strong>
-              ${unlockedCount < TOTAL_LOG_DAYS ? 'A new word unlocks tomorrow.' : 'You’ve finished every word.'}
-            </span>
-          </div>` : '';
-        if (!currentQuiz) {
-          elLexiconBody.innerHTML = `<div class="recall-container">${accuracyHtml}${doneHtml}</div>`;
-          return;
-        }
-
-        const q = currentQuiz;
-        const [targetWord, targetPos, , , targetEx] = unlocked[q.targetIdx];
-        const isAnswered = q.answeredIdx !== null;
-        const isCorrect = q.answeredIdx === q.targetIdx;
-        const retry = state.lexiconRecall[q.targetIdx]?.attempts === 1;
-
-        const optionsHtml = q.optionIndices.map((optIdx) => {
-          let cls = 'recall-opt-btn';
-          if (isAnswered) {
-            if (optIdx === q.targetIdx) cls += ' correct';
-            else if (optIdx === q.answeredIdx) cls += ' wrong';
-          }
-          return `<button type="button" class="${cls}" data-opt-idx="${optIdx}" ${isAnswered ? 'disabled' : ''}>${unlocked[optIdx][2]}</button>`;
-        }).join('');
-
-        const feedbackHtml = isAnswered ? `
-          <div class="recall-feedback-row">
-            <div class="recall-feedback-text">
-              <strong style="color:${isCorrect ? 'var(--teal)' : 'var(--rose)'};">${isCorrect ? 'Correct.' : 'Not quite.'}</strong>
-              “${targetEx}”
-            </div>
-            ${done ? '' : `<button id="btn-next-recall" class="btn-next-word" type="button">${pending[0] === q.targetIdx ? 'Try again' : 'Next word'}</button>`}
-          </div>
-        ` : '';
-
+        const idx = unlockedCount - 1;
+        const [word, pos, def, syns, example] = LEXICON[idx];
+        const synHtml = syns.split(',').map((s) => `<span class="syn-pill">${s.trim()}</span>`).join('');
         elLexiconBody.innerHTML = `
-          <div class="recall-container">
-            ${accuracyHtml}
-            ${doneHtml}
-            <div class="recall-prompt-bar">
-              <div>
-                <span class="recall-word font-serif">${targetWord}</span>
-                <span class="word-pos" style="margin-left:8px;">${targetPos}</span>
-                <div class="recall-acc-count font-mono">Unlocked ${formatNiceDate(PROJECT_DAYS[q.targetIdx].utcDate)}</div>
-              </div>
-              <span class="font-mono" style="font-size:11.5px;color:var(--text-muted);">${!isAnswered && retry ? 'Last try · ' : ''}${pending.length} ${pending.length === 1 ? 'word' : 'words'} left</span>
+          <div class="word-showcase">
+            <div class="word-title-row">
+              <span class="word-main font-serif">${word}</span>
+              <span class="word-pos">${pos}</span>
             </div>
-
-            <div class="recall-options-grid">${optionsHtml}</div>
-            ${feedbackHtml}
+            <div class="word-def">${def}</div>
+            <div class="word-syns">
+              <span>Close synonyms:</span>
+              ${synHtml}
+            </div>
+            <div class="word-example">“${example}”</div>
           </div>
         `;
-
-        elLexiconBody.querySelectorAll('[data-opt-idx]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (currentQuiz !== q || q.answeredIdx !== null) return;
-            const chosen = Number(btn.getAttribute('data-opt-idx'));
-            currentQuiz.answeredIdx = chosen;
-            const rec = state.lexiconRecall[currentQuiz.targetIdx] || { attempts: 0, correct: 0, lastTested: 0 };
-            rec.attempts = (Number(rec.attempts) || 0) + 1;
-            if (chosen === currentQuiz.targetIdx) {
-              rec.correct = (Number(rec.correct) || 0) + 1;
-              spawnBurst(btn);
-            }
-            rec.lastTested = Date.now();
-            state.lexiconRecall[currentQuiz.targetIdx] = rec;
-            saveState();
-            renderLexicon(true);
-          });
-        });
-
-        const btnNext = document.getElementById('btn-next-recall');
-        if (btnNext) {
-          btnNext.addEventListener('click', () => {
-            currentQuiz = null;
-            renderLexicon();
-          });
-        }
       }
-
-      elTabLexToday.addEventListener('click', () => {
-        lexiconMode = 'today';
-        renderLexicon();
-      });
-
-      elTabLexRecall.addEventListener('click', () => {
-        lexiconMode = 'recall';
-        renderLexicon();
-      });
 
       // Archive Modal (strictly ONLY unlocked words, newest first)
       const elArchiveSearch = document.getElementById('archive-search-input');
@@ -3717,7 +3363,6 @@
         elBtnReset.classList.remove('confirming');
         elBtnReset.textContent = 'Reset Data';
         state = defaultState();
-        currentQuiz = null;
         saveState();
         applyTimerVisibility();
         renderMeditation();
