@@ -1786,7 +1786,7 @@
               <circle id="read-ring-fg" class="ring-fg" cx="59" cy="59" r="50" />
             </svg>
             <div class="ring-center">
-              <div id="read-pct-val" class="ring-pct font-mono">0.00%</div>
+              <div id="read-pct-val" class="ring-pct font-mono">0%</div>
               <div class="ring-sub">Attendance</div>
             </div>
           </div>
@@ -3119,7 +3119,7 @@
         const pct = judged > 0 ? (readCount * 100) / judged : (todayPending ? 100 : 0);
         const circumference = 314.16;
         elReadRingFg.style.strokeDashoffset = String(circumference * (1 - pct / 100));
-        elReadPctVal.textContent = `${pct.toFixed(2)}%`;
+        elReadPctVal.textContent = `${Number.isInteger(pct) ? pct : pct.toFixed(2)}%`;
         elReadCountPill.textContent = `${readCount} / ${judged}`;
         elReadCurStreak.textContent = `${curStreak}d`;
         elReadBestStreak.textContent = `${bestStreak}d`;
