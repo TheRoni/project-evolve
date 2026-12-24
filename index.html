@@ -1567,24 +1567,6 @@
     @media (prefers-reduced-motion:reduce) {
       *,*::before,*::after { animation:none !important; transition:none !important; }
     }
-    #beard { font-size:14px; line-height:1.55; gap:14px; }
-    #mxDay { font-size:19px; color:var(--gold); }
-    #beard .mxRow { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
-    #beard label { display:flex; align-items:center; flex-wrap:wrap; gap:8px; color:var(--text-secondary); font-size:13px; }
-    #beard input, #beard button { font:inherit; color:inherit; color-scheme:dark; padding:8px 12px; border:1px solid var(--card-border); border-radius:11px; background:rgba(255,255,255,.045); min-height:42px; cursor:pointer; }
-    #beard input { color:var(--text-primary); }
-    #mxLog button { flex:1; }
-    #mxLog button[aria-pressed=true] { background:var(--teal-soft); color:var(--teal); border-color:var(--teal); }
-    #mxLog button[aria-pressed=true]::before { content:'✓ '; }
-    #beard button:hover { border-color:var(--gold); }
-    #beard button:disabled { opacity:.55; }
-    #beard p { margin:6px 0 0; color:#c7d0de; }
-    #beard a,#mxStage,#mxNext { color:var(--teal); }
-    #mxNext,#mxStats,#beard .mxFine { font-size:12px; color:var(--text-secondary); }
-    #mxNext { margin-top:10px; color:var(--gold-bright); }
-    #beard summary { cursor:pointer; color:var(--gold); }
-    #mxTimeline p { padding:10px 0; border-bottom:1px solid var(--card-border); }
-    #mxTimeline strong { display:block; color:var(--text-primary); }
   </style>
 </head>
 <body data-phase="1">
@@ -1921,38 +1903,6 @@
       <div id="bw-insight" class="bw-insight" aria-live="polite"></div>
 
       <div id="bw-log" class="bw-log"></div>
-    </section>
-
-    <section class="glass-panel card-panel" id="beard" aria-labelledby="beard-title">
-      <div class="bw-top">
-        <div class="section-identity">
-          <svg class="section-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2C10 6 4.8 10.5 4.8 15a7.2 7.2 0 0 0 14.4 0C19.2 10.5 14 6 12 2Z"/><path d="M8.5 15a3.5 3.5 0 0 0 3.5 3.5"/></svg>
-          <div><div class="card-kicker">Beard density · 5% topical solution</div>
-          <h2 class="card-title" id="beard-title">Minoxidil Tracker</h2></div>
-        </div>
-        <strong class="font-mono" id="mxDay"></strong>
-      </div>
-      <div class="mxRow">
-        <label>Application log <input type="date" id="mxDate" min="2026-12-24"></label>
-        <button id="mxToday">Today</button>
-      </div>
-      <div class="mxRow" id="mxLog">
-        <button data-dose="1" aria-pressed="false">Morning</button>
-        <button data-dose="2" aria-pressed="false">Night</button>
-      </div>
-      <div id="mxStats" class="font-mono" aria-live="polite"></div>
-      <div class="bw-insight">
-        <strong id="mxStage"></strong>
-        <p id="mxText"></p>
-        <div id="mxNext" class="font-mono"></div>
-      </div>
-      <div class="mxFine">Beard use is off-label. The UK 1 ml twice-daily directions apply to the scalp. Check facial use and dosing with a pharmacist or GP.</div>
-      <details><summary>Milestones &amp; research</summary>
-        <p>Day 1 is the restart. Prior intermittent use doesn’t give a reliable head start. Compare against your current beard. No study here establishes when fine hairs turn terminal or whether gains persist after stopping.</p>
-        <div id="mxTimeline"></div>
-        <p>Sources · <a href="https://pubmed.ncbi.nlm.nih.gov/38404498/">5% case report</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41778417/">12-week trial</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26893270/">16-week trial</a> · <a href="https://www.medicines.org.uk/emc/product/5765/smpc">UK product guidance</a></p>
-        <p>Stop and seek medical advice for persistent irritation, dizziness, swelling or a racing heartbeat. Get urgent help for chest pain or fainting.</p>
-      </details>
     </section>
 
     <!-- ===================================================================
@@ -2302,7 +2252,6 @@
           reading: {
             byDay: {}      // { 'YYYY-MM-DD': true }
           },
-          beard: {},
           lexiconRecall: {}, // Legacy backup compatibility
           bodyweight: { goal: 'maintain', goalSince: null, byDay: {}, phases: {} } // { 'YYYY-MM-DD': kg }
         };
@@ -2353,7 +2302,6 @@
               byDay: (parsed.reading && typeof parsed.reading.byDay === 'object' && parsed.reading.byDay) || {}
             },
             lexiconRecall: (parsed.lexiconRecall && typeof parsed.lexiconRecall === 'object') ? parsed.lexiconRecall : {},
-            beard: cleanBeard(parsed.beard),
             bodyweight: normaliseBodyweight(parsed.bodyweight),
             _updatedAt: Number(parsed._updatedAt) || 0
           };
@@ -2478,7 +2426,6 @@
         if (typeof renderMeditation === 'function') renderMeditation();
         if (typeof renderReading === 'function') renderReading();
         if (typeof renderLexicon === 'function') renderLexicon();
-        renderBeard(mxTodayKey());
         if (typeof renderBodyweight === 'function') renderBodyweight();
       }
       async function cloudPull(silent) {
@@ -2900,8 +2847,7 @@
           renderMeditation();
           renderReading();
           renderLexicon();
-          renderBeard(mxTodayKey());
-        if (typeof renderBodyweight === 'function') renderBodyweight();
+           (typeof renderBodyweight === 'function') renderBodyweight();
         }
       }
 
@@ -3377,8 +3323,7 @@
                 byDay: (parsed.reading && parsed.reading.byDay) || {}
               },
               lexiconRecall: parsed.lexiconRecall || {},
-              beard: cleanBeard(parsed.beard),
-            bodyweight: normaliseBodyweight(parsed.bodyweight)
+              dyweight: normaliseBodyweight(parsed.bodyweight)
             };
             saveState();
             applyTimerVisibility();
@@ -3386,7 +3331,6 @@
             renderReading();
             renderLexicon();
             renderBodyweight();
-            renderBeard(mxTodayKey());
             showToast('Backup restored');
           } catch (err) {
             showToast('Invalid backup file');
@@ -3425,7 +3369,6 @@
         renderReading();
         renderLexicon();
         renderBodyweight();
-        renderBeard(mxTodayKey());
         showToast('All data reset');
       });
 
@@ -3760,75 +3703,6 @@
       }
 
       // =====================================================================
-      // Beard log: local calendar days, independent of the project end date.
-      function cleanBeard(log) {
-        return Object.fromEntries(Object.entries(log || {}).filter(([k,v]) =>
-          bwValidDate(k) && k >= '2026-12-24' && [1,2,3].includes(v)));
-      }
-      const mx = id => document.getElementById('mx' + id);
-      const mxStart = bwDayNum(mx('Date').min);
-      const mxSteps = [
-        [0, 'Restart baseline', 'Take front and side photos now. Match the lighting, camera distance and time since trimming each month. Use this restart as your baseline, even if you’ve used minoxidil before.'],
-        [1, 'Early days', 'Notice how your skin feels. Daily changes in stubble length can be misleading. It’s too early to judge density.'],
-        [14, 'Two-week check', 'Check for persistent redness or irritation. There’s no established beard shedding schedule, and shedding alone doesn’t show that it’s working.'],
-        [31, 'One month · Case report', 'One person using 5% foam noticed fine, pale hairs after a month. That’s a single observation with a different formulation. Take a photo even if nothing looks different.'],
-        [62, 'Two months · Case report', 'The same person reported slightly denser growth around two months. Compare your cheeks and jawline separately. Fine hairs at this point don’t predict permanent growth.'],
-        [84, '12 weeks · Controlled trial', 'In a 2026 trial of 69 trans men on stable hormone therapy, beard density rose by about 11 hairs/cm² with 3% minoxidil versus almost no change with placebo. Hair diameter also increased. Your response to 5% solution may differ.'],
-        [112, '16 weeks · Controlled trial', 'In a trial in men, 3% minoxidil improved beard photos and hair counts more than placebo. Hair thickness didn’t differ significantly. Compare coverage at the same trim length.'],
-        [168, '24 weeks · Supply check', 'Check how much solution remains before the six-month mark. The log can’t measure what’s left. Review benefits and irritation with a pharmacist or GP before restocking.'],
-        [182, 'Six-month review', 'Compare your baseline, month four and month six photos. Look for sustained changes in coverage. Six months is a review point, not a deadline for terminal hairs.']
-      ];
-      const mxFormat = n => new Date(n*86400000).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-      for (const [offset,title,body] of mxSteps) {
-        const p = document.createElement('p'), heading = document.createElement('strong');
-        heading.textContent = mxFormat(mxStart+offset)+' · '+title;
-        p.append(heading,body);
-        mx('Timeline').append(p);
-      }
-      const mxTodayKey = () => getLocalDayKey(new Date());
-      function renderBeard(key = mx('Date').value) {
-        const today = mxTodayKey(), date = mx('Date'), active = today >= date.min;
-        date.max = today;
-        if (!active || !bwValidDate(key) || key < date.min || key > today) key = today;
-        date.value = key;
-        date.disabled = !active;
-        mx('Today').disabled = key === today;
-        const day = bwDayNum(key)-mxStart, mask = state.beard[key] || 0;
-        mx('Day').textContent = active ? (key === today ? '' : 'Viewing ')+'Day '+(day+1) : 'Starts 24 Dec 2026';
-        for (const b of mx('Log').children) {
-          b.disabled = !active;
-          b.setAttribute('aria-pressed', String(Boolean(mask & Number(b.dataset.dose))));
-        }
-        const entries = Object.entries(state.beard).filter(([k])=>k<=key).map(([,v])=>v);
-        const count = v => v===3 ? 2 : v ? 1 : 0;
-        const total = entries.reduce((s,v)=>s+count(v),0);
-        mx('Stats').textContent = count(mask)+'/2 logged · '+total+(total===1?' application':' applications')+' through '+mxFormat(bwDayNum(key));
-        const index = mxSteps.filter(([n])=>n<=day).length;
-        const [,title,body] = mxSteps[Math.max(0,index-1)];
-        mx('Stage').textContent = title;
-        mx('Text').textContent = body;
-        if (day > 182) {
-          mx('Stage').textContent = (day-182)%28 === 0 ? 'Photo check today' : 'Ongoing review';
-          mx('Text').textContent = 'Compare photos every four weeks at the same trim length. Check your cheeks, jaw and chin separately. Long-term results after stopping remain uncertain.';
-        }
-        const next = mxSteps[index === 1 ? 2 : index];
-        const remaining = next ? next[0]-day : 28-(day-182)%28;
-        mx('Next').textContent = 'Next · '+(next ? next[1].split(' · ')[0] : 'Photo check')+' in '+remaining+' day'+(remaining===1?'':'s')+' · '+mxFormat(mxStart+day+remaining);
-      }
-      mx('Today').onclick = () => renderBeard(mxTodayKey());
-      mx('Date').onchange = () => renderBeard();
-      for (const b of mx('Log').children) b.onclick = () => {
-        const key = mx('Date').value;
-        if (!bwValidDate(key) || key < mx('Date').min || key > mxTodayKey()) return;
-        state.beard[key] = (state.beard[key] || 0) ^ Number(b.dataset.dose);
-        if (!state.beard[key]) delete state.beard[key];
-        saveState();
-        renderBeard();
-      };
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && mx('Date').max !== mxTodayKey()) renderBeard(mxTodayKey());
-      });
-
       // 13. INITIALIZE
       // =====================================================================
       applyTimerVisibility();
