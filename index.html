@@ -2847,7 +2847,7 @@
           renderMeditation();
           renderReading();
           renderLexicon();
-           (typeof renderBodyweight === 'function') renderBodyweight();
+           if (typeof renderBodyweight === 'function') renderBodyweight();
         }
       }
 
@@ -3323,7 +3323,7 @@
                 byDay: (parsed.reading && parsed.reading.byDay) || {}
               },
               lexiconRecall: parsed.lexiconRecall || {},
-              dyweight: normaliseBodyweight(parsed.bodyweight)
+              bodyweight: normaliseBodyweight(parsed.bodyweight)
             };
             saveState();
             applyTimerVisibility();
